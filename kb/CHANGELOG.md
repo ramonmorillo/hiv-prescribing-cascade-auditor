@@ -1,5 +1,9 @@
 # Knowledge Base Changelog
 
+## Unreleased — 2026-12-25: DDI bloque 1 (v1.6.0)
+
+Se implementan DDI010, DDI020, DDI014 y DDI034 del PR #78 conforme a autorización expresa en conversación. 59 reglas activas, 308 pares (+8), sin cambio de severidad. Dev/prod idénticos; generador actualizado. Texto y orientación por par bilingües; sin garantía de contexto ni prescripción automática. Validación independiente pendiente: docs/validation/ddi-block1-implementation-2026-12-25.md.
+
 ## Unreleased — 2026-11-13: Fase 0 — every interaction rule can fire (pending clinical validation)
 
 **Fixes silent false negatives in drug–drug interaction alerts.** Participants were derived by splitting the free-text `drug_a`/`drug_b` labels; labels naming a class ("Proton pump inhibitors") or a medicine absent from the dictionary could never match a note. Before this change **27/60 rules (8 CONTRAINDICATED) were unreachable** and 9 more fired for only part of their members — while the full suite passed. Review document: `docs/validation/fase0-ddi-participants.md`.

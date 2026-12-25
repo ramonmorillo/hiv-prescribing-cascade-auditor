@@ -41,7 +41,7 @@
     var en = lang === 'en';
     var pick = function (field) { return (en ? rule[field + '_en'] : rule[field + '_es']) || rule[field + '_es'] || rule[field + '_en'] || ''; };
     var severity = rule.severity || 'UNKNOWN';
-    return {
+    var view = {
       id: rule.id,
       severity: severity,
       severity_label: (SEVERITY_LABELS[severity] || { es: severity, en: severity })[en ? 'en' : 'es'],
@@ -53,6 +53,15 @@
       management: pick('management'),
       applicability_note: pick('applicability_note')
     };
+    if (rule.ddi_kb_version) view.ddi_kb_version = rule.ddi_kb_version;
+    if (rule.review_proposal) {
+      view.review_status = rule.review_status;
+      view.review_proposal = rule.review_proposal;
+    }
+    if (Array.isArray(rule.active_pair_guidance)) view.active_pair_guidance = rule.active_pair_guidance.map(function (g) {
+      return { a: g.a, b: list(g.b), guidance: en ? g.en : g.es, sources: list(g.sources) };
+    });
+    return view;
   }
 
   /* Compact, presentation-only view of the EFFECTIVE problem list (the

@@ -159,7 +159,7 @@ Los patrones con evidencia observacional débil o muy contexto-dependiente se ma
 
 **Descripción:** Interacciones fármaco-fármaco (IFF) de relevancia clínica en PVVIH. Se evalúan de forma independiente a las cascadas, se muestran en una sección propia (pasos 4 y 6, texto clínico, CSV) ordenadas por gravedad y nunca se suprimen.
 
-**Versión:** 1.5.0 · **Actualizado:** 2026-11-13 · **Entradas PROD:** 61 (59 activas: 14 CONTRAINDICATED · 26 MAJOR · 19 MODERATE; 2 retiradas por duplicadas)
+**Versión:** 1.6.0 · **Actualizado:** 2026-12-25 · **Entradas PROD:** 61 (59 activas: 14 CONTRAINDICATED · 26 MAJOR · 19 MODERATE; 2 retiradas por duplicadas)
 
 ### Estructura de cada entrada
 
