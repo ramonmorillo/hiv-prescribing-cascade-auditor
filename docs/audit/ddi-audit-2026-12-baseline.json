@@ -1,0 +1,352 @@
+{
+  "version": "1.5.0",
+  "rules": 59,
+  "pairs": 300,
+  "total": 626,
+  "passed": 615,
+  "failed": 11,
+  "failures": [
+    "S01",
+    "S02",
+    "S03",
+    "S05",
+    "S08",
+    "S10",
+    "S11",
+    "S13",
+    "S18",
+    "S19",
+    "S24"
+  ],
+  "results": [
+    {
+      "id": "S01",
+      "lang": "es",
+      "note": "Toma dolutegravir. No se suspendió metformina.",
+      "expect": {
+        "present": [
+          "DDI003"
+        ],
+        "absent": [],
+        "active": [
+          "metformin"
+        ],
+        "inactive": [],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [],
+        "active": [
+          "dolutegravir"
+        ],
+        "inactive": [
+          [
+            "metformin",
+            "discontinued"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S02",
+      "lang": "es",
+      "note": "Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.",
+      "expect": {
+        "present": [
+          "DDI003"
+        ],
+        "absent": [],
+        "active": [
+          "metformin"
+        ],
+        "inactive": [],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [],
+        "active": [
+          "dolutegravir"
+        ],
+        "inactive": [
+          [
+            "metformin",
+            "conditional_future"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S03",
+      "lang": "es",
+      "note": "Toma dolutegravir. Suspendió glibenclamida y metformina.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [],
+        "inactive": [
+          "glibenclamide",
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin"
+        ],
+        "inactive": [
+          [
+            "glibenclamide",
+            "discontinued"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S05",
+      "lang": "es",
+      "note": "Toma dolutegravir. Toma metformina; se suspendió metformina.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [],
+        "inactive": [
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin"
+        ],
+        "inactive": [
+          [
+            "metformin",
+            "discontinued"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S08",
+      "lang": "en",
+      "note": "Taking dolutegravir. Stopped glibenclamide and metformin.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [],
+        "inactive": [
+          "glibenclamide",
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin"
+        ],
+        "inactive": [
+          [
+            "glibenclamide",
+            "discontinued"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S10",
+      "lang": "en",
+      "note": "Taking dolutegravir. Takes metformin; stopped metformin.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [],
+        "inactive": [
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin"
+        ],
+        "inactive": [
+          [
+            "metformin",
+            "discontinued"
+          ]
+        ]
+      },
+      "ok": false
+    },
+    {
+      "id": "S11",
+      "lang": "en",
+      "note": "Taking dolutegravir. Metformin on hold.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [],
+        "inactive": [
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin"
+        ],
+        "inactive": []
+      },
+      "ok": false
+    },
+    {
+      "id": "S13",
+      "lang": "en",
+      "note": "Genvoya. No simvastatin or lovastatin.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI001"
+        ],
+        "active": [],
+        "inactive": [
+          "simvastatin",
+          "lovastatin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI001"
+        ],
+        "active": [
+          "elvitegravir",
+          "cobicistat",
+          "emtricitabine",
+          "tenofovir alafenamide",
+          "simvastatin",
+          "lovastatin"
+        ],
+        "inactive": []
+      },
+      "ok": false
+    },
+    {
+      "id": "S18",
+      "lang": "es",
+      "note": "Rekambys. Omeprazol.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI018"
+        ],
+        "active": [],
+        "inactive": [],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI018"
+        ],
+        "active": [
+          "rilpivirine",
+          "omeprazole"
+        ],
+        "inactive": []
+      },
+      "ok": false
+    },
+    {
+      "id": "S19",
+      "lang": "en",
+      "note": "Rekambys. Famotidine.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI061"
+        ],
+        "active": [],
+        "inactive": [],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI061"
+        ],
+        "active": [
+          "rilpivirine",
+          "famotidine"
+        ],
+        "inactive": []
+      },
+      "ok": false
+    },
+    {
+      "id": "S24",
+      "lang": "en",
+      "note": "Dolutegravir. Denies taking metformin but takes omeprazole.",
+      "expect": {
+        "present": [],
+        "absent": [
+          "DDI003"
+        ],
+        "active": [
+          "omeprazole"
+        ],
+        "inactive": [
+          "metformin"
+        ],
+        "exactIds": null
+      },
+      "actual": {
+        "ids": [
+          "DDI003"
+        ],
+        "active": [
+          "dolutegravir",
+          "metformin",
+          "omeprazole"
+        ],
+        "inactive": []
+      },
+      "ok": false
+    }
+  ],
+  "sha256_results": "ffdbe920d7180124682e0c7619c84fcda0eaab2944cf1318183aaa3ba1a5f9a5",
+  "results_note": "Only failed cases retained here; full 626-case output is reproduced by test script. Hash covers all results in original order."
+}
