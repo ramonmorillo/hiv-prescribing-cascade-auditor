@@ -19,6 +19,7 @@ const suites = [
   './kb-validation-presentation.test.js',
   './medication-status-interactions.test.js',
   './discontinuation-scope.test.js',
+  './medication-state-reconciliation.test.js',
   './multi-candidate-cascades.test.js',
   './final-adjustments.test.js',
   './static-i18n.test.js',
