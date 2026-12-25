@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — conciliación del estado de medicación ES/EN (2026-12-25)
+
+- Corregidos los 11 casos sintéticos de la auditoría DDI #75: negaciones, suspensión coordinada, retiro/reinicio, pausa y aplicabilidad oral de RPV. Se conserva evidencia de menciones previas, ruta explícita y exclusiones justificadas; ante cronología o vía incierta se conserva la alerta y se solicita conciliación.
+- La KB permanece idéntica (59 reglas activas). 626/626 casos de la auditoría y 8.247 aserciones locales sin fallos. Impacto clínico del motor: pendiente revisión profesional antes de fusionar. Véase docs/validation/medication-state-reconciliation-2026-12-25.md.
+
 ## Unreleased — Fase 0: seguridad previa a la publicación
 
 Impacto clínico: **sí** (motor y base de conocimiento). Todos los cambios de KB están pendientes de validación clínica (`docs/validation/fase0-ddi-participants.md`).

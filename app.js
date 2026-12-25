@@ -2055,7 +2055,7 @@ const STEP_CONTENT = {
         drugSection += '<details class="disclosure"><summary>' +
           escHtml(tUI('inactive_drugs_label')) + ' (' + inactiveRows.length + ')</summary><ul>' +
           inactiveRows.map(function (m) { return '<li><strong>' + escHtml(m.normalized_name) + '</strong> — ' +
-            escHtml(m.status) + (m.condition ? ' (' + escHtml(m.condition) + ')' : '') +
+            escHtml(m.current_status === 'superseded' ? (currentLanguage === 'en' ? 'superseded by explicit transition' : 'sustituida por transición explícita') : m.status) + (m.condition ? ' (' + escHtml(m.condition) + ')' : '') +
             ': “' + escHtml(m.evidence_span) + '”</li>'; }).join('') + '</ul></details>';
       }
 
@@ -3499,6 +3499,7 @@ function buildReport() {
     medication_mentions: model.allMedicationMentions,
     inactive_or_negated_medications: model.inactiveOrNegatedMedications,
     current_interactions: model.currentInteractions,
+    interaction_applicability_exclusions: model.interactionApplicabilityExclusions || [],
     drug_classes: model.drug_classes,
     activeProblems: model.activeProblems,
     clinicalMeasurements: model.clinicalMeasurements,

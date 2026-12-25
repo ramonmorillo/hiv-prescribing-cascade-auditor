@@ -91,6 +91,7 @@
     if (!sourceMedication || normalize(item.normalized_name) !== normalize(item.original_name)) {
       result.active_ingredients = [item.normalized_name];
       result.brand = null;
+      result.route = null; // Route evidence belongs to the original ingredient, not a professional rename.
     }
     result.source = item.source === 'manual' ? 'professional_manual' : (changed ? 'professional_correction' : result.source);
     result.review_provenance = {
