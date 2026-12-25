@@ -20,6 +20,7 @@ const owners=new Map();
 for(const r of rules)for(const a of r.participants_a)for(const b of r.participants_b){if(N(a)===N(b)||ignored(r,a,b))continue; const key=[N(a),N(b)].sort().join('|'); if(owners.has(key)&&owners.get(key)!==r.id)throw Error(`Duplicate pair ${key}`);owners.set(key,r.id);
  for(const lang of ['es','en']){const f=lang==='es'?spanish:x=>x;const p=lang==='es'?'Tratamiento actual: ':'Current medication: ';test(`${r.id}:${a}:${b}:${lang}`,lang,`${p}${f(a)}. ${f(b)}.`,{present:[r.id],active:[a,b],exactIds:[r.id]});}
 }
+if(kb.ddiWatchlist.version==='1.6.0' && owners.size!==308) throw Error('Expected 308 non-excluded pairs, got '+owners.size);
 const scenarios=[
  ['S01','es','Toma dolutegravir. No se suspendió metformina.',{active:['metformin'],present:['DDI003']}],
  ['S02','es','Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.',{active:['metformin'],present:['DDI003']}],
@@ -53,6 +54,7 @@ const failures=results.filter(x=>!x.ok);
 console.log(JSON.stringify({version:kb.ddiWatchlist.version,rules:rules.length,pairs:owners.size,total:results.length,passed:results.length-failures.length,failed:failures.length,failures:failures.map(x=>x.id),results},null,2));
 if(process.argv.includes('--baseline')){
  const known=require('../docs/audit/ddi-audit-2026-12-baseline.json');
+ if(kb.ddiWatchlist.version!==known.version){console.error('Historical baseline only applies to DDI KB '+known.version+'; use strict audit for this version.');process.exit(1);}
  // Compare every result, not only failure IDs, to detect newly lost or added alerts.
  process.exit(known.sha256_results===require('crypto').createHash('sha256').update(JSON.stringify(results)).digest('hex')?0:1);
 }

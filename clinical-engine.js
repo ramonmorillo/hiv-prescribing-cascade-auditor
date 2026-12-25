@@ -2252,17 +2252,70 @@ function isExcludedInteractionPair(rule, a, b) {
   });
 }
 
+/* DDI014 is about oral chelation, not an iron measurement or a documented
+ * IV iron exposure. The existing generic iron alias also matches lab terms.
+ * Inspect every active mention, not the deduplicated medication card. Never
+ * discard a specific product or uncertain/mixed exposure; professional review
+ * takes precedence over free-text heuristics. Scope: newly added Fe pair only. */
+function ddi014IronEvidence(text, activeMentions, reviewed) {
+  if (reviewed) return [];
+  return activeMentions.filter(function (m) {
+    return normalizeDrugText(m.canonical) === 'ferrous sulfate';
+  }).map(function (m) {
+    var index = m.actual_start_index;
+    var name = normalizeDrugText(m.original_mention || m.mention);
+    var result = { reason: null, evidence_span: index == null ? '' : extractSentenceSnippet(text, index, mentionLength(m)) };
+    if (index == null || !/^(?:iron|hierro)$/.test(name)) return result;
+    var before = normalizeDrugText(text.slice(Math.max(0, index - 100), index).split(/[.;\n]/).pop());
+    var after = afterMentionClause(text, index, m);
+    var explicitTherapy = /\b(?:toma|tomando|recibe|prescrito|tratamiento con|taking|takes|receiving|prescribed|treatment with)\s*$/.test(before);
+    var ambiguity = /\b(?:no|not|or|o|unknown|desconocid[oa]|posible|possible|uncertain|oral|po)\b/.test(after) || /\?/.test(after);
+    var ivBefore = /(?:^|\s)(?:iv|intravenous|intravenoso|intravenosa)\s*$/.test(before) &&
+      !/\b(?:no|not|or|o|oral|possible|posible|uncertain)\b/.test(before);
+    var ivAfter = /^(?:via\s+)?(?:iv|intravenous|intravenoso|intravenosa)\b/.test(after);
+    if (!ambiguity && (ivBefore || ivAfter)) {
+      result.reason = 'documented_intravenous_iron_not_oral_chelation';
+    } else if (!explicitTherapy && !ambiguity &&
+      (/(?:^|\s)(?:serum|plasma)\s*$/.test(before) ||
+       /^(?:serico|serica|plasmatico|plasmatica|deficiency|deficit|bajo|baja|low|elevado|high)\b/.test(after) ||
+       /^(?::|=)?\s*\d+(?:[.,]\d+)?\s*(?:[uμµ]g|mcg|mg|[uμµ]mol)\s*\/\s*(?:dl|l)\b/.test(after))) {
+      result.reason = 'generic_iron_lab_or_deficiency_mention_not_medication';
+    }
+    return result;
+  });
+}
+
+/* Guidance is sourced from the KB, scoped to each actual participant pair.
+ * Conditions are not inferred from free text (pregnancy, timing, food, dose).
+ * No pair is suppressed for these contextual factors. */
+function ddi014Guidance(rule, a, b) {
+  var out = [];
+  (rule.pair_guidance || []).forEach(function (g) {
+    if (a.indexOf(g.a) === -1) return;
+    var actual = b.filter(function (n) {
+      return (g.b || []).indexOf(n) !== -1 && !isExcludedInteractionPair(rule, g.a, n);
+    });
+    if (actual.length) out.push(Object.assign({}, g, { b: actual }));
+  });
+  return out;
+}
+
 var DDI_SEVERITY_RANK = { CONTRAINDICATED: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
 
 /* DDI activation is a single, auditable gateway. Ingredient rules require an
  * exact canonical participant on both sides; class matching is only available
  * to rules explicitly marked class_based. Results are ordered by severity so
  * every surface lists contraindications first. */
-function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusions) {
+function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusions, ironEvidence) {
   var meds = activeMedications || [];
   var names = meds.map(function (m) { return normalizeDrugText(m.normalized_name); });
   var classes = meds.map(function (m) { return normalizeDrugText(m.drug_class); });
   var present = function (n) { return names.indexOf(n) !== -1; };
+  var excludedIron = false;
+  function ddi014Names(rule) {
+    return rule.id === 'DDI014' && excludedIron ? names.filter(function (n) { return n !== 'ferrous sulfate'; }) : names;
+  }
+
   return (((kb || {}).ddiWatchlist || {}).interactions || []).filter(function (rule) {
     /* Retired duplicates stay in the file for traceability, never fire. */
     if (rule.status === 'merged') return false;
@@ -2273,6 +2326,20 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     }
     if (scope === 'regimen_based') return false; // requires a dedicated regimen matcher
     var a = interactionSide(rule, 'a'), b = interactionSide(rule, 'b');
+    if (rule.id === 'DDI014' && b.indexOf('ferrous sulfate') !== -1 && present('ferrous sulfate') &&
+        a.some(present) && Array.isArray(ironEvidence) && ironEvidence.length &&
+        ironEvidence.every(function (e) { return !!e.reason; })) {
+      excludedIron = true;
+      if (Array.isArray(applicabilityExclusions)) applicabilityExclusions.push({
+        rule_id: rule.id, reason: 'no_oral_iron_exposure_supported_by_mentions',
+        participants: a.filter(present).concat(['ferrous sulfate']),
+        evidence_spans: uniqueStrings(ironEvidence.map(function (e) { return e.evidence_span; })),
+        evidence_reasons: uniqueStrings(ironEvidence.map(function (e) { return e.reason; })),
+        applicability_note_es: 'Menciones de hierro exclusivamente analíticas o intravenosas; reconciliar si existe además un suplemento oral.',
+        applicability_note_en: 'Iron mentions refer exclusively to laboratory findings or IV exposure; reconcile whether an oral supplement is also used.'
+      });
+    }
+    var eligible = ddi014Names(rule);
     /* Both sides must be satisfied by DIFFERENT medicines: a drug listed on
        both sides (e.g. ritonavir as booster and as "any ARV") never
        interacts with itself. A pair listed in excluded_pairs is handled by
@@ -2294,23 +2361,45 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
           return false;
         }
       }
-      return present(na) && b.some(function (nb) {
-        return nb !== na && present(nb) && !isExcludedInteractionPair(rule, na, nb);
+      return eligible.indexOf(na) !== -1 && b.some(function (nb) {
+        return nb !== na && eligible.indexOf(nb) !== -1 && !isExcludedInteractionPair(rule, na, nb);
       });
     });
   }).map(function (rule) {
     var a = interactionSide(rule, 'a'), b = interactionSide(rule, 'b');
-    var participantsA = names.filter(function (n, i) { return a.indexOf(n) !== -1 && names.indexOf(n) === i; });
-    var participantsB = names.filter(function (n, i) { return b.indexOf(n) !== -1 && names.indexOf(n) === i; });
-    var participants = names.filter(function (n, i) {
-      return (a.indexOf(n) !== -1 || b.indexOf(n) !== -1) && names.indexOf(n) === i;
+    var eligible = ddi014Names(rule);
+    var participantsA = eligible.filter(function (n, i) { return a.indexOf(n) !== -1 && eligible.indexOf(n) === i; });
+    var participantsB = eligible.filter(function (n, i) { return b.indexOf(n) !== -1 && eligible.indexOf(n) === i; });
+    var participants = eligible.filter(function (n, i) {
+      return (a.indexOf(n) !== -1 || b.indexOf(n) !== -1) && eligible.indexOf(n) === i;
     });
-    return Object.assign({}, rule, {
+    var result = Object.assign({}, rule, {
       match_scope: rule.match_scope || 'ingredient_specific',
       active_participants: participants,
       active_participants_a: participantsA,
       active_participants_b: participantsB
     });
+    result.ddi_kb_version = kb.ddiWatchlist.version;
+    if (rule.review_proposal && rule.id !== 'DDI014') {
+      result.applicability_note_es = 'Revisión farmacéutica individual imprescindible; validación clínica independiente pendiente.';
+      result.applicability_note_en = 'Individual pharmacist review is required; independent clinical validation is pending.';
+    }
+    if (rule.id === 'DDI020' && rule.review_proposal) {
+      result.applicability_note_es += ' Considerar exposición reciente y posible persistencia del efecto; no se calcula el periodo residual.';
+      result.applicability_note_en += ' Consider recent exposure and possible persistence; the residual period is not calculated.';
+    }
+    if (rule.id === 'DDI014' && rule.pair_guidance) {
+      result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
+      ['es', 'en'].forEach(function (lang) {
+        result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
+          return g.a + ' + ' + g.b.join(', ') + ': ' + g[lang];
+        }).join(' ');
+        result['applicability_note_' + lang] = lang === 'es'
+          ? 'Gravedad MAJOR: prioridad de revisión, no contraindicación de todos los pares. Orientación condicional; no se ha verificado el contexto del paciente. Validación clínica independiente pendiente.'
+          : 'MAJOR severity: review priority, not a contraindication for all pairs. Conditional guidance; patient context has not been verified. Independent clinical validation is pending.';
+      });
+    }
+    return result;
   }).sort(function (x, y) {
     return (DDI_SEVERITY_RANK[y.severity] || 0) - (DDI_SEVERITY_RANK[x.severity] || 0);
   });
@@ -4006,7 +4095,19 @@ function buildCaseModel(noteText, kb, options) {
   });
   var inactiveOrNegatedMedications = allMedicationMentions.filter(function (m) { return !isActiveMedication(m); });
   var interactionApplicabilityExclusions = [];
-  var currentInteractions = evaluateCurrentInteractions(kb, medications, interactionApplicabilityExclusions);
+  var currentInteractions = evaluateCurrentInteractions(kb, medications, interactionApplicabilityExclusions,
+    ddi014IronEvidence(corrected, activeMentions, reviewedInput && Array.isArray(reviewedInput.medications)));
+  interactionApplicabilityExclusions.filter(function (e) {
+    return e.rule_id === 'DDI014' && e.reason === 'no_oral_iron_exposure_supported_by_mentions';
+  }).forEach(function (e) {
+    missingInformation.push({
+      type: 'ddi014_iron_reconciliation',
+      rule_id: e.rule_id, evidence_spans: e.evidence_spans,
+      message_es: e.applicability_note_es,
+      message_en: e.applicability_note_en
+    });
+  });
+
 
   /* Coverage: prescription-like text no medicine resolved (all mentions,
      active or not, count as recognised — a negated drug is still known). */

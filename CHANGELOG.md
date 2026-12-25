@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — DDI bloque 1 (2026-12-25)
+
+- KB DDI v1.6.0: 59 reglas activas, 308 pares únicos (+8), cuatro reglas modificadas conforme a la autorización del responsable en conversación tras PR #78; ninguna otra gravedad o par alterado. Validación farmacéutica independiente pendiente.
+- DDI014: orientación por par real, sin inferir pauta, embarazo, alimentos ni horario. Exclusión trazada de menciones genéricas inequívocas de hierro analítico/IV en la nueva regla; exposición oral incierta o confirmada se conserva. DDI010/020/034: textos bilingües revisados y revisión profesional explícita.
+- Pruebas y límites: docs/validation/ddi-block1-implementation-2026-12-25.md.
+
 ## Unreleased — conciliación del estado de medicación ES/EN (2026-12-25)
 
 - Corregidos los 11 casos sintéticos de la auditoría DDI #75: negaciones, suspensión coordinada, retiro/reinicio, pausa y aplicabilidad oral de RPV. Se conserva evidencia de menciones previas, ruta explícita y exclusiones justificadas; ante cronología o vía incierta se conserva la alerta y se solicita conciliación.

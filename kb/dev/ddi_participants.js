@@ -70,12 +70,12 @@ var PARTICIPANTS = {
     ANTIPSYCHOTICS.filter(function (d) { return d !== 'quetiapine' && d !== 'pimozide'; }), TCAS),
     note_es: 'Rilpivirina solo prolonga el QT a dosis supraterapéuticas: no se incluye como desencadenante. Revisar ECG y electrolitos.',
     note_en: 'Rilpivirine prolongs QT only at supratherapeutic doses and is not used as a trigger. Check ECG and electrolytes.' },
-  DDI010: { a: ['cobicistat'], b: ['fluticasone', 'budesonide'] },
+  DDI010: { a: BOOSTERS, b: ['fluticasone', 'budesonide'] },
   DDI011: { a: BOOSTERS, b: ['atorvastatin'] },
   /* D3: nevirapine is covered by the specific DDI039. */
   DDI012: { a: ['efavirenz', 'etravirine'], b: HORMONAL_CONTRACEPTIVES },
   DDI013: { a: BOOSTERS, b: ['tacrolimus', 'cyclosporine', 'sirolimus'] },
-  DDI014: { a: ['dolutegravir', 'bictegravir', 'raltegravir'], b: POLYVALENT_CATIONS },
+  DDI014: { a: ['dolutegravir', 'bictegravir', 'raltegravir'], b: POLYVALENT_CATIONS.concat(['ferrous sulfate']) },
   DDI015: { a: BOOSTERS, b: ['rifampicin'] },
   DDI016: { a: ['elvitegravir'], b: ['rifampicin', 'rifabutin'] },
   DDI017: { a: ['atazanavir'], b: PPIS },
@@ -84,7 +84,7 @@ var PARTICIPANTS = {
     note_es: 'Aplica a rilpivirina ORAL, no a la intramuscular.',
     note_en: 'Applies to ORAL rilpivirine, not the intramuscular form.' },
   DDI019: { a: BOOSTERS, b: ['quetiapine', 'pimozide', 'lurasidone'] },
-  DDI020: { a: ['ritonavir'], b: ['amiodarone', 'dronedarone'] },
+  DDI020: { a: BOOSTERS, b: ['amiodarone', 'dronedarone'] },
   DDI021: { a: BOOSTERS, b: ['salmeterol'] },
   DDI022: { a: ['efavirenz', 'nevirapine'], b: ['voriconazole'] },
   DDI023: { a: BOOSTERS, b: ['carbamazepine', 'phenytoin', 'phenobarbital'] },
@@ -100,7 +100,7 @@ var PARTICIPANTS = {
     note_es: 'La regla se refiere a vía parenteral/transdérmica; la vía no se verifica en la nota.',
     note_en: 'The rule refers to parenteral/transdermal routes; route is not verified from the note.' },
   DDI033: { a: ['lopinavir'], b: ['lamotrigine'] },
-  DDI034: { a: ['efavirenz'], b: ['clopidogrel'] },
+  DDI034: { a: ['efavirenz', 'etravirine'], b: ['clopidogrel'] },
   DDI035: { a: BOOSTERS, b: ['dexamethasone', 'methylprednisolone'],
     note_es: 'La regla se refiere a uso sistémico prolongado; la duración no se verifica en la nota.',
     note_en: 'The rule refers to prolonged systemic use; duration is not verified from the note.' },
@@ -173,6 +173,180 @@ var NEW_RULES = [{
 
 /* Label/management texts aligned with the decisions above. */
 var TEXT_OVERRIDES = {
+  // Approved implementation scope PR78, 2026-12-25. Independent validation remains pending.
+  DDI010: {
+    "drug_a": "Ritonavir / Cobicistat",
+    "drug_b": "Corticosteroids (fluticasone, budesonide)",
+    "mechanism_es": "Ritonavir o cobicistat pueden aumentar la exposición a fluticasona o budesonida por inhibición de CYP3A.",
+    "mechanism_en": "Ritonavir or cobicistat may increase fluticasone or budesonide exposure through CYP3A inhibition.",
+    "consequence_es": "Riesgo de efectos sistémicos del corticoide, incluido síndrome de Cushing iatrogénico y supresión suprarrenal.",
+    "consequence_en": "Risk of systemic corticosteroid effects, including iatrogenic Cushing syndrome and adrenal suppression.",
+    "management_es": "Revisar vía, dosis, duración y pauta antirretroviral. Evitar la asociación salvo valoración beneficio-riesgo favorable y seguimiento profesional; valorar beclometasona cuando sea apropiada para la indicación y vía. No retirar bruscamente el corticoide ni modificar el TAR automáticamente.",
+    "management_en": "Review route, dose, duration and ART regimen. Avoid coadministration unless professional benefit-risk assessment and monitoring support it; consider beclomethasone when appropriate for the indication and route. Do not abruptly stop the corticosteroid or automatically change ART.",
+    "cascade_relevance_es": "Posible toxicidad esteroidea seguida de tratamientos de sus manifestaciones; no inferir causalidad.",
+    "cascade_relevance_en": "Possible steroid toxicity followed by treatment of its manifestations; do not infer causality.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/78"
+  },
+  DDI020: {
+    "drug_a": "Ritonavir / Cobicistat",
+    "drug_b": "Amiodarone / Dronedarone",
+    "mechanism_es": "La inhibición de CYP3A por ritonavir o cobicistat puede aumentar la exposición a amiodarona o dronedarona.",
+    "mechanism_en": "CYP3A inhibition by ritonavir or cobicistat may increase amiodarone or dronedarone exposure.",
+    "consequence_es": "Posible toxicidad grave, incluidas alteraciones del ritmo; toxicidad orgánica específica de cada fármaco.",
+    "consequence_en": "Potential severe toxicity including cardiac rhythm disturbances; drug-specific organ toxicity.",
+    "management_es": "Asociación contraindicada según ficha aplicable; requiere revisión prioritaria por farmacia y equipo prescriptor, con reconciliación del TAR y antiarrítmico. No sugerir sustituto ni suspensión automática.",
+    "management_en": "Coadministration is contraindicated under the applicable product information; prompt pharmacist and prescriber review of ART and antiarrhythmic regimen is required. Do not automatically suggest a substitute or discontinuation.",
+    "cascade_relevance_es": "Posible toxicidad cardiovascular y tratamientos derivados; no inferir causalidad.",
+    "cascade_relevance_en": "Potential cardiovascular toxicity and subsequent treatments; do not infer causality.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/78"
+  },
+  DDI034: {
+    "drug_a": "Efavirenz / Etravirine",
+    "drug_b": "Clopidogrel",
+    "mechanism_es": "Efavirenz o etravirina pueden reducir la activación del profármaco clopidogrel; EFV presenta incertidumbre sobre el efecto neto en CYP2C19, ETR puede inhibirlo.",
+    "mechanism_en": "Efavirenz or etravirine may reduce activation of clopidogrel; EFV has uncertain net CYP2C19 effects, ETR may inhibit CYP2C19.",
+    "consequence_es": "Posible disminución del efecto antiagregante y riesgo trombótico; relevancia clínica no establecida.",
+    "consequence_en": "Potential reduction in antiplatelet effect and thrombotic risk; clinical significance is not established.",
+    "management_es": "Revisión farmacéutica y del equipo prescriptor de indicación, riesgo trombótico/hemorrágico y opciones individualizadas; con ETR se desaconseja la asociación por precaución. No sugerir ticagrelor ni prasugrel como sustitutos automáticos.",
+    "management_en": "Pharmacist and prescriber review of indication, thrombotic/bleeding risks and individual alternatives; precautionary avoidance of ETR coadministration. Do not automatically suggest ticagrelor or prasugrel.",
+    "cascade_relevance_es": "Posible pérdida de eficacia de antiagregación y complicaciones cardiovasculares; no inferir causalidad.",
+    "cascade_relevance_en": "Potential loss of antiplatelet effect and cardiovascular complications; do not infer causality.",
+    "drug_a_class": "NNRTI",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/78"
+  },
+  DDI014: {
+    "drug_a": "Dolutegravir / Bictegravir / Raltegravir",
+    "drug_b": "Oral polyvalent cations (Ca/Mg/Al and ferrous sulfate)",
+    "mechanism_es": "Quelación oral de integrasas con cationes polivalentes que puede reducir exposición, dependiendo del fármaco y producto.",
+    "mechanism_en": "Oral chelation of integrase inhibitors by polyvalent cations may reduce exposure, depending on drug and product.",
+    "consequence_es": "Riesgo potencial de exposición subóptima y pérdida de eficacia virológica si la coadministración es inadecuada; no implica que todos los pares estén contraindicados.",
+    "consequence_en": "Potential suboptimal exposure and loss of virological efficacy if coadministration is inappropriate; not all pairs are contraindicated.",
+    "management_es": "Confirmar integrasa, catión y producto (antiácido o suplemento oral), formulación, horario, alimentos y embarazo cuando proceda; consultar la orientación específica de ficha para ese par. Si faltan datos, mantener revisión contextual, sin pauta única ni afirmar contraindicación general. No inferir incumplimiento ni modificar automáticamente el TAR.",
+    "management_en": "Confirm integrase inhibitor, cation and product (oral antacid or supplement), formulation, timing, food and pregnancy when relevant; consult the applicable product information for that pair. If data are missing, retain a contextual review without a universal interval or blanket contraindication. Do not infer nonadherence or automatically change ART.",
+    "cascade_relevance_es": "Antiácidos/suplementos pueden comprometer exposición si administración inadecuada; no asumir cascada ni fracaso.",
+    "cascade_relevance_en": "Antacids or supplements may affect exposure if administered inappropriately; do not assume a cascade or treatment failure.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/78",
+    "pair_guidance": [
+      {
+        "a": "dolutegravir",
+        "b": [
+          "calcium carbonate"
+        ],
+        "es": "Si se confirma suplemento oral de calcio: ficha Tivicay distingue administración con alimentos de administración en ayunas; verificar producto y horario.",
+        "en": "If an oral calcium supplement is confirmed: Tivicay product information distinguishes administration with food from fasting; verify product and timing.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892005/FT_113892005.html"
+        ]
+      },
+      {
+        "a": "dolutegravir",
+        "b": [
+          "magnesium hydroxide",
+          "magnesium oxide",
+          "aluminum hydroxide",
+          "almagate",
+          "magaldrate"
+        ],
+        "es": "Confirmar si es antiácido Al/Mg o suplemento de magnesio: Tivicay tiene instrucciones distintas según producto y alimentos.",
+        "en": "Confirm whether this is an Al/Mg antacid or a magnesium supplement: Tivicay has different instructions by product and food.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892005/FT_113892005.html"
+        ]
+      },
+      {
+        "a": "dolutegravir",
+        "b": [
+          "ferrous sulfate"
+        ],
+        "es": "Si se confirma hierro oral: Tivicay permite coadministración con comida; en ayunas requiere separación. Confirmar horario.",
+        "en": "If oral iron is confirmed: Tivicay allows coadministration with food; fasting requires separation. Confirm timing.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892005/FT_113892005.html"
+        ]
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "calcium carbonate"
+        ],
+        "es": "Si se confirma calcio oral: Biktarvy EMA permite coadministración en pacientes no embarazadas; durante el embarazo requiere condiciones específicas. Confirmar embarazo y alimentos.",
+        "en": "If oral calcium is confirmed: Biktarvy EMA allows coadministration in nonpregnant patients; pregnancy requires specific conditions. Confirm pregnancy and food.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/biktarvy-epar-product-information_es.pdf"
+        ]
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "magnesium hydroxide",
+          "magnesium oxide",
+          "aluminum hydroxide",
+          "almagate",
+          "magaldrate"
+        ],
+        "es": "Biktarvy EMA distingue antiácidos/suplementos Al/Mg, alimentos y embarazo; no asumir que la toma simultánea es adecuada. Confirmar producto y horario.",
+        "en": "Biktarvy EMA distinguishes Al/Mg antacids/supplements, food and pregnancy; do not assume simultaneous dosing is appropriate. Confirm product and timing.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/biktarvy-epar-product-information_es.pdf"
+        ]
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "ferrous sulfate"
+        ],
+        "es": "Si se confirma hierro oral: Biktarvy EMA distingue toma con alimentos y separación temporal, con condiciones específicas durante el embarazo. Confirmar esos datos.",
+        "en": "If oral iron is confirmed: Biktarvy EMA distinguishes use with food and temporal separation, with specific pregnancy conditions. Confirm these details.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/biktarvy-epar-product-information_es.pdf"
+        ]
+      },
+      {
+        "a": "raltegravir",
+        "b": [
+          "calcium carbonate"
+        ],
+        "es": "Si se confirma carbonato cálcico antiácido: Isentress 400 mg dos veces al día no exige ajuste según ficha; Isentress 1200 mg una vez al día no recomienda administración simultánea. Confirmar formulación y pauta.",
+        "en": "If calcium carbonate antacid is confirmed: Isentress 400 mg twice daily does not require adjustment under its label; simultaneous administration with Isentress 1200 mg once daily is not recommended. Confirm formulation and regimen.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html"
+        ]
+      },
+      {
+        "a": "raltegravir",
+        "b": [
+          "magnesium hydroxide",
+          "magnesium oxide",
+          "aluminum hydroxide",
+          "almagate",
+          "magaldrate"
+        ],
+        "es": "Si se confirma antiácido Al/Mg: ambas formulaciones de Isentress desaconsejan administración simultánea; no extrapolar a otros suplementos sin verificar producto.",
+        "en": "If an Al/Mg antacid is confirmed: both Isentress formulations advise against simultaneous administration; do not extrapolate to other supplements without verifying product.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html"
+        ]
+      },
+      {
+        "a": "raltegravir",
+        "b": [
+          "ferrous sulfate"
+        ],
+        "es": "Si se confirma hierro oral: ambas fichas Isentress contemplan separación temporal; verificar formulación y horario.",
+        "en": "If oral iron is confirmed: both Isentress labels address temporal separation; verify formulation and timing.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html"
+        ]
+      }
+    ]
+  },
   DDI018: {
     drug_b: 'Proton pump inhibitors',
     drug_b_class: 'Proton pump inhibitor',
@@ -215,8 +389,8 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.5.0';
-    kb.last_updated = '2026-11-13';
+    kb.version = '1.6.0';
+    kb.last_updated = '2026-12-25';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
   });
