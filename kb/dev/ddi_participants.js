@@ -54,9 +54,9 @@ var PARTICIPANTS = {
     note_es: 'Sildenafilo para HAP: CONTRAINDICADO con ritonavir o cobicistat; no inferir indicación por dosis. Véase orientación por par activo.',
     note_en: 'Sildenafil for PAH: contraindicated with ritonavir or cobicistat; do not infer indication from dose. See active pair guidance.' },
   DDI003: { a: ['dolutegravir'], b: ['metformin'] },
-  DDI004: { a: ['efavirenz', 'nevirapine', 'rifampicin'], b: ['warfarin', 'acenocoumarol'].concat(DOACS),
-    /* D3: efavirenz + vitamin K antagonist is handled by the specific DDI031. */
-    excluded_pairs: [['efavirenz', 'warfarin'], ['efavirenz', 'acenocoumarol']] },
+  DDI004: { a: ['efavirenz', 'nevirapine', 'rifampicin', 'etravirine'], b: ['warfarin', 'acenocoumarol'].concat(DOACS),
+    /* DDI031 owns EFV/ETR + AVK; NIH 24b supports excluding EFV/ETR + dabigatran/edoxaban. */
+    excluded_pairs: [['efavirenz', 'warfarin'], ['efavirenz', 'acenocoumarol'], ['efavirenz', 'dabigatran'], ['efavirenz', 'edoxaban'], ['etravirine', 'warfarin'], ['etravirine', 'acenocoumarol'], ['etravirine', 'dabigatran'], ['etravirine', 'edoxaban']] },
   DDI005: { a: BOOSTERS, b: ['midazolam', 'triazolam'],
     note_es: 'La vía de midazolam no se verifica en la nota; consultar orientación por par activo.',
     note_en: 'Midazolam route is not verified from the note; see active pair guidance.' },
@@ -73,7 +73,8 @@ var PARTICIPANTS = {
   DDI010: { a: BOOSTERS, b: ['fluticasone', 'budesonide'] },
   DDI011: { a: BOOSTERS, b: ['atorvastatin'] },
   /* D3: nevirapine is covered by the specific DDI039. */
-  DDI012: { a: ['efavirenz', 'etravirine'], b: HORMONAL_CONTRACEPTIVES },
+  DDI012: { a: ['efavirenz', 'etravirine'], b: HORMONAL_CONTRACEPTIVES.concat(['etonogestrel']),
+    excluded_pairs: [['etravirine', 'etonogestrel']] },
   DDI013: { a: BOOSTERS, b: ['tacrolimus', 'cyclosporine', 'sirolimus'] },
   DDI014: { a: ['dolutegravir', 'bictegravir', 'raltegravir'], b: POLYVALENT_CATIONS.concat(['ferrous sulfate']) },
   DDI015: { a: BOOSTERS, b: ['rifampicin'] },
@@ -81,8 +82,8 @@ var PARTICIPANTS = {
   DDI017: { a: ['atazanavir'], b: PPIS },
   /* D1 (reviewer, 2026-11-13): PPIs only; H2 blockers moved to DDI061. */
   DDI018: { a: ['rilpivirine'], b: PPIS,
-    note_es: 'Aplica a rilpivirina ORAL, no a la intramuscular.',
-    note_en: 'Applies to ORAL rilpivirine, not the intramuscular form.' },
+    note_es: 'Contraindicación con rilpivirina oral; si vía desconocida, prioridad máxima para verificar; no aplica si exposición exclusivamente IM documentada.',
+    note_en: 'Contraindicated with oral rilpivirine; unknown route requires maximum-priority verification; does not apply to documented exclusively IM exposure.' },
   DDI019: { a: BOOSTERS, b: ['quetiapine', 'pimozide', 'lurasidone'] },
   DDI020: { a: BOOSTERS, b: ['amiodarone', 'dronedarone'] },
   DDI021: { a: BOOSTERS, b: ['salmeterol'] },
@@ -114,7 +115,7 @@ var PARTICIPANTS = {
   DDI041: { a: ['atazanavir'], b: ['tenofovir disoproxil fumarate'] },
   DDI042: { a: BOOSTERS, b: ['itraconazole', 'ketoconazole', 'voriconazole'] },
   DDI043: { a: ['raltegravir'], b: ['rifampicin'] },
-  DDI044: { a: ['cobicistat'], b: ['ethinylestradiol', 'norgestimate'] },
+  DDI044: { a: ['cobicistat'], b: ['ethinylestradiol', 'norgestimate', 'drospirenone'] },
   DDI045: { a: BOOSTERS, b: ['dabigatran'] },
   DDI046: { a: BOOSTERS, b: ['rivaroxaban', 'apixaban'] },
   DDI047: { a: ['dolutegravir'], b: ['dofetilide'] },
@@ -1866,15 +1867,658 @@ var TEXT_OVERRIDES = {
       }
     ]
   },
-  DDI018: {
-    drug_b: 'Proton pump inhibitors',
-    drug_b_class: 'Proton pump inhibitor',
-    management_es: 'Contraindicado con IBP. Considerar cambiar a régimen alternativo. Para anti-H2 véase DDI061.',
-    management_en: 'Contraindicated with PPIs. Consider switching to alternative regimen. For H2 blockers see DDI061.'
+  DDI004: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+      "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+      "https://cima.aemps.es/cima/dochtml/ft/32864/FT_32864.html",
+      "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html",
+      "https://cima.aemps.es/cima/dochtml/ft/11691002/FT_11691002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/108472027/FT_108472027.html",
+      "https://cima.aemps.es/cima/dochtml/ft/08442006/FT_08442006.html",
+      "https://cima.aemps.es/cima/dochtml/ft/115993001/FT_115993001.html"
+    ],
+    "drug_a": "Efavirenz / Etravirine / Nevirapine / Rifampicin",
+    "drug_b": "Vitamin K antagonists / selected direct oral anticoagulants",
+    "severity": "MAJOR",
+    "mechanism_es": "Interacción dependiente del inductor y anticoagulante; posible variación bidireccional de AVK, reducción de exposición de ciertos ACOD o evidencia limitada.",
+    "mechanism_en": "Interaction depends on inducer and anticoagulant; possible bidirectional VKA response, reduced exposure of selected DOACs or limited evidence.",
+    "consequence_es": "Riesgo de trombosis o hemorragia según fármaco, indicación y respuesta.",
+    "consequence_en": "Thrombosis or bleeding risk depending on drug, indication and response.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "apixaban",
+          "rivaroxaban"
+        ],
+        "es": "Posible reducción de exposición y eficacia; para nevirapina la evidencia específica es limitada. Verificar anticoagulante, indicación, pauta y riesgo trombótico/hemorrágico con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+        "en": "Exposure and efficacy may decrease; evidence specific to nevirapine is limited. Verify anticoagulant, indication, regimen and thrombotic/bleeding risk with the prescribing team; do not automatically adjust or substitute.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://cima.aemps.es/cima/dochtml/ft/11691002/FT_11691002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/108472027/FT_108472027.html",
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "apixaban",
+          "rivaroxaban"
+        ],
+        "es": "Posible reducción de exposición y eficacia; para nevirapina la evidencia específica es limitada. Verificar anticoagulante, indicación, pauta y riesgo trombótico/hemorrágico con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+        "en": "Exposure and efficacy may decrease; evidence specific to nevirapine is limited. Verify anticoagulant, indication, regimen and thrombotic/bleeding risk with the prescribing team; do not automatically adjust or substitute.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://cima.aemps.es/cima/dochtml/ft/11691002/FT_11691002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/108472027/FT_108472027.html",
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "apixaban",
+          "rivaroxaban"
+        ],
+        "es": "Posible reducción de exposición y eficacia; para nevirapina la evidencia específica es limitada. Verificar anticoagulante, indicación, pauta y riesgo trombótico/hemorrágico con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+        "en": "Exposure and efficacy may decrease; evidence specific to nevirapine is limited. Verify anticoagulant, indication, regimen and thrombotic/bleeding risk with the prescribing team; do not automatically adjust or substitute.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://cima.aemps.es/cima/dochtml/ft/11691002/FT_11691002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/108472027/FT_108472027.html",
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "dabigatran",
+          "edoxaban"
+        ],
+        "es": "Evidencia específica insuficiente para cuantificar o confirmar interacción. Revisar ficha y pauta individual, función renal y riesgo trombótico/hemorrágico; no asumir contraindicación.",
+        "en": "Specific evidence is insufficient to quantify or establish the interaction. Review product information, individual regimen, renal function and thrombotic/bleeding risk; do not assume contraindication.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08442006/FT_08442006.html",
+          "https://cima.aemps.es/cima/dochtml/ft/115993001/FT_115993001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "evidence_limited",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "warfarin",
+          "acenocoumarol"
+        ],
+        "es": "La respuesta anticoagulante puede variar en ambos sentidos (documentado para warfarina); revisar INR al iniciar, modificar y retirar, sin ajuste automático.",
+        "en": "Anticoagulant response may change in either direction (documented for warfarin); review INR at initiation, change and withdrawal, without automatic adjustment.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+          "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "warfarin",
+          "acenocoumarol"
+        ],
+        "es": "Inducción con disminución del efecto anticoagulante; revisar INR estrechamente durante inicio, tratamiento y retirada, cuando el efecto puede aumentar.",
+        "en": "Induction with reduced anticoagulant effect; review INR closely at initiation, during treatment and after withdrawal, when anticoagulant effect may increase.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/32864/FT_32864.html",
+          "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "apixaban"
+        ],
+        "es": "Reducción de exposición; según ficha no utilizar para tratamiento de TVP/EP, precaución para las indicaciones preventivas especificadas. Confirmar indicación; revisión prioritaria.",
+        "en": "Reduced exposure; product information advises against use for acute DVT/PE treatment and calls for caution in specified prevention indications. Verify indication; priority review.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/11691002/FT_11691002.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "avoid_or_caution_by_indication",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "rivaroxaban"
+        ],
+        "es": "Evitar salvo circunstancias contempladas en ficha con vigilancia estrecha de trombosis; revisión prioritaria sin cambio automático.",
+        "en": "Avoid except in circumstances described in product information with close thrombosis surveillance; priority review without automatic switching.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/108472027/FT_108472027.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "dabigatran"
+        ],
+        "es": "Evitar coadministración por reducción de exposición mediada por P-gp; revisión prioritaria de la pauta.",
+        "en": "Avoid coadministration because P-gp induction reduces exposure; priority regimen review.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/08442006/FT_08442006.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "edoxaban"
+        ],
+        "es": "Posible reducción de efectos por inducción de P-gp; precaución según ficha y revisión prioritaria.",
+        "en": "Possible reduced effects due to P-gp induction; caution per product information and priority review.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/115993001/FT_115993001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      }
+    ],
+    "review_exclusions": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "dabigatran",
+          "edoxaban"
+        ],
+        "reason_es": "NIH 24b: no se espera interacción con EFV; no implica garantía de seguridad.",
+        "reason_en": "NIH 24b: no interaction expected with EFV; not a guarantee of safety.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti"
+        ]
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "dabigatran",
+          "edoxaban"
+        ],
+        "reason_es": "NIH 24b: no se espera interacción con ETR; no implica garantía de seguridad.",
+        "reason_en": "NIH 24b: no interaction expected with ETR; not a guarantee of safety.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti"
+        ]
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
   },
-  DDI004: { drug_b: 'Warfarin / Acenocoumarol / Direct oral anticoagulants' },
-  DDI031: { drug_b: 'Warfarin / Acenocoumarol' },
-  DDI012: { drug_a: 'Efavirenz / Etravirine (nevirapine: see DDI039)' }
+  DDI012: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/99110009/FT_99110009.html",
+      "https://www.ema.europa.eu/en/documents/product-information/intelence-epar-product-information_en.pdf#page=13",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+      "https://clinicalinfo.hiv.gov/en/guidelines/perinatal/safety-toxicity-arv-agents-nnrtis-efavirenz-sustiva"
+    ],
+    "drug_a": "Efavirenz / Etravirine (nevirapine: see DDI039)",
+    "drug_b": "Selected hormonal medicines (verify formulation and indication)",
+    "severity": "MAJOR",
+    "mechanism_es": "EFV puede reducir exposición de varias hormonas; ETR tiene efectos distintos según formulación.",
+    "mechanism_en": "EFV may reduce exposure to several hormones; ETR effects differ by formulation.",
+    "consequence_es": "Posible reducción de eficacia hormonal/anticonceptiva, según fármaco y formulación. No inferir embarazo ni teratogenicidad demostrada.",
+    "consequence_en": "Possible reduced hormonal/contraceptive efficacy depending on drug and formulation. Do not infer pregnancy or established teratogenicity.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "ethinylestradiol",
+          "levonorgestrel",
+          "desogestrel",
+          "norethisterone",
+          "drospirenone",
+          "norgestimate",
+          "gestodene",
+          "dienogest",
+          "etonogestrel"
+        ],
+        "es": "Puede reducir eficacia de determinadas hormonas, incluidos implantes de etonogestrel y levonorgestrel. Confirmar producto, indicación y método; revisión especializada de anticoncepción, incluida protección adicional según ficha durante y después de EFV. No equiparar embarazo a malformación demostrada ni suspender TAR automáticamente.",
+        "en": "May reduce effectiveness of selected hormones, including etonogestrel and levonorgestrel implants. Verify product, indication and method; specialist contraception review including additional protection during and after EFV per product information. Do not equate pregnancy with established malformation or automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/99110009/FT_99110009.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://clinicalinfo.hiv.gov/en/guidelines/perinatal/safety-toxicity-arv-agents-nnrtis-efavirenz-sustiva"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "drospirenone"
+        ],
+        "es": "Posible reducción de exposición; NIH diferencia uso anticonceptivo y otras indicaciones. Verificar formulación y objetivo, revisar alternativas o eficacia con especialista según corresponda.",
+        "en": "Possible reduced exposure; NIH distinguishes contraceptive use from other indications. Verify formulation and purpose and review alternatives or effectiveness with a specialist as appropriate.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://www.ema.europa.eu/en/documents/product-information/intelence-epar-product-information_en.pdf#page=13"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "ethinylestradiol",
+          "levonorgestrel",
+          "desogestrel",
+          "norethisterone",
+          "norgestimate",
+          "gestodene",
+          "dienogest"
+        ],
+        "es": "La ficha de Intelence no exige ajuste de anticonceptivos estrogénicos/progestágenos; datos directos con etinilestradiol/noretindrona. Confirmar formulación y resto de componentes antes de extrapolar. No indicar fracaso ni sustitución automática.",
+        "en": "Intelence product information does not require adjustment of estrogen/progestogen contraceptives; direct data are for ethinylestradiol/norethindrone. Verify formulation and other components before extrapolation. Do not assert failure or automatically switch.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/intelence-epar-product-information_en.pdf#page=13",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE"
+      }
+    ],
+    "review_exclusions": [
+      {
+        "a": "etravirine",
+        "b": [
+          "etonogestrel"
+        ],
+        "reason_es": "Evidencia no adjudicada para este par; no extrapolar EFV.",
+        "reason_en": "Evidence not adjudicated for this pair; do not extrapolate EFV.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://www.ema.europa.eu/en/documents/product-information/intelence-epar-product-information_en.pdf#page=13"
+        ]
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI015: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/03267004/FT_03267004.html",
+      "https://cima.aemps.es/cima/dochtml/ft/196016009/FT_196016009.html",
+      "https://cima.aemps.es/cima/dochtml/ft/01172006/FT_01172006.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+    ],
+    "drug_a": "Ritonavir / Cobicistat (verify active regimen)",
+    "drug_b": "Rifampicin",
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Inducción potente de CYP3A por rifampicina puede reducir exposición del régimen potenciado.",
+    "mechanism_en": "Strong CYP3A induction by rifampicin may reduce boosted regimen exposure.",
+    "consequence_es": "Fracaso virológico; riesgo de toxicidad según régimen y cambios.",
+    "consequence_en": "Virological failure; toxicity risk depending on regimen and changes.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "rifampicin"
+        ],
+        "es": "Rifampicina puede reducir exposición del régimen potenciado y causar fracaso virológico. Con cobicistat y determinados IP/r está contraindicada; Kaletra desaconseja la asociación salvo manejo excepcional especializado. Confirmar régimen activo y coordinar VIH/TB; rifabutina no es sustitución automática.",
+        "en": "Rifampicin can reduce boosted regimen exposure and cause virologic failure. It is contraindicated with cobicistat and certain boosted PIs; Kaletra advises against coadministration except exceptional specialist-managed circumstances. Verify active regimen and coordinate HIV/TB care; rifabutin is not an automatic substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/03267004/FT_03267004.html",
+          "https://cima.aemps.es/cima/dochtml/ft/196016009/FT_196016009.html",
+          "https://cima.aemps.es/cima/dochtml/ft/01172006/FT_01172006.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "context_variants": {
+          "formal_ci": {
+            "severity": "CONTRAINDICATED",
+            "regulatory_status": "contraindicated",
+            "es": "Rifampicina contraindicada con DRV/r o ATV/r según ficha. Confirmar régimen activo y coordinar VIH/TB; no sustituir automáticamente por rifabutina.",
+            "en": "Rifampicin contraindicated with DRV/r or ATV/r per product information. Verify active regimen and coordinate HIV/TB care; do not automatically substitute rifabutin."
+          },
+          "lpv": {
+            "severity": "MAJOR",
+            "regulatory_status": "not_recommended",
+            "es": "Kaletra desaconseja coadministración con rifampicina salvo manejo excepcional especializado; prioridad máxima. No ajustar ni sustituir automáticamente.",
+            "en": "Kaletra advises against rifampicin coadministration except exceptional specialist-managed circumstances; maximum priority. Do not automatically adjust or substitute."
+          }
+        }
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "rifampicin"
+        ],
+        "es": "Cobicistat y rifampicina: coadministración contraindicada por pérdida de exposición del régimen. Coordinar revisión VIH/TB; rifabutina no es sustitución automática.",
+        "en": "Cobicistat and rifampicin: coadministration contraindicated due to loss of regimen exposure. Coordinate HIV/TB review; rifabutin is not an automatic substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/03267004/FT_03267004.html",
+          "https://cima.aemps.es/cima/dochtml/ft/196016009/FT_196016009.html",
+          "https://cima.aemps.es/cima/dochtml/ft/01172006/FT_01172006.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI018: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+    ],
+    "drug_a": "Rilpivirine (oral or route unknown)",
+    "drug_b": "Proton pump inhibitors",
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Aumento del pH gástrico reduce absorción de RPV oral; no afecta absorción de RPV IM.",
+    "mechanism_en": "Increased gastric pH reduces oral RPV absorption; does not affect IM absorption.",
+    "consequence_es": "Riesgo de fracaso virológico y resistencia si exposición oral.",
+    "consequence_en": "Virological failure and resistance risk with oral exposure.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "rilpivirine",
+        "b": [
+          "omeprazole",
+          "esomeprazole",
+          "pantoprazole",
+          "lansoprazole",
+          "rabeprazole"
+        ],
+        "es": "Rilpivirina oral e IBP: contraindicación por reducción de absorción y riesgo de fracaso virológico. No aplica a exposición exclusivamente IM documentada. Si vía desconocida o puente oral posible, verificar pauta con prioridad máxima; revisar tratamiento con el equipo prescriptor.",
+        "en": "Oral rilpivirine and PPIs: contraindicated due to reduced absorption and virologic failure risk. Does not apply to documented exclusively IM exposure. If route is unknown or oral bridging possible, verify regimen with maximum priority; review treatment with the prescribing team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "context_variants": {
+          "oral": {
+            "severity": "CONTRAINDICATED",
+            "regulatory_status": "contraindicated",
+            "es": "Rilpivirina oral e IBP: contraindicación por reducción de absorción y riesgo de fracaso virológico. Confirmar pauta y revisar tratamiento con el equipo prescriptor.",
+            "en": "Oral rilpivirine and PPIs: contraindicated due to reduced absorption and virologic failure risk. Verify regimen and review treatment with the prescribing team."
+          }
+        }
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI031: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+      "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html",
+      "https://cima.aemps.es/cima/dochtml/ft/32864/FT_32864.html"
+    ],
+    "drug_a": "Efavirenz / Etravirine",
+    "drug_b": "Warfarin / Acenocoumarol",
+    "severity": "MAJOR",
+    "mechanism_es": "Interacción metabólica variable, posible aumento o disminución de respuesta anticoagulante.",
+    "mechanism_en": "Variable metabolic interaction, possible increased or decreased anticoagulant response.",
+    "consequence_es": "INR alto o bajo; riesgo hemorrágico o trombótico.",
+    "consequence_en": "High or low INR; bleeding or thrombotic risk.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "warfarin",
+          "acenocoumarol"
+        ],
+        "es": "Respuesta anticoagulante variable, con INR alto o bajo; evidencia directa para warfarina, extrapolación prudente para acenocumarol. Monitorizar INR al inicio, cambio y retirada; revisar factores clínicos con prescriptor. No sustituir automáticamente AVK/ARV.",
+        "en": "Variable anticoagulant response, with high or low INR; direct evidence for warfarin, cautious extrapolation to acenocoumarol. Monitor INR at initiation, change and withdrawal; review clinical factors with prescriber. Do not automatically switch VKA/ART.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html",
+          "https://cima.aemps.es/cima/dochtml/ft/32864/FT_32864.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "warfarin",
+          "acenocoumarol"
+        ],
+        "es": "Respuesta anticoagulante variable, con INR alto o bajo; evidencia directa para warfarina, extrapolación prudente para acenocumarol. Monitorizar INR al inicio, cambio y retirada; revisar factores clínicos con prescriptor. No sustituir automáticamente AVK/ARV.",
+        "en": "Variable anticoagulant response, with high or low INR; direct evidence for warfarin, cautious extrapolation to acenocoumarol. Monitor INR at initiation, change and withdrawal; review clinical factors with prescriber. Do not automatically switch VKA/ART.",
+        "sources": [
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-nnrti",
+          "https://cima.aemps.es/cima/dochtml/ft/58994/FT_58994.html",
+          "https://cima.aemps.es/cima/dochtml/ft/32864/FT_32864.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI039: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+      "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm"
+    ],
+    "drug_a": "Nevirapine",
+    "drug_b": "Selected hormonal medicines (verify formulation)",
+    "severity": "MAJOR",
+    "mechanism_es": "Posible reducción de exposición hormonal oral; datos de implantes más tranquilizadores, no extrapolar EFV.",
+    "mechanism_en": "Possible reduced oral hormone exposure; more reassuring implant data; do not extrapolate EFV.",
+    "consequence_es": "Puede variar eficacia según formulación, sin asumir fallo anticonceptivo.",
+    "consequence_en": "Effectiveness may vary by formulation; do not assume contraceptive failure.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "nevirapine",
+        "b": [
+          "ethinylestradiol",
+          "levonorgestrel",
+          "desogestrel",
+          "norethisterone",
+          "drospirenone",
+          "norgestimate",
+          "gestodene",
+          "dienogest"
+        ],
+        "es": "Nevirapina puede reducir exposición a algunas hormonas orales; la ficha desaconseja depender únicamente de ACO. Evidencia clínica con implantes es más tranquilizadora (CDC); confirmar formulación e indicación y revisar método y protección adicional con especialista. No asumir fracaso ni sustituir automáticamente.",
+        "en": "Nevirapine may reduce exposure to some oral hormones; product information advises against relying on OCs alone. Clinical evidence for implants is more reassuring (CDC); verify formulation and indication and review method and additional protection with specialists. Do not assume failure or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+          "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "etonogestrel"
+        ],
+        "es": "Nevirapina puede reducir exposición a algunas hormonas orales; la ficha desaconseja depender únicamente de ACO. Evidencia clínica con implantes es más tranquilizadora (CDC); confirmar formulación e indicación y revisar método y protección adicional con especialista. No asumir fracaso ni sustituir automáticamente.",
+        "en": "Nevirapine may reduce exposure to some oral hormones; product information advises against relying on OCs alone. Clinical evidence for implants is more reassuring (CDC); verify formulation and indication and review method and additional protection with specialists. Do not assume failure or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055008/FT_97055008.html",
+          "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE"
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI041: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/03267004/FT_03267004.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "drug_a": "Atazanavir (verify regimen)",
+    "drug_b": "Tenofovir DF",
+    "severity": "MAJOR",
+    "mechanism_es": "TDF puede reducir exposición ATV; ATV potenciado puede aumentar exposición a tenofovir.",
+    "mechanism_en": "TDF may reduce ATV exposure; boosted ATV may increase tenofovir exposure.",
+    "consequence_es": "Riesgo de insuficiente exposición ATV y toxicidad renal por TDF.",
+    "consequence_en": "Risk of insufficient ATV exposure and TDF renal toxicity.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "atazanavir",
+        "b": [
+          "tenofovir disoproxil fumarate"
+        ],
+        "es": "TDF puede reducir exposición a ATV; con ATV potenciado, puede aumentar exposición a tenofovir y riesgo renal. Confirmar régimen/potenciación y función renal, revisar respuesta virológica y tolerabilidad. Si potenciación no consta, revisión prioritaria. No añadir potenciador ni sustituir TDF automáticamente.",
+        "en": "TDF may reduce ATV exposure; boosted ATV may increase tenofovir exposure and renal risk. Verify regimen/boosting and renal function, review virologic response and tolerability. If boosting is undocumented, prioritize review. Do not automatically add a booster or switch TDF.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/03267004/FT_03267004.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "context_variants": {
+          "boosted": {
+            "severity": "MODERATE",
+            "alert_priority": "MODERATE",
+            "regulatory_status": "monitor",
+            "es": "ATV y potenciador identificados conjuntamente activos: revisar pauta, función renal y respuesta virológica; no modificar automáticamente.",
+            "en": "ATV and booster identified jointly active: review regimen, renal function and virologic response; do not automatically modify."
+          }
+        }
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  },
+  DDI044: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/89",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+    ],
+    "drug_a": "Cobicistat (verify regimen)",
+    "drug_b": "Selected hormonal medicines",
+    "severity": "MAJOR",
+    "mechanism_es": "Efectos sobre exposición hormonal dependientes de régimen y formulación; posible aumento de progestágeno y menor exposición estrogénica.",
+    "mechanism_en": "Hormonal exposure effects depend on regimen and formulation; possible increased progestogen and reduced estrogen exposure.",
+    "consequence_es": "Posible alteración de eficacia/tolerabilidad; drospirenona puede aumentar riesgo de hiperpotasemia.",
+    "consequence_en": "Possible altered efficacy/tolerability; drospirenone may increase hyperkalemia risk.",
+    "management_es": "Verificar la exposición y el contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "cobicistat",
+        "b": [
+          "ethinylestradiol",
+          "norgestimate"
+        ],
+        "es": "La interacción depende del régimen y de la formulación; Genvoya establece requisitos específicos, Evotaz/Symtuza tienen recomendaciones distintas. Verificar medicamento completo, indicación, eficacia y tolerabilidad con el equipo prescriptor; no sustituir automáticamente.",
+        "en": "The interaction depends on regimen and formulation; Genvoya has specific requirements, Evotaz/Symtuza have different recommendations. Verify full product, indication, effectiveness and tolerability with the prescribing team; do not automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "drospirenone"
+        ],
+        "es": "Puede aumentar exposición a drospirenona y riesgo de hiperpotasemia. Revisar potasio, función renal, otros medicamentos y formulación/indicación con especialista; no asumir autorización universal ni modificar automáticamente.",
+        "en": "Drospirenone exposure and hyperkalemia risk may increase. Review potassium, renal function, other medications and formulation/indication with specialists; do not assume universal suitability or automatically modify.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR"
+      }
+    ],
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade."
+  }
 };
 
 module.exports = { PARTICIPANTS: PARTICIPANTS, CLASS_EXPANSIONS: CLASS_EXPANSIONS, RETIRED: RETIRED, NEW_RULES: NEW_RULES };
@@ -1908,7 +2552,7 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.10.0';
+    kb.version = '1.11.0';
     kb.last_updated = '2026-12-28';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
