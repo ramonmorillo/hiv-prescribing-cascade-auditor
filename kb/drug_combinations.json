@@ -1,8 +1,9 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Fixed-dose combination products. Maps a brand/trade name to its individual active ingredients so the cascade-detection and classification pipeline can reason about each ingredient (drug class, cascade membership) while preserving traceability back to the prescribed brand (e.g. 'Biktarvy → bictegravir / emtricitabine / tenofovir alafenamide'). Track-independent, like drug_dictionary.json: lives at kb/ root, not inside a PROD/DEV subfolder.",
-  "last_updated": "2026-11-13",
+  "last_updated": "2026-12-28",
   "changelog": [
+    "1.4.0 (2026-12-28): Seretide/Advair recognition verified by CIMA and DailyMed; preserve both active ingredients. No new clinical interaction rules.",
     "1.3.0 (2026-11-13): Fase 0 — added Genvoya, Stribild, Odefsey, Eviplera, Atripla, Delstrigo and the co-administered DRV/r and ATV/r units; Prezcobix as alias of Rezolsta; removed the single-ingredient aliases that collapsed Genvoya/Stribild to elvitegravir (losing cobicistat) and Odefsey to rilpivirine. Pending clinical validation.",
     "1.2.0 (2026-09-21): added Symtuza, Rezolsta, Evotaz, and Kaletra as fixed-dose combinations and removed their single-drug alias mappings so every active ingredient is preserved.",
     "1.1.0 (2026-09-14): added Dovato, Triumeq, Juluca, Kivexa/Epzicom, Truvada, Descovy — these brands were previously miscatalogued in drug_dictionary.json as single-ingredient variants (Dovato/Triumeq/Juluca collapsed to dolutegravir only; Kivexa/Epzicom collapsed to abacavir only) or in app.js MANUAL_ALIASES with a factually incomplete/incorrect single ingredient (Truvada and Descovy were both mapped to tenofovir disoproxil fumarate alone; Descovy actually contains tenofovir ALAFENAMIDE, not disoproxil fumarate). See kb/CHANGELOG.md for the full audit rationale."
@@ -352,6 +353,44 @@
       "therapeuticClass_en": "Boosted PI",
       "hivDrug": true,
       "review_status": "pending_clinical_validation"
+    },
+    {
+      "brand": "Seretide",
+      "aliases": [
+        "seretide",
+        "seretide accuhaler",
+        "seretide inhalador"
+      ],
+      "activeIngredients": [
+        "fluticasone",
+        "salmeterol"
+      ],
+      "therapeuticClass_es": "Corticoide inhalado + broncodilatador de acción prolongada (ICS/LABA)",
+      "therapeuticClass_en": "Inhaled corticosteroid + long-acting bronchodilator (ICS/LABA)",
+      "hivDrug": false,
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/63796/FT_63796.html",
+        "https://cima.aemps.es/cima/pdfs/es/ft/62668/62668_ft.pdf#page=1"
+      ]
+    },
+    {
+      "brand": "Advair",
+      "aliases": [
+        "advair",
+        "advair diskus",
+        "advair hfa"
+      ],
+      "activeIngredients": [
+        "fluticasone",
+        "salmeterol"
+      ],
+      "therapeuticClass_es": "Corticoide inhalado + broncodilatador de acción prolongada (ICS/LABA)",
+      "therapeuticClass_en": "Inhaled corticosteroid + long-acting bronchodilator (ICS/LABA)",
+      "hivDrug": false,
+      "review_sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf306656-0d4c-4edd-9d6a-3471f99484e6",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c"
+      ]
     }
   ]
 }
