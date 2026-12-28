@@ -21,6 +21,7 @@ for(const r of rules)for(const a of r.participants_a)for(const b of r.participan
  for(const lang of ['es','en']){const f=lang==='es'?spanish:x=>x;const p=lang==='es'?'Tratamiento actual: ':'Current medication: ';test(`${r.id}:${a}:${b}:${lang}`,lang,`${p}${f(a)}. ${f(b)}.`,{present:[r.id],active:[a,b],exactIds:[r.id]});}
 }
 if(kb.ddiWatchlist.version==='1.6.0' && owners.size!==308) throw Error('Expected 308 non-excluded pairs, got '+owners.size);
+if(kb.ddiWatchlist.version==='1.7.0' && owners.size!==311) throw Error('Expected 311 non-excluded pairs, got '+owners.size);
 const scenarios=[
  ['S01','es','Toma dolutegravir. No se suspendió metformina.',{active:['metformin'],present:['DDI003']}],
  ['S02','es','Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.',{active:['metformin'],present:['DDI003']}],

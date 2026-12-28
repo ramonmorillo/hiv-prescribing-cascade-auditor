@@ -1177,7 +1177,7 @@ select.input { padding-right: 2rem; }
   font-size: var(--text-sm);
   color: var(--ink-900);
 }
-.ddi-card--contraindicated { border-color: var(--red-200); border-left-color: var(--red-700); background: var(--red-50); color: #7F1D1D; }
+.ddi-card--contraindicated, .ddi-card--maximum { border-color: var(--red-200); border-left-color: var(--red-700); background: var(--red-50); color: #7F1D1D; }
 .ddi-card--major { border-color: var(--amber-200); border-left-color: #D97706; background: var(--amber-50); color: #713F12; }
 .ddi-card__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); }
 .ddi-card__severity { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: var(--text-xs); }

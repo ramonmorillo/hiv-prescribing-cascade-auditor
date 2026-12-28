@@ -44,7 +44,7 @@
     var view = {
       id: rule.id,
       severity: severity,
-      severity_label: (SEVERITY_LABELS[severity] || { es: severity, en: severity })[en ? 'en' : 'es'],
+      severity_label: pick('severity_label') || (SEVERITY_LABELS[severity] || { es: severity, en: severity })[en ? 'en' : 'es'],
       drugs_a: list(rule.active_participants_a),
       drugs_b: list(rule.active_participants_b),
       drugs_involved: list(rule.active_participants),
@@ -53,13 +53,21 @@
       management: pick('management'),
       applicability_note: pick('applicability_note')
     };
+    if (rule.alert_priority) view.alert_priority = rule.alert_priority;
+    if (rule.regulatory_statuses) view.regulatory_statuses = list(rule.regulatory_statuses);
+    if (rule.review_sources) view.review_sources = list(rule.review_sources);
     if (rule.ddi_kb_version) view.ddi_kb_version = rule.ddi_kb_version;
     if (rule.review_proposal) {
       view.review_status = rule.review_status;
       view.review_proposal = rule.review_proposal;
     }
     if (Array.isArray(rule.active_pair_guidance)) view.active_pair_guidance = rule.active_pair_guidance.map(function (g) {
-      return { a: g.a, b: list(g.b), guidance: en ? g.en : g.es, sources: list(g.sources) };
+      var pair = { a: g.a, b: list(g.b), guidance: en ? g.en : g.es, sources: list(g.sources) };
+      if (g.alert_priority) pair.alert_priority = g.alert_priority;
+      if (g.regulatory_status) pair.regulatory_status = g.regulatory_status;
+      if (g.mechanism_es) pair.mechanism = en ? g.mechanism_en : g.mechanism_es;
+      if (g.consequence_es) pair.consequence = en ? g.consequence_en : g.consequence_es;
+      return pair;
     });
     return view;
   }
@@ -193,6 +201,7 @@
       total: report.drug_interactions.length,
       contraindicated: report.drug_interactions.filter(function (i) { return i.severity === 'CONTRAINDICATED'; }).length,
       major: report.drug_interactions.filter(function (i) { return i.severity === 'MAJOR'; }).length,
+      maximum_priority_unconfirmed: report.drug_interactions.filter(function (i) { return i.alert_priority === 'MAXIMUM' && i.severity !== 'CONTRAINDICATED'; }).length,
       scope_note: INTERACTION_SCOPE_NOTE[lang]
     };
     report.professional_changes = {
@@ -297,7 +306,7 @@
     lines.push((en ? '- Effective medications: ' : '- Medicación efectiva: ') + (list(report.drugs_detected).join(', ') || (en ? 'None' : 'Ninguna')));
     var interactionSummary = report.interaction_summary || { total: 0, contraindicated: 0 };
     lines.push((en ? '- Drug-drug interaction alerts: ' : '- Alertas de interacción: ') + interactionSummary.total +
-      (en ? ' (contraindicated: ' : ' (contraindicadas: ') + interactionSummary.contraindicated + ')');
+      (en ? ' (contraindicated: ' : ' (contraindicadas: ') + interactionSummary.contraindicated + ')' + ((interactionSummary.maximum_priority_unconfirmed || 0) ? (en ? ' — maximum priority requiring verification: ' : ' — prioridad máxima que requiere verificación: ') + interactionSummary.maximum_priority_unconfirmed : ''));
     lines.push((en ? '- Medication review applied: ' : '- Revisión de medicamentos aplicada: ') + ((provenance.medication_review && provenance.medication_review.applied) ? (en ? 'Yes' : 'Sí') : 'No'));
     lines.push((en ? '- Problem review applied: ' : '- Revisión de problemas aplicada: ') + ((provenance.problem_review && provenance.problem_review.applied) ? (en ? 'Yes' : 'Sí') : 'No'));
     lines.push('');

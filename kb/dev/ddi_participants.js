@@ -121,7 +121,7 @@ var PARTICIPANTS = {
   DDI050: { a: ['efavirenz', 'nevirapine'], b: ['sertraline', 'citalopram', 'escitalopram'] },
   DDI051: { a: BOOSTERS, b: ['alfuzosin'] },
   DDI052: { a: BOOSTERS, b: ['rifabutin'] },
-  DDI053: { a: ['tenofovir alafenamide'], b: ['rifampicin', 'carbamazepine', 'hypericum'] },
+  DDI053: { a: ['tenofovir alafenamide'], b: ['rifampicin', 'carbamazepine', 'hypericum', 'rifabutin', 'phenobarbital', 'phenytoin'] },
   DDI061: { a: ['rilpivirine'], b: H2,
     note_es: 'Aplica a rilpivirina ORAL, no a la intramuscular.',
     note_en: 'Applies to ORAL rilpivirine, not the intramuscular form.' },
@@ -173,6 +173,232 @@ var NEW_RULES = [{
 
 /* Label/management texts aligned with the decisions above. */
 var TEXT_OVERRIDES = {
+  // Block 2: approved owner scope; independent clinical validation remains pending.
+  DDI019: {
+    "management_es": "Combinación contraindicada con inhibidores potentes del CYP3A según las fichas técnicas aplicables. Riesgo de toxicidad antipsicótica grave. Revisión farmacéutica y del equipo prescriptor; no iniciar ni ajustar automáticamente.",
+    "management_en": "Combination contraindicated with strong CYP3A inhibitors according to applicable product information. Risk of serious antipsychotic toxicity. Pharmacist and prescribing-team review; do not initiate or adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/63054/FichaTecnica_63054.html",
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/114913002/FT_114913002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ]
+  },
+  DDI022: {
+    "management_es": "Verificar la pauta completa con el equipo especialista; no ajustar automáticamente.",
+    "management_en": "Verify the full regimen with the specialist team; do not adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/90690/FT_90690.html",
+      "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html",
+      "https://www.ema.europa.eu/es/documents/product-information/viramune-epar-product-information_es.pdf"
+    ],
+    "severity": "MAJOR",
+    "mechanism_es": "Interacción dependiente del NNRTI: ver orientación por par activo.",
+    "mechanism_en": "NNRTI-dependent interaction: see guidance for the active pair.",
+    "consequence_es": "Riesgo de exposición antifúngica insuficiente; ver orientación por par activo.",
+    "consequence_en": "Risk of inadequate antifungal exposure; see guidance for the active pair.",
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "voriconazole"
+        ],
+        "consequence_es": "Posible fracaso antifúngico y toxicidad por efavirenz.",
+        "consequence_en": "Potential antifungal failure and efavirenz toxicity.",
+        "mechanism_es": "Inducción del metabolismo de voriconazol por EFV e inhibición del metabolismo de EFV por voriconazol.",
+        "mechanism_en": "EFV induces voriconazole metabolism and voriconazole inhibits EFV metabolism.",
+        "es": "Contraindicación dependiente de pauta y dosis. La excepción de ficha técnica requiere ajuste coordinado de ambos medicamentos y supervisión especializada. EFV puede reducir la exposición a voriconazol y este aumentar EFV.",
+        "en": "Contraindication depends on regimen and dose. The product-label exception requires coordinated adjustment of both drugs and specialist oversight. EFV may reduce voriconazole exposure and voriconazole increase EFV.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/90690/FT_90690.html"
+        ],
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "conditional_contraindication"
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "voriconazole"
+        ],
+        "consequence_es": "Posible pérdida de eficacia antifúngica; relevancia clínica no establecida.",
+        "consequence_en": "Potential loss of antifungal efficacy; clinical significance not established.",
+        "mechanism_es": "Posible inducción del metabolismo de voriconazol por nevirapina.",
+        "mechanism_en": "Possible induction of voriconazole metabolism by nevirapine.",
+        "es": "Posible reducción de la exposición a voriconazol por inducción; interacción clínica no caracterizada. Revisar eficacia antifúngica, toxicidad y necesidad de monitorización farmacocinética con el equipo especialista. No se ha establecido contraindicación formal en las fuentes revisadas.",
+        "en": "Possible reduction in voriconazole exposure through induction; clinical interaction not characterized. Review antifungal efficacy, toxicity and need for therapeutic drug monitoring with the specialist team. A formal contraindication has not been established in the reviewed sources.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html",
+          "https://www.ema.europa.eu/es/documents/product-information/viramune-epar-product-information_es.pdf"
+        ],
+        "alert_priority": "MAJOR",
+        "regulatory_status": "not_characterized"
+      }
+    ]
+  },
+  DDI040: {
+    "management_es": "Evitar la asociación con inhibidores potentes de CYP3A. Si resulta imprescindible, el especialista en hematología debe valorar la modificación o interrupción temporal conforme a la ficha técnica y a la situación clínica.",
+    "management_en": "Avoid coadministration with strong CYP3A inhibitors. If unavoidable, the hematology specialist must assess dose modification or temporary interruption according to product information and clinical context.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/114945010/FT_114945010.html"
+    ],
+    "mechanism_es": "Inhibición de CYP3A4 por ritonavir o cobicistat: aumento potencial de la exposición a ibrutinib y de su toxicidad.",
+    "mechanism_en": "CYP3A4 inhibition by ritonavir or cobicistat: potential increase in ibrutinib exposure and toxicity."
+  },
+  DDI045: {
+    "management_es": "Riesgo hemorrágico grave. Verificar producto antirretroviral exacto, ficha técnica vigente, indicación, función renal y pauta anticoagulante con el equipo prescriptor. No sustituir ni ajustar automáticamente.",
+    "management_en": "Serious bleeding risk. Verify the exact antiretroviral product, current product information, indication, renal function and anticoagulant regimen with the prescribing team. Do not automatically substitute or adjust therapy.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/81",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/114967001/FT_114967001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+      "https://www.ema.europa.eu/es/documents/product-information/rezolsta-epar-product-information_es.pdf#page=12",
+      "https://www.ema.europa.eu/es/documents/product-information/symtuza-epar-product-information_es.pdf#page=11",
+      "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+      "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48",
+      "https://www.ema.europa.eu/es/documents/product-information/tybost-epar-product-information_es.pdf#page=13",
+      "https://www.ema.europa.eu/es/documents/product-information/evotaz-epar-product-information_es.pdf#page=4",
+      "https://www.ema.europa.eu/es/documents/product-information/genvoya-epar-product-information_es.pdf#page=19",
+      "https://www.ema.europa.eu/en/documents/product-information/stribild-epar-product-information_en.pdf#page=18"
+    ],
+    "severity": "MAJOR",
+    "mechanism_es": "Interacción con P-gp dependiente del potenciador y del régimen; puede aumentar la exposición a dabigatrán.",
+    "mechanism_en": "P-gp interaction depends on the booster and regimen; dabigatran exposure may increase.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "dabigatran"
+        ],
+        "es": "Pradaxa no recomienda el uso concomitante con inhibidores de proteasa como ritonavir; verificar producto y ficha específica, incluido darunavir/ritonavir.",
+        "en": "Pradaxa does not recommend concomitant use with protease inhibitors such as ritonavir; verify the specific product and label, including darunavir/ritonavir.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+          "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+          "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48"
+        ],
+        "alert_priority": "MAJOR",
+        "regulatory_status": "not_recommended"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "dabigatran"
+        ],
+        "es": "Posible contraindicación: verificar el producto activo. Tybost, Evotaz, Genvoya y Stribild: contraindicación en sus fichas. Symtuza: manejo condicionado por especialista. Rezolsta: discrepancia EMA/CIMA; revisión farmacéutica prioritaria de la ficha vigente. No interpretar la alerta como autorización de coadministración. El motor no confirma identidad comercial ni contexto.",
+        "en": "Possible contraindication: verify the active product. Tybost, Evotaz, Genvoya and Stribild: contraindication in their product information. Symtuza: specialist-directed conditional management. Rezolsta: EMA/CIMA discrepancy; priority pharmacist review of current product information. Do not interpret this alert as authorization for coadministration. The engine does not confirm product identity or context.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/114967001/FT_114967001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+          "https://www.ema.europa.eu/es/documents/product-information/rezolsta-epar-product-information_es.pdf#page=12",
+          "https://www.ema.europa.eu/es/documents/product-information/symtuza-epar-product-information_es.pdf#page=11",
+          "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+          "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48",
+          "https://www.ema.europa.eu/es/documents/product-information/tybost-epar-product-information_es.pdf#page=13",
+          "https://www.ema.europa.eu/es/documents/product-information/evotaz-epar-product-information_es.pdf#page=4",
+          "https://www.ema.europa.eu/es/documents/product-information/genvoya-epar-product-information_es.pdf#page=19",
+          "https://www.ema.europa.eu/en/documents/product-information/stribild-epar-product-information_en.pdf#page=18"
+        ],
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "product_dependent_or_source_conflict"
+      }
+    ]
+  },
+  DDI046: {
+    "management_es": "Coadministración no recomendada con inhibidores potentes de CYP3A4/P-gp por riesgo hemorrágico. Revisión individualizada de indicación, función renal, riesgo hemorrágico y opciones terapéuticas junto con el equipo prescriptor; sin sustitución ni ajuste automático.",
+    "management_en": "Coadministration with strong CYP3A4/P-gp inhibitors is not recommended due to bleeding risk. Individually review indication, renal function, bleeding risk and therapeutic options with the prescribing team; no automatic substitution or dose adjustment.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/08472007/FT_08472007.html",
+      "https://cima.aemps.es/cima/dochtml/ft/111691014/",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+    ],
+    "cascade_relevance_es": "Cascada: FA/ETV → ACOD → riesgo hemorrágico crítico con inhibidores potentes de CYP3A4/P-gp.",
+    "cascade_relevance_en": "Cascade: AF/VTE → DOAC → critical bleeding risk with strong CYP3A4/P-gp inhibitors."
+  },
+  DDI049: {
+    "management_es": "Combinación contraindicada por riesgo de ergotismo e isquemia grave. Revisar el tratamiento de la migraña con el equipo prescriptor y verificar las interacciones de cada alternativa específica.",
+    "management_en": "Combination contraindicated due to risk of ergotism and severe ischemia. Review migraine therapy with the prescribing team and verify interactions for each specific alternative.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/83611/83611_ft.pdf"
+    ]
+  },
+  DDI053: {
+    "management_es": "Evitar la coadministración de TAF con los inductores identificados por riesgo de reducción de exposición y pérdida de eficacia antiviral. Revisar régimen completo, indicación y alternativas con el equipo especialista; no cambiar el régimen automáticamente.",
+    "management_en": "Avoid coadministration of TAF with the identified inducers due to reduced exposure and potential loss of antiviral efficacy. Review the full regimen, indication and alternatives with the specialist team; do not automatically change the regimen.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1161099001/FT_1161099001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1161154001/FT_1161154001.html"
+    ],
+    "drug_b": "P-gp inducers: Rifampicin / Carbamazepine / St. John's Wort / Rifabutin / Phenobarbital / Phenytoin",
+    "consequence_es": "Posible pérdida de eficacia antiviral.",
+    "consequence_en": "Potential loss of antiviral efficacy."
+  },
+  DDI056: {
+    "management_es": "Riesgo de toxicidad grave y síndrome de lisis tumoral. Contraindicado con inhibidores potentes durante inicio/escalado de LLC. En otros contextos la ficha contempla manejo específico por hematología. Verificar indicación, fase y pauta; no ajustar automáticamente.",
+    "management_en": "Risk of serious toxicity and tumor lysis syndrome. Contraindicated with strong inhibitors during CLL initiation/ramp-up. Other contexts have hematology-directed management in the product information. Verify indication, phase and regimen; do not adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+    ],
+    "severity": "MAJOR",
+    "mechanism_es": "Inhibición de CYP3A4: aumento de exposición a venetoclax y riesgo de toxicidad grave.",
+    "mechanism_en": "CYP3A4 inhibition: increased venetoclax exposure and risk of severe toxicity.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "venetoclax"
+        ],
+        "es": "Contraindicación condicionada a indicación/fase. El motor no confirma LLC/LMA ni inicio/escalado/mantenimiento.",
+        "en": "Contraindication depends on indication/phase. The engine does not confirm CLL/AML or initiation/ramp-up/maintenance.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+        ],
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "conditional_contraindication"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "venetoclax"
+        ],
+        "es": "Contraindicación condicionada a indicación/fase. El motor no confirma LLC/LMA ni inicio/escalado/mantenimiento.",
+        "en": "Contraindication depends on indication/phase. The engine does not confirm CLL/AML or initiation/ramp-up/maintenance.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+        ],
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "conditional_contraindication"
+      }
+    ]
+  },
+
   // Approved implementation scope PR78, 2026-12-25. Independent validation remains pending.
   DDI010: {
     "drug_a": "Ritonavir / Cobicistat",
@@ -389,8 +615,8 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.6.0';
-    kb.last_updated = '2026-12-25';
+    kb.version = '1.7.0';
+    kb.last_updated = '2026-12-28';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
   });

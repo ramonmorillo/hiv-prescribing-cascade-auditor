@@ -1,5 +1,9 @@
 # Knowledge Base Changelog
 
+## Unreleased — DDI bloque 2 (v1.7.0, 2026-12-28)
+
+- Ocho reglas (DDI019/022/040/045/046/049/053/056) con aprobación del responsable tras PR80/81; validación clínica independiente pendiente. 59 reglas activas, 311 pares (+3 TAF). DDI022/045/056: estatus y prioridad separados, sin inferir marca, dosis, indicación ni fase; conflicto Rezolsta conserva prioridad máxima. Véase docs/validation/ddi-block2-implementation-2026-12-28.md.
+
 ## Unreleased — 2026-12-25: DDI bloque 1 (v1.6.0)
 
 Se implementan DDI010, DDI020, DDI014 y DDI034 del PR #78 conforme a autorización expresa en conversación. 59 reglas activas, 308 pares (+8), sin cambio de severidad. Dev/prod idénticos; generador actualizado. Texto y orientación por par bilingües; sin garantía de contexto ni prescripción automática. Validación independiente pendiente: docs/validation/ddi-block1-implementation-2026-12-25.md.
