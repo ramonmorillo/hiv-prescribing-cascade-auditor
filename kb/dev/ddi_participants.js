@@ -51,8 +51,8 @@ var NON_NRTI_ARVS = ['darunavir', 'atazanavir', 'lopinavir', 'ritonavir', 'cobic
 var PARTICIPANTS = {
   DDI001: { a: BOOSTERS, b: ['simvastatin', 'lovastatin'] },
   DDI002: { a: BOOSTERS, b: ['sildenafil', 'tadalafil', 'vardenafil'],
-    note_es: 'Con lopinavir/ritonavir, el sildenafilo a dosis de hipertensión arterial pulmonar (>20 mg) está CONTRAINDICADO (antigua DDI054, fusionada aquí): considerar un TAR sin IP/r o, si no es posible, bosentán o iloprost. La dosis no se verifica en la nota.',
-    note_en: 'With lopinavir/ritonavir, sildenafil at pulmonary arterial hypertension doses (>20 mg) is CONTRAINDICATED (former DDI054, merged here): consider a PI/r-free ART or, if impossible, bosentan or iloprost. Dose is not verified from the note.' },
+    note_es: 'Sildenafilo para HAP: CONTRAINDICADO con ritonavir o cobicistat; no inferir indicación por dosis. Véase orientación por par activo.',
+    note_en: 'Sildenafil for PAH: contraindicated with ritonavir or cobicistat; do not infer indication from dose. See active pair guidance.' },
   DDI003: { a: ['dolutegravir'], b: ['metformin'] },
   DDI004: { a: ['efavirenz', 'nevirapine', 'rifampicin'], b: ['warfarin', 'acenocoumarol'].concat(DOACS),
     /* D3: efavirenz + vitamin K antagonist is handled by the specific DDI031. */
@@ -63,8 +63,8 @@ var PARTICIPANTS = {
   DDI006: { a: BOOSTERS, b: ['colchicine'] },
   DDI007: { a: ['efavirenz'], b: ['methadone'] },
   DDI008: { a: ['tenofovir disoproxil fumarate'], b: NSAIDS.concat(AMINOGLYCOSIDES),
-    note_es: 'Los contrastes yodados no se detectan en la nota: valorar si hay exposición prevista.',
-    note_en: 'Iodinated contrast agents are not detected from the note: check for planned exposure.' },
+    note_es: 'Los contrastes yodados no se detectan mediante esta regla; valorar por separado exposición reciente o prevista.',
+    note_en: 'Iodinated contrast agents are not detected by this rule; assess recent or planned exposure separately.' },
   /* D3: quetiapine and pimozide with a boosted PI are covered by DDI019. */
   DDI009: { a: ['saquinavir', 'lopinavir'], b: MACROLIDES.concat(FLUOROQUINOLONES, AZOLES,
     ANTIPSYCHOTICS.filter(function (d) { return d !== 'quetiapine' && d !== 'pimozide'; }), TCAS),
@@ -92,7 +92,9 @@ var PARTICIPANTS = {
   DDI025: { a: ['dolutegravir'], b: ['rifampicin'] },
   DDI026: { a: ['bictegravir'], b: ['rifampicin', 'rifabutin'] },
   DDI027: { a: BOOSTERS, b: ['clarithromycin'] },
-  DDI028: { a: ['lopinavir'], b: ['rosuvastatin'] },
+  DDI028: { a: ['lopinavir', 'darunavir', 'atazanavir'], b: ['rosuvastatin'],
+    note_es: 'Evidencia en IP potenciados; confirmar potenciador, especialmente con atazanavir; no se verifica la pauta.',
+    note_en: 'Evidence relates to boosted PIs; verify booster, especially with atazanavir; regimen not verified.' },
   DDI029: { a: BOOSTERS, b: ['trazodone'] },
   DDI030: { a: BOOSTERS, b: ['amlodipine', 'felodipine', 'nifedipine'] },
   DDI031: { a: ['efavirenz', 'etravirine'], b: ['warfarin', 'acenocoumarol'] },
@@ -126,8 +128,8 @@ var PARTICIPANTS = {
     note_es: 'Aplica a rilpivirina ORAL, no a la intramuscular.',
     note_en: 'Applies to ORAL rilpivirine, not the intramuscular form.' },
   DDI054: { a: ['lopinavir'], b: ['sildenafil'],
-    note_es: 'Contraindicada solo a dosis de hipertensión arterial pulmonar (>20 mg); la dosis no se verifica. Para uso en disfunción eréctil véase DDI002.',
-    note_en: 'Contraindicated only at pulmonary arterial hypertension doses (>20 mg); dose is not verified. For erectile dysfunction use see DDI002.' },
+    note_es: 'Contraindicación ligada a la indicación HAP, no a un umbral de dosis. Véase DDI002.',
+    note_en: 'Contraindication depends on PAH indication, not a dose threshold. See DDI002.' },
   DDI055: { a: ['dolutegravir'], b: ['riluzole'] },
   DDI056: { a: BOOSTERS, b: ['venetoclax'] },
   DDI057: { a: ['efavirenz', 'etravirine'], b: ['imatinib', 'dasatinib', 'nilotinib'] },
@@ -148,8 +150,8 @@ var RETIRED = {
     reason_es: 'Duplicada: efavirenz + metadona está incluida en DDI024 con la misma gravedad y manejo.',
     reason_en: 'Duplicate: efavirenz + methadone is included in DDI024 with the same severity and management.' },
   DDI054: { merged_into: 'DDI002',
-    reason_es: 'Duplicada a nivel de pauta con DDI002 (lopinavir/ritonavir + sildenafilo); la contraindicación a dosis de HAP se conserva como nota de aplicabilidad de DDI002.',
-    reason_en: 'Regimen-level duplicate of DDI002 (lopinavir/ritonavir + sildenafil); the PAH-dose contraindication is kept as a DDI002 applicability note.' }
+    reason_es: 'Duplicada a nivel de pauta con DDI002 (lopinavir/ritonavir + sildenafilo); la contraindicación para la indicación HAP queda recogida por par en DDI002.',
+    reason_en: 'Regimen-level duplicate of DDI002 (lopinavir/ritonavir + sildenafil); the PAH indication contraindication is addressed per pair in DDI002.' }
 };
 
 /* D1 (reviewer, 2026-11-13): rilpivirine + H2 blockers is not contraindicated. */
@@ -173,6 +175,303 @@ var NEW_RULES = [{
 
 /* Label/management texts aligned with the decisions above. */
 var TEXT_OVERRIDES = {
+  DDI001: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "management_es": "Coadministración contraindicada por riesgo de miopatía grave/rabdomiólisis. Revisar prioritariamente la pauta completa y la selección de hipolipemiante con el equipo prescriptor; no sustituir automáticamente.",
+    "management_en": "Coadministration contraindicated due to risk of serious myopathy/rhabdomyolysis. Prioritize review of the full regimen and lipid-lowering therapy with the prescribing team; do not automatically substitute."
+  },
+  DDI002: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "management_es": "Confirmar indicación y pauta con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify indication and regimen with the prescribing team; do not automatically adjust or substitute.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "sildenafil"
+        ],
+        "es": "Contraindicado para HAP con el potenciador. En disfunción eréctil las fichas contemplan restricciones específicas. Confirmar indicación, producto y pauta; no ajustar ni sustituir automáticamente.",
+        "en": "Contraindicated for PAH with the booster. For erectile dysfunction, product information specifies restrictions. Verify indication, product and regimen; do not automatically adjust or substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "tadalafil"
+        ],
+        "es": "Riesgo de exposición elevada; manejo distinto en HAP y disfunción eréctil según ficha. Verificar indicación y régimen antes de cualquier intervención.",
+        "en": "Risk of increased exposure; management differs between PAH and erectile dysfunction according to product information. Verify indication and regimen before intervention.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "vardenafil"
+        ],
+        "es": "Coadministración contraindicada con ritonavir.",
+        "en": "Coadministration contraindicated with ritonavir.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "sildenafil"
+        ],
+        "es": "Contraindicado para HAP con el potenciador. En disfunción eréctil las fichas contemplan restricciones específicas. Confirmar indicación, producto y pauta; no ajustar ni sustituir automáticamente.",
+        "en": "Contraindicated for PAH with the booster. For erectile dysfunction, product information specifies restrictions. Verify indication, product and regimen; do not automatically adjust or substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "tadalafil"
+        ],
+        "es": "Riesgo de exposición elevada; manejo distinto en HAP y disfunción eréctil según ficha. Verificar indicación y régimen antes de cualquier intervención.",
+        "en": "Risk of increased exposure; management differs between PAH and erectile dysfunction according to product information. Verify indication and regimen before intervention.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "vardenafil"
+        ],
+        "es": "Riesgo de exposición elevada con cobicistat; confirmar las restricciones de la ficha específica con el especialista.",
+        "en": "Risk of increased exposure with cobicistat; verify product-specific restrictions with specialist.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI003: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113892001/FT_113892001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/70557/FichaTecnica_70557.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+    ],
+    "management_es": "Aumento de exposición a metformina, con riesgo de acidosis láctica, especialmente si deterioro renal. Revisar función renal, control glucémico y tratamiento concomitante; valorar ajuste individual al iniciar o suspender dolutegravir según ficha. No ajustar automáticamente.",
+    "management_en": "Increased metformin exposure and risk of lactic acidosis, especially with renal impairment. Review renal function, glycemic control and co-medication; consider individualized adjustment when starting or stopping dolutegravir according to product information. Do not automatically adjust.",
+    "consequence_es": "Mayor exposición a metformina, con riesgo de acidosis láctica (rara pero grave).",
+    "consequence_en": "Increased metformin exposure, with risk of lactic acidosis (rare but serious)."
+  },
+  DDI008: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/01200001/FT_01200001.html"
+    ],
+    "severity": "MAJOR",
+    "drug_b": "NSAIDs / Aminoglycosides",
+    "management_es": "Revisar vía, pauta y función renal; la conciliación de medicación activa no evalúa exposición reciente.",
+    "management_en": "Review route, regimen and renal function; active medication reconciliation does not assess recent exposure.",
+    "pair_guidance": [
+      {
+        "a": "tenofovir disoproxil fumarate",
+        "b": [
+          "ibuprofen",
+          "naproxen",
+          "diclofenac",
+          "dexketoprofen",
+          "ketoprofen",
+          "indomethacin",
+          "meloxicam",
+          "piroxicam",
+          "aceclofenac",
+          "celecoxib",
+          "etoricoxib"
+        ],
+        "es": "Riesgo de lesión renal, especialmente dosis altas o múltiples AINE y factores predisponentes. Revisar necesidad, vía, pauta y función renal; no asumir seguridad por duración breve.",
+        "en": "Risk of renal injury, particularly high-dose or multiple NSAIDs and predisposing factors. Review necessity, route, regimen and renal function; do not assume brief use is safe.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/01200001/FT_01200001.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "tenofovir disoproxil fumarate",
+        "b": [
+          "gentamicin",
+          "amikacin",
+          "tobramycin"
+        ],
+        "es": "Evitar exposición nefrotóxica concomitante o reciente según ficha; si inevitable, revisión especializada y vigilancia renal según ficha. Confirmar vía y cronología.",
+        "en": "Avoid concurrent or recent nephrotoxic exposure according to product information; if unavoidable, specialist review and renal monitoring in accordance with the label. Verify route and timing.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/01200001/FT_01200001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI011: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/85079/FT_85079.html"
+    ],
+    "severity": "MAJOR",
+    "management_es": "Aumento de exposición dependiente de la pauta; asociación no recomendada con atazanavir/cobicistat y con lopinavir/ritonavir según sus fichas. Otras pautas requieren valoración individual, vigilancia de toxicidad muscular y consulta de ficha. No ajustar automáticamente.",
+    "management_en": "Regimen-dependent increase in exposure; coadministration not recommended with atazanavir/cobicistat or lopinavir/ritonavir according to their product information. Other regimens require individual assessment, muscle toxicity monitoring and label review. Do not automatically adjust.",
+    "mechanism_es": "Inhibición del metabolismo de atorvastatina: aumento de exposición dependiente de la pauta.",
+    "mechanism_en": "Inhibition of atorvastatin metabolism: regimen-dependent increase in exposure.",
+    "cascade_relevance_es": "Posible toxicidad muscular con potenciadores; revisar la selección de hipolipemiante.",
+    "cascade_relevance_en": "Possible muscle toxicity with boosters; review lipid-lowering therapy selection."
+  },
+  DDI013: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://www.ema.europa.eu/es/documents/product-information/tacforius-epar-product-information_es.pdf",
+      "https://cima.aemps.es/cima/dochtml/ft/01171008/FT_01171008.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://www.ema.europa.eu/en/documents/dhpc/direct-healthcare-professional-communication-dhpc-paxlovid-nirmatrelvir-ritonavir-reminder-life-threatening-fatal-drug-drug-interactions-certain-immunosuppressants-including-tacrolimus_en.pdf"
+    ],
+    "management_es": "Riesgo de toxicidad grave por inhibición de metabolismo/transportadores. Coordinar revisión prioritaria con equipos de trasplante/VIH; consultar ficha (evitar combinaciones según producto), monitorizar concentraciones, función renal y toxicidad al iniciar, modificar y retirar potenciador; ajuste individual especializado, nunca automático.",
+    "management_en": "Risk of serious toxicity due to metabolic/transporter inhibition. Prioritize transplant/HIV specialist coordination; consult product information (avoid combinations when indicated), monitor concentrations, renal function and toxicity when starting, changing or stopping the booster; specialist-directed individualized adjustment only.",
+    "mechanism_es": "Inhibición de CYP3A y transportadores: aumento de exposición a inmunosupresores.",
+    "mechanism_en": "CYP3A and transporter inhibition: increased immunosuppressant exposure.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "tacrolimus",
+          "cyclosporine",
+          "sirolimus"
+        ],
+        "es": "Margen terapéutico estrecho: revisión especializada prioritaria; no se confirma contraindicación universal.",
+        "en": "Narrow therapeutic index: priority specialist review; no universal contraindication is confirmed.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/tacforius-epar-product-information_es.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/01171008/FT_01171008.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://www.ema.europa.eu/en/documents/dhpc/direct-healthcare-professional-communication-dhpc-paxlovid-nirmatrelvir-ritonavir-reminder-life-threatening-fatal-drug-drug-interactions-certain-immunosuppressants-including-tacrolimus_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "tacrolimus",
+          "cyclosporine",
+          "sirolimus"
+        ],
+        "es": "Margen terapéutico estrecho: revisión especializada prioritaria; no se confirma contraindicación universal.",
+        "en": "Narrow therapeutic index: priority specialist review; no universal contraindication is confirmed.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/tacforius-epar-product-information_es.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/01171008/FT_01171008.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://www.ema.europa.eu/en/documents/dhpc/direct-healthcare-professional-communication-dhpc-paxlovid-nirmatrelvir-ritonavir-reminder-life-threatening-fatal-drug-drug-interactions-certain-immunosuppressants-including-tacrolimus_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAXIMUM"
+      }
+    ]
+  },
+  DDI017: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/03267008/FT_03267008.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "drug_b": "Proton pump inhibitors (omeprazole, esomeprazole, pantoprazole, lansoprazole, rabeprazole)",
+    "management_es": "Coadministración no recomendada por disminución de absorción de atazanavir y riesgo de fracaso virológico. Si excepcionalmente necesaria, revisar producto, pauta, antecedentes y seguimiento con especialista conforme a ficha; no corregir automáticamente mediante separación o cambio de dosis.",
+    "management_en": "Coadministration not recommended because atazanavir absorption is reduced and virological failure may occur. If exceptionally necessary, specialist review of product, regimen, history and monitoring according to product information; no automatic timing or dose adjustment."
+  },
+  DDI028: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/85079/FT_85079.html",
+      "https://cima.aemps.es/cima/dochtml/ft/77697/FT_77697.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "drug_a": "Lopinavir / Darunavir / Atazanavir (boosted PI regimens; verify booster)",
+    "drug_a_class": "Protease inhibitor (verify booster)",
+    "management_es": "La exposición a rosuvastatina puede aumentar con estos regímenes de IP potenciados por mecanismos de transporte. Confirmar régimen y potenciador; valorar restricciones de la ficha específica y vigilancia de síntomas musculares. No ajustar automáticamente.",
+    "management_en": "Rosuvastatin exposure may increase with these boosted PI regimens through transporter mechanisms. Verify regimen and booster; consider product-specific restrictions and muscle symptom monitoring. Do not automatically adjust.",
+    "mechanism_es": "Inhibición de transportadores: aumento de exposición dependiente del régimen de IP potenciado.",
+    "mechanism_en": "Transporter inhibition: exposure increase depends on the boosted PI regimen.",
+    "consequence_es": "Mialgia, miopatía, posible rabdomiólisis.",
+    "consequence_en": "Myalgia, myopathy, possible rhabdomyolysis.",
+    "cascade_relevance_es": "Posible toxicidad muscular; rosuvastatina no es alternativa universal.",
+    "cascade_relevance_en": "Possible muscle toxicity; rosuvastatin is not a universal alternative."
+  },
+  DDI054: {
+    "drug_b": "Sildenafil (for PAH; historical merged rule)",
+    "management_es": "Regla histórica fusionada; consultar DDI002. No inferir indicación por dosis ni recomendar sustitución automática.",
+    "management_en": "Historical merged rule; refer to DDI002. Do not infer indication from dose or automatically recommend substitution."
+  },
   // Block 3 approved proposals; independent clinical validation pending.
   DDI006: {
     "management_es": "Riesgo de toxicidad grave por colchicina. Las fichas de potenciadores/régimen contemplan contraindicación o no coadministración en insuficiencia renal o hepática. Verificar producto, función renal y hepática, indicación y pauta con el equipo prescriptor. No ajustar ni sustituir automáticamente.",
@@ -938,7 +1237,7 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.8.0';
+    kb.version = '1.9.0';
     kb.last_updated = '2026-12-28';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
