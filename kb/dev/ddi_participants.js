@@ -60,7 +60,7 @@ var PARTICIPANTS = {
   DDI005: { a: BOOSTERS, b: ['midazolam', 'triazolam'],
     note_es: 'La regla aplica a midazolam/triazolam ORALES; la vía no se verifica en la nota.',
     note_en: 'The rule applies to ORAL midazolam/triazolam; route is not verified from the note.' },
-  DDI006: { a: ['ritonavir'], b: ['colchicine'] },
+  DDI006: { a: BOOSTERS, b: ['colchicine'] },
   DDI007: { a: ['efavirenz'], b: ['methadone'] },
   DDI008: { a: ['tenofovir disoproxil fumarate'], b: NSAIDS.concat(AMINOGLYCOSIDES),
     note_es: 'Los contrastes yodados no se detectan en la nota: valorar si hay exposición prevista.',
@@ -173,6 +173,329 @@ var NEW_RULES = [{
 
 /* Label/management texts aligned with the decisions above. */
 var TEXT_OVERRIDES = {
+  // Block 3 approved proposals; independent clinical validation pending.
+  DDI006: {
+    "management_es": "Riesgo de toxicidad grave por colchicina. Las fichas de potenciadores/régimen contemplan contraindicación o no coadministración en insuficiencia renal o hepática. Verificar producto, función renal y hepática, indicación y pauta con el equipo prescriptor. No ajustar ni sustituir automáticamente.",
+    "management_en": "Risk of serious colchicine toxicity. Booster/regimen product information contraindicates or advises against coadministration in renal or hepatic impairment. Verify product, renal and hepatic function, indication and regimen with the prescribing team. Do not automatically adjust or substitute.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://www.ema.europa.eu/en/documents/product-information/evotaz-epar-product-information_en.pdf",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/78947/FichaTecnica_78947.html"
+    ],
+    "drug_a": "Ritonavir / Cobicistat",
+    "mechanism_es": "Inhibición de CYP3A y P-gp: puede aumentar la exposición a colchicina.",
+    "mechanism_en": "CYP3A and P-gp inhibition may increase colchicine exposure.",
+    "cascade_relevance_es": "Posible toxicidad por colchicina con potenciadores; no inferir causalidad.",
+    "cascade_relevance_en": "Possible colchicine toxicity with boosters; do not infer causality.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "colchicine"
+        ],
+        "es": "Contraindicación condicionada a la ficha y función renal/hepática; no se ha verificado el contexto del paciente.",
+        "en": "Contraindication depends on product information and renal/hepatic function; patient context has not been verified.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/evotaz-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/78947/FichaTecnica_78947.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "colchicine"
+        ],
+        "es": "Contraindicación condicionada a la ficha y función renal/hepática; no se ha verificado el contexto del paciente.",
+        "en": "Contraindication depends on product information and renal/hepatic function; patient context has not been verified.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/evotaz-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/78947/FichaTecnica_78947.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      }
+    ]
+  },
+  DDI016: {
+    "management_es": "Revisar el régimen completo con el equipo especialista; no cambiar ni ajustar automáticamente.",
+    "management_en": "Review the full regimen with the specialist team; do not switch or adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+    ],
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Inducción de CYP3A: reducción de exposición a elvitegravir/cobicistat; con rifabutina también puede aumentar su metabolito activo.",
+    "mechanism_en": "CYP3A induction reduces elvitegravir/cobicistat exposure; with rifabutin its active metabolite may also increase.",
+    "consequence_es": "Riesgo de pérdida de eficacia antirretroviral y resistencias; con rifabutina también toxicidad.",
+    "consequence_en": "Risk of loss of ART efficacy and resistance; with rifabutin also toxicity.",
+    "cascade_relevance_es": "Coinfección TB-VIH: revisar la rifamicina y el régimen completo.",
+    "cascade_relevance_en": "TB-HIV coinfection: review the rifamycin and full regimen.",
+    "pair_guidance": [
+      {
+        "a": "elvitegravir",
+        "b": [
+          "rifampicin"
+        ],
+        "es": "Coadministración contraindicada con elvitegravir/cobicistat por riesgo de pérdida de eficacia y resistencia. Revisión prioritaria del régimen completo con el equipo especialista.",
+        "en": "Coadministration with elvitegravir/cobicistat is contraindicated due to risk of loss of efficacy and resistance. Priority specialist review of the full regimen.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "elvitegravir",
+        "b": [
+          "rifabutin"
+        ],
+        "es": "Coadministración no recomendada; posible pérdida de exposición a elvitegravir/cobicistat y aumento del metabolito activo de rifabutina. Si excepcionalmente necesaria, manejo y seguimiento según ficha y especialista; no ajustar automáticamente.",
+        "en": "Coadministration is not recommended; potential reduction in elvitegravir/cobicistat exposure and increased exposure to the active rifabutin metabolite. If exceptionally necessary, specialist management and monitoring according to product information; no automatic adjustment.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI023: {
+    "management_es": "Revisar régimen completo y tratamiento anticonvulsivante con los especialistas; no sustituir ni ajustar automáticamente.",
+    "management_en": "Review the full regimen and anticonvulsant therapy with specialists; do not automatically substitute or adjust.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=18",
+      "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+    ],
+    "mechanism_es": "Inducción por anticonvulsivantes: posible pérdida de exposición antirretroviral. Con ritonavir algunos anticonvulsivantes pueden cambiar de exposición de forma dependiente del fármaco y régimen.",
+    "mechanism_en": "Anticonvulsant induction may reduce ART exposure. With ritonavir, some anticonvulsant exposures may change depending on drug and regimen.",
+    "pair_guidance": [
+      {
+        "a": "cobicistat",
+        "b": [
+          "carbamazepine",
+          "phenytoin",
+          "phenobarbital"
+        ],
+        "es": "Coadministración contraindicada con estos inductores potentes según fichas aplicables; riesgo de pérdida de eficacia antirretroviral. Revisar régimen completo y tratamiento anticonvulsivante con los especialistas.",
+        "en": "Coadministration with these strong inducers is contraindicated according to applicable product information; risk of loss of ART efficacy. Review the full regimen and anticonvulsant therapy with specialists.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=18",
+          "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "phenytoin",
+          "phenobarbital"
+        ],
+        "es": "Interacción dependiente del IP y del anticonvulsivante. Con darunavir/ritonavir no se deben coadministrar fenitoína/fenobarbital; otras pautas requieren consulta de su ficha específica. No sustituir ni ajustar automáticamente.",
+        "en": "Interaction depends on PI and anticonvulsant. With darunavir/ritonavir, phenytoin/phenobarbital should not be coadministered; other regimens require their specific product information. Do not automatically substitute or adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=18",
+          "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "regimen_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "carbamazepine"
+        ],
+        "es": "Interacción bidireccional dependiente del IP. Con darunavir/ritonavir, carbamazepina requiere valoración y monitorización individual; otras pautas requieren consulta de su ficha específica. No sustituir ni ajustar automáticamente.",
+        "en": "Bidirectional interaction depends on PI. With darunavir/ritonavir, carbamazepine requires individual assessment and monitoring; other regimens require their specific product information. Do not automatically substitute or adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=18",
+          "https://cima.aemps.es/cima/dochtml/ft/01172005/FT_01172005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "regimen_dependent",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI025: {
+    "management_es": "Rifampicina reduce la exposición a dolutegravir. La ficha contempla ajuste en ausencia de resistencia a inhibidores de integrasa; si existe resistencia, evitar la combinación. Revisar historial de resistencia, régimen completo, inicio y finalización de rifampicina y posible inducción residual con el especialista. No ajustar automáticamente.",
+    "management_en": "Rifampicin reduces dolutegravir exposure. Product information addresses regimen adjustment when integrase inhibitor resistance is absent; avoid the combination if resistance is present. Review resistance history, full regimen, rifampicin start and stop dates and possible residual induction with the specialist. Do not adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113892001/FT_113892001.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/mycobacterium"
+    ],
+    "mechanism_es": "Inducción de UGT1A1/CYP3A por rifampicina: reducción de exposición a dolutegravir.",
+    "mechanism_en": "Rifampicin induction of UGT1A1/CYP3A reduces dolutegravir exposure.",
+    "cascade_relevance_es": "Coinfección TB-VIH: revisión individual de resistencia y pauta.",
+    "cascade_relevance_en": "TB-HIV coinfection: individual review of resistance and regimen."
+  },
+  DDI026: {
+    "management_es": "Riesgo de pérdida de exposición y eficacia; revisar régimen completo con el especialista. No cambiar ni ajustar automáticamente.",
+    "management_en": "Risk of reduced exposure and efficacy; review the full regimen with the specialist. Do not switch or adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+    ],
+    "cascade_relevance_es": "Coinfección TB-VIH: revisar rifamicina y régimen completo.",
+    "cascade_relevance_en": "TB-HIV coinfection: review the rifamycin and full regimen.",
+    "pair_guidance": [
+      {
+        "a": "bictegravir",
+        "b": [
+          "rifampicin"
+        ],
+        "es": "Rifampicina: contraindicación en ficha técnica.",
+        "en": "Rifampicin: contraindicated in product information.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "rifabutin"
+        ],
+        "es": "Rifabutina: coadministración no recomendada.",
+        "en": "Rifabutin: coadministration not recommended.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI043: {
+    "management_es": "Rifampicina reduce la exposición a raltegravir. La presentación de 400 mg permite considerar ajuste bajo especialista si la asociación es inevitable en adultos; la pauta de 1.200 mg una vez al día no está recomendada. Verificar formulación y pauta reales y respuesta virológica; no ajustar automáticamente.",
+    "management_en": "Rifampicin reduces raltegravir exposure. The 400 mg formulation allows specialist-directed adjustment if coadministration is unavoidable in adults; the 1,200 mg once-daily regimen is not recommended. Verify actual formulation, regimen and virological response; do not adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html"
+    ],
+    "mechanism_es": "Inducción de UGT1A1: reducción de exposición a raltegravir; impacto clínico incierto.",
+    "mechanism_en": "UGT1A1 induction reduces raltegravir exposure; clinical impact uncertain.",
+    "cascade_relevance_es": "Coinfección TB-VIH: confirmar formulación y pauta.",
+    "cascade_relevance_en": "TB-HIV coinfection: verify formulation and regimen."
+  },
+  DDI052: {
+    "management_es": "Revisar el régimen completo, indicación, eficacia y toxicidad con especialista. No ajustar automáticamente.",
+    "management_en": "Review the full regimen, indication, efficacy and toxicity with a specialist. Do not adjust automatically.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=21",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://www.ema.europa.eu/en/documents/product-information/rezolsta-epar-product-information_en.pdf#page=14"
+    ],
+    "severity": "MAJOR",
+    "mechanism_es": "Rifabutina induce CYP3A y es sustrato de CYP3A; los potenciadores pueden aumentar la exposición a rifabutina/metabolito y la inducción puede reducir la exposición del TAR, según régimen.",
+    "mechanism_en": "Rifabutin induces and is a substrate of CYP3A; boosters may increase rifabutin/metabolite exposure and induction may reduce ART exposure depending on regimen.",
+    "consequence_es": "Riesgo de toxicidad por rifabutina (uveítis, neutropenia) y pérdida de eficacia del TAR o antimicobacteriano.",
+    "consequence_en": "Risk of rifabutin toxicity (uveitis, neutropenia) and loss of ART or antimycobacterial efficacy.",
+    "cascade_relevance_es": "Coinfección TB/MAC-VIH: seleccionar manejo individualizado según régimen.",
+    "cascade_relevance_en": "TB/MAC-HIV coinfection: individualized regimen management.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "rifabutin"
+        ],
+        "es": "Interacción bidireccional dependiente del régimen; puede aumentar la exposición a rifabutina y su metabolito. Revisar indicación, pauta, hemograma y riesgo de uveítis con especialista según ficha y guía de TB/MAC.",
+        "en": "Regimen-dependent bidirectional interaction; rifabutin and metabolite exposure may increase. Review indication, regimen, blood count and uveitis risk with the specialist according to product information and TB/MAC guidance.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=21",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/rezolsta-epar-product-information_en.pdf#page=14"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "regimen_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "rifabutin"
+        ],
+        "es": "Coadministración no recomendada en las fichas revisadas; riesgo de pérdida de eficacia del TAR y toxicidad por rifabutina. Si excepcionalmente necesaria, manejo especializado conforme al producto e indicación. No ajustar automáticamente.",
+        "en": "Coadministration is not recommended in the reviewed product information; risk of ART loss of efficacy and rifabutin toxicity. If exceptionally necessary, specialist management according to product and indication. Do not adjust automatically.",
+        "sources": [
+          "https://www.ema.europa.eu/es/documents/product-information/prezista-epar-product-information_es.pdf#page=21",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/rezolsta-epar-product-information_en.pdf#page=14"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI061: {
+    "management_es": "Aplicable a rilpivirina oral. Solo antagonistas H2 que permitan administración una vez al día; según ficha, el H2 debe tomarse al menos 12 h antes o al menos 4 h después de rilpivirina. Confirmar vía, formulación y horario con el equipo prescriptor. No aplica a la formulación IM confirmada exclusivamente.",
+    "management_en": "Applies to oral rilpivirine. Only H2 antagonists that can be taken once daily; according to product information, take the H2 antagonist at least 12 h before or at least 4 h after rilpivirine. Confirm route, formulation and timing with the prescribing team. Does not apply to confirmed exclusively IM exposure.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/83",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+      "https://www.ema.europa.eu/es/documents/product-information/edurant-epar-product-information_es.pdf#page=33",
+      "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html"
+    ],
+    "source": "Clinical reviewer decision D1 (2026-11-13), updated after PR83 approval; see product information"
+  },
+
   // Block 2: approved owner scope; independent clinical validation remains pending.
   DDI019: {
     "management_es": "Combinación contraindicada con inhibidores potentes del CYP3A según las fichas técnicas aplicables. Riesgo de toxicidad antipsicótica grave. Revisión farmacéutica y del equipo prescriptor; no iniciar ni ajustar automáticamente.",
@@ -615,7 +938,7 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.7.0';
+    kb.version = '1.8.0';
     kb.last_updated = '2026-12-28';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');

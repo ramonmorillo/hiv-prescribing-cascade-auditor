@@ -2384,9 +2384,13 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
       result.applicability_note_es = 'Revisión farmacéutica individual imprescindible; validación clínica independiente pendiente.';
       result.applicability_note_en = 'Individual pharmacist review is required; independent clinical validation is pending.';
     }
-    if (rule.id === 'DDI020' && rule.review_proposal) {
+    if (['DDI020', 'DDI025'].indexOf(rule.id) !== -1 && rule.review_proposal) {
       result.applicability_note_es += ' Considerar exposición reciente y posible persistencia del efecto; no se calcula el periodo residual.';
       result.applicability_note_en += ' Consider recent exposure and possible persistence; the residual period is not calculated.';
+    }
+    if (rule.id === 'DDI061' && rule.review_proposal) {
+      result.applicability_note_es += ' ' + rule.applicability_note_es;
+      result.applicability_note_en += ' ' + rule.applicability_note_en;
     }
     if (rule.id === 'DDI014' && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
@@ -2403,9 +2407,14 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     // verified product, indication, dose or treatment phase from free text or
     // from an ingredient-level reviewed medication list. Keep the highest
     // priority when the formal contraindication depends on missing context.
-    if (['DDI022', 'DDI045', 'DDI056'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+    if (['DDI006', 'DDI016', 'DDI022', 'DDI023', 'DDI026', 'DDI045', 'DDI052', 'DDI056'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
       result.alert_priority = (!result.active_pair_guidance.length || result.active_pair_guidance.some(function (g) { return g.alert_priority === 'MAXIMUM'; })) ? 'MAXIMUM' : 'MAJOR';
+      // A formally contraindicated pair takes precedence over any less
+      // restrictive pair in this rule. The KB base is a conservative fallback.
+      if (['DDI016', 'DDI023', 'DDI026'].indexOf(rule.id) !== -1 && result.active_pair_guidance.length) {
+        result.severity = result.active_pair_guidance.some(function (g) { return g.severity === 'CONTRAINDICATED'; }) ? 'CONTRAINDICATED' : 'MAJOR';
+      }
       result.regulatory_statuses = uniqueStrings(result.active_pair_guidance.map(function (g) { return g.regulatory_status; }));
       ['es', 'en'].forEach(function (lang) {
         result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
@@ -2419,7 +2428,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
             }).join(' ') || rule[key];
           });
         }
-        if (result.alert_priority === 'MAXIMUM') {
+        if (result.alert_priority === 'MAXIMUM' && result.severity !== 'CONTRAINDICATED') {
           result['applicability_note_' + lang] = lang === 'es'
             ? 'Prioridad máxima: estatus regulatorio dependiente del contexto o de la ficha. No equivale a una contraindicación confirmada para este paciente. Revisión farmacéutica imprescindible; validación clínica independiente pendiente.'
             : 'Maximum priority: regulatory status depends on context or product information. This is not a confirmed contraindication for this patient. Pharmacist review required; independent clinical validation pending.';

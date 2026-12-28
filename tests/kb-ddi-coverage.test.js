@@ -110,9 +110,9 @@ function run() {
     const ids = (text) => CE.buildCaseModel(text, kb, { lang: 'es' }).currentInteractions.map((i) => i.id + '/' + i.severity);
     const has = (text, expected) => JSON.stringify(ids(text).sort()) === JSON.stringify(expected.slice().sort());
     assert('D1: rilpivirine + PPI → only DDI018 CONTRAINDICATED', has('Odefsey. Omeprazol 20 mg.', ['DDI018/CONTRAINDICATED']));
-    assert('D1: rilpivirine + H2 blocker → only DDI061 MODERATE (separate 12 h)',
+    assert('D1: rilpivirine + H2 blocker → only DDI061 MODERATE (H2 12 h before / 4 h after)',
       has('Rilpivirina 25 mg. Famotidina 20 mg.', ['DDI061/MODERATE']) &&
-      /12 h/.test(kb.ddiWatchlist.interactions.find((r) => r.id === 'DDI061').management_es));
+      /12 h antes.*4 h después/.test(kb.ddiWatchlist.interactions.find((r) => r.id === 'DDI061').management_es));
     assert('D3: efavirenz + methadone → one alert (DDI024)', has('Efavirenz 600 mg. Metadona 80 mg.', ['DDI024/MAJOR']));
     assert('D3: Kaletra + sildenafil → one alert (DDI002) carrying the PAH contraindication note',
       has('Kaletra. Sildenafilo 20 mg/8h.', ['DDI002/MAJOR']) &&

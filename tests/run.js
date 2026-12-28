@@ -22,6 +22,7 @@ const suites = [
   './medication-state-reconciliation.test.js',
   './ddi-block1.test.js',
   './ddi-block2.test.js',
+  './ddi-block3.test.js',
   './multi-candidate-cascades.test.js',
   './final-adjustments.test.js',
   './static-i18n.test.js',

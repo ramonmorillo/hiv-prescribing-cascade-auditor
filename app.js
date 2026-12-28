@@ -3349,7 +3349,7 @@ function renderInteractionsSection(views) {
     return value ? '<div class="ddi-card__row"><dt>' + tUI(label) + '</dt><dd>' + escHtml(value) + '</dd></div>' : '';
   };
   var cards = views.map(function (v) {
-    var severityClass = 'ddi-card--' + (v.alert_priority === 'MAXIMUM' ? 'maximum' : String(v.severity || 'unknown').toLowerCase());
+    var severityClass = 'ddi-card--' + (v.alert_priority === 'MAXIMUM' && v.severity !== 'CONTRAINDICATED' ? 'maximum' : String(v.severity || 'unknown').toLowerCase());
     return (
       '<article class="ddi-card ' + severityClass + '" aria-label="' + escHtml(v.severity_label + ': ' + v.drugs_involved.join(' + ')) + '">' +
         '<header class="ddi-card__head">' +

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — DDI bloque 3 (v1.8.0, 2026-12-28)
+
+- Ocho reglas (DDI006/016/023/025/026/043/052/061) según aprobación del PR83 en conversación. 59 activas, 312 pares (+cobicistat/colchicina); clasificación por par y prioridad máxima condicionada, H2 oral con separación asimétrica, sin dosis automática. Validación independiente pendiente. Véase docs/validation/ddi-block3-implementation-2026-12-28.md.
+
 ## Unreleased — DDI bloque 2 (v1.7.0, 2026-12-28)
 
 - Ocho reglas (DDI019/022/040/045/046/049/053/056) con aprobación del responsable tras PR80/81; validación clínica independiente pendiente. 59 reglas activas, 311 pares (+3 TAF). DDI022/045/056: estatus y prioridad separados, sin inferir marca, dosis, indicación ni fase; conflicto Rezolsta conserva prioridad máxima. Véase docs/validation/ddi-block2-implementation-2026-12-28.md.
