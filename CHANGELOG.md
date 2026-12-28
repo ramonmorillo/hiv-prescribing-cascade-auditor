@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — DDI bloque 4 (v1.9.0, 2026-12-28)
+
+- Ocho reglas (DDI001/002/003/008/011/013/017/028) aprobadas tras PR85; 59 activas, 314 pares (+DRV/ATV con rosuvastatina). DDI054 permanece fusionada. Gravedad por par, prioridad máxima diferenciada de contraindicación formal, sin dosis ni sustitución automática. Validación independiente pendiente; BIC-metformina y exposición residual fuera del alcance. Véase docs/validation/ddi-block4-implementation-2026-12-28.md.
+
 ## Unreleased — DDI bloque 3 (v1.8.0, 2026-12-28)
 
 - Ocho reglas (DDI006/016/023/025/026/043/052/061) según aprobación del PR83 en conversación. 59 activas, 312 pares (+cobicistat/colchicina); clasificación por par y prioridad máxima condicionada, H2 oral con separación asimétrica, sin dosis automática. Validación independiente pendiente. Véase docs/validation/ddi-block3-implementation-2026-12-28.md.

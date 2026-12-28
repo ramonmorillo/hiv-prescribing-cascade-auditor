@@ -23,6 +23,7 @@ for(const r of rules)for(const a of r.participants_a)for(const b of r.participan
 if(kb.ddiWatchlist.version==='1.6.0' && owners.size!==308) throw Error('Expected 308 non-excluded pairs, got '+owners.size);
 if(kb.ddiWatchlist.version==='1.7.0' && owners.size!==311) throw Error('Expected 311 non-excluded pairs, got '+owners.size);
 if(kb.ddiWatchlist.version==='1.8.0' && owners.size!==312) throw Error('Expected 312 non-excluded pairs, got '+owners.size);
+if(kb.ddiWatchlist.version==='1.9.0' && owners.size!==314) throw Error('Expected 314 non-excluded pairs, got '+owners.size);
 const scenarios=[
  ['S01','es','Toma dolutegravir. No se suspendió metformina.',{active:['metformin'],present:['DDI003']}],
  ['S02','es','Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.',{active:['metformin'],present:['DDI003']}],

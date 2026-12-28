@@ -14,7 +14,7 @@ function run(){
  reset(); console.log('== ddi-block1.test.js ==');
  const kb=loadKB('prod'), dev=loadKB('dev');
  assertEqual('prod/dev synchronized',kb.ddiWatchlist,dev.ddiWatchlist);
- assertEqual('version',kb.ddiWatchlist.version,'1.8.0');
+ assertEqual('version',kb.ddiWatchlist.version,'1.9.0');
  const rules=kb.ddiWatchlist.interactions.filter(x=>x.status!=='merged');
  assertEqual('active count',rules.length,59);
  const expected={DDI010:'MAJOR',DDI020:'CONTRAINDICATED',DDI014:'MAJOR',DDI034:'MODERATE'};
@@ -65,7 +65,7 @@ function run(){
  assert('no unobserved Mg/Al',x.active_pair_guidance.every(g=>g.b.every(b=>['calcium carbonate','ferrous sulfate'].includes(b))));
  assert('source per pair',x.active_pair_guidance.every(g=>g.sources.length>0));
  for(const lang of ['es','en']){
-  let v=RC.interactionView(x,lang);assertEqual('reported version '+lang,v.ddi_kb_version,'1.8.0');
+  let v=RC.interactionView(x,lang);assertEqual('reported version '+lang,v.ddi_kb_version,'1.9.0');
   assertEqual('reported guidance '+lang,v.active_pair_guidance.length,4);
   assertEqual('reported management '+lang,v.management,x['management_'+lang]);
   assert('reported sources '+lang,v.active_pair_guidance.every(g=>g.sources.length&&g.guidance));

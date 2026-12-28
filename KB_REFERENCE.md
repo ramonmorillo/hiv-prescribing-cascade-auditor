@@ -159,9 +159,9 @@ Los patrones con evidencia observacional débil o muy contexto-dependiente se ma
 
 **Descripción:** Interacciones fármaco-fármaco (IFF) de relevancia clínica en PVVIH. Se evalúan de forma independiente a las cascadas, se muestran en una sección propia (pasos 4 y 6, texto clínico, CSV) ordenadas por gravedad y nunca se suprimen.
 
-**Versión:** 1.8.0 · **Actualizado:** 2026-12-28 · **Entradas PROD:** 61 (59 activas: 12 CONTRAINDICATED · 30 MAJOR · 17 MODERATE; 2 retiradas por duplicadas)
+**Versión:** 1.9.0 · **Actualizado:** 2026-12-28 · **Entradas PROD:** 61 (59 activas: 12 CONTRAINDICATED · 32 MAJOR · 15 MODERATE; 2 retiradas por duplicadas)
 
-Las reglas DDI006, DDI022, DDI045 y DDI056 distinguen gravedad base y prioridad máxima de verificación sin confirmar una contraindicación dependiente del contexto. 312 pares canónicos; la identificación comercial, la indicación y la pauta requieren verificación profesional. DDI016/023/026 clasifican por par activo y conservan la gravedad máxima si coinciden varios pares; las cifras de gravedad anteriores corresponden a la KB base.
+Las reglas DDI002, DDI006, DDI013, DDI022, DDI045 y DDI056 distinguen gravedad base y prioridad máxima de verificación sin confirmar una contraindicación dependiente del contexto. 314 pares canónicos; la identificación comercial, la indicación y la pauta requieren verificación profesional. DDI002/008/016/023/026 clasifican por par activo y conservan la gravedad máxima si coinciden varios pares; las cifras de gravedad anteriores corresponden a la KB base.
 
 ### Estructura de cada entrada
 
