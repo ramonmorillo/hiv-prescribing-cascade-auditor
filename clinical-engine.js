@@ -1323,8 +1323,9 @@ function resolveClassifiedMentions(corrected, resolver) {
 /* Route evidence is restricted to this ingredient and an unambiguous product
    name or immediate explicit route. Mixed or unknown routes remain unknown. */
 function documentedRilpivirineRoute(text, m, nextPosition) {
-  if (normalizeDrugText(m.canonical) !== 'rilpivirine') return null;
+  var canonical = normalizeDrugText(m.canonical);
   var name = normalizeDrugText(m.original_mention || m.mention);
+  if (canonical !== 'rilpivirine' && !(canonical === 'cabotegravir' && name === 'cabenuva')) return null;
   var after = afterMentionClause(text, m.actual_start_index, m);
   if (nextPosition) {
     var beforeNext = normalizeDrugText(text.slice(m.actual_start_index + mentionLength(m), nextPosition.index));
@@ -1337,8 +1338,8 @@ function documentedRilpivirineRoute(text, m, nextPosition) {
   var im = /^(?:\d+(?:[.,]\d+)?\s*mg\s+)?(?:via\s+)?(?:intramuscular|im|inyectable|injectable)\b/.test(after);
   var oral = /^(?:\d+(?:[.,]\d+)?\s*mg\s+)?(?:via\s+)?(?:oral|po|comprimidos?|tablets?)\b/.test(after);
   var oralProduct = name === 'edurant' || /^(?:odefsey|eviplera|complera|juluca)$/.test(name);
-  if ((name === 'rekambys' || im) && !oral && !oralProduct) return 'intramuscular';
-  if ((oralProduct || oral) && !im && name !== 'rekambys') return 'oral';
+  if ((name === 'rekambys' || name === 'cabenuva' || im) && !oral && !oralProduct) return 'intramuscular';
+  if ((oralProduct || oral) && !im && name !== 'rekambys' && name !== 'cabenuva') return 'oral';
   return null;
 }
 
@@ -2306,7 +2307,7 @@ var DDI_SEVERITY_RANK = { CONTRAINDICATED: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
  * exact canonical participant on both sides; class matching is only available
  * to rules explicitly marked class_based. Results are ordered by severity so
  * every surface lists contraindications first. */
-function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusions, ironEvidence) {
+function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusions, ironEvidence, activeRouteEvidence) {
   var meds = activeMedications || [];
   var names = meds.map(function (m) { return normalizeDrugText(m.normalized_name); });
   var classes = meds.map(function (m) { return normalizeDrugText(m.drug_class); });
@@ -2392,7 +2393,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
       result.applicability_note_es += ' ' + rule.applicability_note_es;
       result.applicability_note_en += ' ' + rule.applicability_note_en;
     }
-    if (rule.id === 'DDI061' && rule.review_proposal) {
+    if (['DDI018', 'DDI061'].indexOf(rule.id) !== -1 && rule.review_proposal) {
       result.applicability_note_es += ' ' + rule.applicability_note_es;
       result.applicability_note_en += ' ' + rule.applicability_note_en;
     }
@@ -2444,8 +2445,42 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     }
     // Blocks 4–5: actual pair severity and clinical review priority are separate.
     // Sildenafil indication, midazolam route and booster regimen are not inferred from free text.
-    if (['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+    if (['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060', 'DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
+      // Block 6: only evidence linked to current exposure can resolve context.
+      // Independently mentioned boosters do not confirm a specific regimen.
+      function linkedRegimen(pi, booster) {
+        return meds.some(function (m) {
+          return normalizeDrugText(m.normalized_name) === pi && m.brand &&
+            (m.active_ingredients || []).map(normalizeDrugText).indexOf(booster) !== -1 &&
+            meds.some(function (b) { return normalizeDrugText(b.normalized_name) === booster &&
+              b.brand && normalizeDrugText(b.brand) === normalizeDrugText(m.brand); });
+        });
+      }
+      var block6 = ['DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1;
+      if (block6) {
+        result.active_pair_guidance = result.active_pair_guidance.map(function (g) {
+          var variant = null, variants = g.context_variants || {};
+          if (rule.id === 'DDI015' && g.a === 'ritonavir') {
+            if (present('darunavir') || present('atazanavir')) variant = variants.formal_ci;
+            else if (linkedRegimen('lopinavir', 'ritonavir') &&
+              !['saquinavir','tipranavir','fosamprenavir','indinavir','nelfinavir'].some(present)) variant = variants.lpv;
+          }
+          if (rule.id === 'DDI018') {
+            var oral = meds.some(function (m) { return normalizeDrugText(m.normalized_name) === 'rilpivirine' && m.route === 'oral'; }) ||
+              (activeRouteEvidence || []).some(function (m) { return normalizeDrugText(m.canonical) === 'rilpivirine' && m.route === 'oral'; });
+            if (oral) variant = variants.oral;
+          }
+          if (rule.id === 'DDI041' && (linkedRegimen('atazanavir', 'ritonavir') || linkedRegimen('atazanavir', 'cobicistat'))) variant = variants.boosted;
+          var resolved = Object.assign({}, g, variant || {});
+          delete resolved.context_variants;
+          return resolved;
+        });
+        // Do not list a clinically excluded pair as a contributing participant.
+        result.active_participants_a = uniqueStrings(result.active_pair_guidance.map(function (g) { return g.a; }));
+        result.active_participants_b = uniqueStrings(result.active_pair_guidance.reduce(function (a, g) { return a.concat(g.b); }, []));
+        result.active_participants = uniqueStrings(result.active_participants_a.concat(result.active_participants_b));
+      }
       var pairRanks = { MAXIMUM: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
       if (result.active_pair_guidance.length) {
         result.severity = result.active_pair_guidance.reduce(function (max, g) {
@@ -2475,6 +2510,12 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
           } else if (rule.id === 'DDI002') {
             result['severity_label_' + lang] = lang === 'es' ? 'Contraindicación condicionada a indicación' : 'Contraindication depends on indication';
             result['applicability_note_' + lang] += lang === 'es' ? ' No equivale a una contraindicación confirmada: verificar indicación y producto.' : ' Not a confirmed contraindication: verify indication and product.';
+          } else if (rule.id === 'DDI015' || rule.id === 'DDI018') {
+            var notRecommended = result.regulatory_statuses.indexOf('not_recommended') !== -1 && result.regulatory_statuses.indexOf('conditional_contraindication') === -1;
+            result['severity_label_' + lang] = notRecommended
+              ? (lang === 'es' ? 'No recomendado — prioridad máxima' : 'Not recommended — maximum priority')
+              : (lang === 'es' ? 'Contraindicación condicionada — verificar contexto' : 'Conditional contraindication — verify context');
+            result['applicability_note_' + lang] += lang === 'es' ? ' Prioridad máxima; no equivale a una contraindicación formal confirmada para toda exposición.' : ' Maximum priority; not a confirmed formal contraindication for every exposure.';
           } else if (rule.id === 'DDI013') {
             result['severity_label_' + lang] = lang === 'es' ? 'Interacción mayor — revisión prioritaria' : 'Major interaction — priority review';
             result['applicability_note_' + lang] += lang === 'es' ? ' Prioridad máxima por margen terapéutico estrecho, no contraindicación universal.' : ' Maximum priority due to narrow therapeutic index, not a universal contraindication.';
@@ -4180,7 +4221,8 @@ function buildCaseModel(noteText, kb, options) {
   var inactiveOrNegatedMedications = allMedicationMentions.filter(function (m) { return !isActiveMedication(m); });
   var interactionApplicabilityExclusions = [];
   var currentInteractions = evaluateCurrentInteractions(kb, medications, interactionApplicabilityExclusions,
-    ddi014IronEvidence(corrected, activeMentions, reviewedInput && Array.isArray(reviewedInput.medications)));
+    ddi014IronEvidence(corrected, activeMentions, reviewedInput && Array.isArray(reviewedInput.medications)),
+    reviewedInput && Array.isArray(reviewedInput.medications) ? null : activeMentions);
   interactionApplicabilityExclusions.filter(function (e) {
     return e.rule_id === 'DDI014' && e.reason === 'no_oral_iron_exposure_supported_by_mentions';
   }).forEach(function (e) {
