@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — DDI bloque 5 (v1.10.0, 2026-12-28)
+
+- Ocho reglas (DDI005/021/029/032/035/037/051/060) aprobadas tras PR87; 59 activas, 318 pares (+oxicodona y tramadol con RTV/COBI). Midazolam: prioridad máxima condicionada a vía; triazolam y RTV/diazepam CI formal. Salmeterol no recomendado; orientación específica para opioides, corticosteroides y digoxina, sin ajuste ni sustitución automáticos. BIC/COBI-metformina y riesgo residual pendientes. Validación independiente pendiente. Véase docs/validation/ddi-block5-implementation-2026-12-28.md.
+- Reconocimiento de marca Seretide/Advair (combinaciones v1.4.0): fluticasona más salmeterol, con fuentes oficiales y pruebas de suspensión/negación/duplicidad. No añade reglas ni pares clínicos.
+
 ## Unreleased — DDI bloque 4 (v1.9.0, 2026-12-28)
 
 - Ocho reglas (DDI001/002/003/008/011/013/017/028) aprobadas tras PR85; 59 activas, 314 pares (+DRV/ATV con rosuvastatina). DDI054 permanece fusionada. Gravedad por par, prioridad máxima diferenciada de contraindicación formal, sin dosis ni sustitución automática. Validación independiente pendiente; BIC-metformina y exposición residual fuera del alcance. Véase docs/validation/ddi-block4-implementation-2026-12-28.md.
