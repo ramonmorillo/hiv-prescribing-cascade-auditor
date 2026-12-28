@@ -2388,7 +2388,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
       result.applicability_note_es += ' Considerar exposición reciente y posible persistencia del efecto; no se calcula el periodo residual.';
       result.applicability_note_en += ' Consider recent exposure and possible persistence; the residual period is not calculated.';
     }
-    if (['DDI008', 'DDI028'].indexOf(rule.id) !== -1 && rule.review_proposal) {
+    if (['DDI008', 'DDI028', 'DDI032', 'DDI035'].indexOf(rule.id) !== -1 && rule.review_proposal) {
       result.applicability_note_es += ' ' + rule.applicability_note_es;
       result.applicability_note_en += ' ' + rule.applicability_note_en;
     }
@@ -2442,9 +2442,9 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
         }
       });
     }
-    // Block 4: actual pair severity and clinical review priority are separate.
-    // Sildenafil indication and booster regimen are not inferred from free text.
-    if (['DDI002', 'DDI008', 'DDI013'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+    // Blocks 4–5: actual pair severity and clinical review priority are separate.
+    // Sildenafil indication, midazolam route and booster regimen are not inferred from free text.
+    if (['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
       var pairRanks = { MAXIMUM: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
       if (result.active_pair_guidance.length) {
@@ -2460,8 +2460,19 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
         result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
           return g.a + ' + ' + g.b.join(', ') + ': ' + g[lang];
         }).join(' ');
+        if (rule.id === 'DDI035') {
+          ['mechanism', 'consequence'].forEach(function (field) {
+            var key = field + '_' + lang;
+            result[key] = result.active_pair_guidance.map(function (g) {
+              return g.a + ' + ' + g.b.join(', ') + ': ' + g[key];
+            }).join(' ') || rule[key];
+          });
+        }
         if (result.alert_priority === 'MAXIMUM' && result.severity !== 'CONTRAINDICATED') {
-          if (rule.id === 'DDI002') {
+          if (rule.id === 'DDI005') {
+            result['severity_label_' + lang] = lang === 'es' ? 'Contraindicación condicionada a vía — verificar' : 'Contraindication depends on route — verify';
+            result['applicability_note_' + lang] += lang === 'es' ? ' La vía de midazolam no se verifica: CI oral; la vía parenteral requiere vigilancia intensiva. No es una contraindicación confirmada para toda vía.' : ' Midazolam route is not verified: oral use is contraindicated; parenteral use requires intensive monitoring. Not a confirmed contraindication for every route.';
+          } else if (rule.id === 'DDI002') {
             result['severity_label_' + lang] = lang === 'es' ? 'Contraindicación condicionada a indicación' : 'Contraindication depends on indication';
             result['applicability_note_' + lang] += lang === 'es' ? ' No equivale a una contraindicación confirmada: verificar indicación y producto.' : ' Not a confirmed contraindication: verify indication and product.';
           } else if (rule.id === 'DDI013') {

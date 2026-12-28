@@ -58,8 +58,8 @@ var PARTICIPANTS = {
     /* D3: efavirenz + vitamin K antagonist is handled by the specific DDI031. */
     excluded_pairs: [['efavirenz', 'warfarin'], ['efavirenz', 'acenocoumarol']] },
   DDI005: { a: BOOSTERS, b: ['midazolam', 'triazolam'],
-    note_es: 'La regla aplica a midazolam/triazolam ORALES; la vía no se verifica en la nota.',
-    note_en: 'The rule applies to ORAL midazolam/triazolam; route is not verified from the note.' },
+    note_es: 'La vía de midazolam no se verifica en la nota; consultar orientación por par activo.',
+    note_en: 'Midazolam route is not verified from the note; see active pair guidance.' },
   DDI006: { a: BOOSTERS, b: ['colchicine'] },
   DDI007: { a: ['efavirenz'], b: ['methadone'] },
   DDI008: { a: ['tenofovir disoproxil fumarate'], b: NSAIDS.concat(AMINOGLYCOSIDES),
@@ -98,14 +98,14 @@ var PARTICIPANTS = {
   DDI029: { a: BOOSTERS, b: ['trazodone'] },
   DDI030: { a: BOOSTERS, b: ['amlodipine', 'felodipine', 'nifedipine'] },
   DDI031: { a: ['efavirenz', 'etravirine'], b: ['warfarin', 'acenocoumarol'] },
-  DDI032: { a: BOOSTERS, b: ['fentanyl', 'alfentanil', 'buprenorphine'],
-    note_es: 'La regla se refiere a vía parenteral/transdérmica; la vía no se verifica en la nota.',
-    note_en: 'The rule refers to parenteral/transdermal routes; route is not verified from the note.' },
+  DDI032: { a: BOOSTERS, b: ['fentanyl', 'alfentanil', 'buprenorphine', 'oxycodone', 'tramadol'],
+    note_es: 'La vía, formulación, tolerancia e indicación no se verifican en la nota.',
+    note_en: 'Route, formulation, tolerance and indication are not verified from the note.' },
   DDI033: { a: ['lopinavir'], b: ['lamotrigine'] },
   DDI034: { a: ['efavirenz', 'etravirine'], b: ['clopidogrel'] },
   DDI035: { a: BOOSTERS, b: ['dexamethasone', 'methylprednisolone'],
-    note_es: 'La regla se refiere a uso sistémico prolongado; la duración no se verifica en la nota.',
-    note_en: 'The rule refers to prolonged systemic use; duration is not verified from the note.' },
+    note_es: 'La vía y duración no se verifican en la nota; no asumir seguridad con exposición breve o local.',
+    note_en: 'Route and duration are not verified from the note; do not assume brief or local exposure is safe.' },
   DDI036: { a: NON_NRTI_ARVS, b: ['hypericum'] },
   DDI037: { a: BOOSTERS, b: ['alprazolam', 'clonazepam', 'diazepam'] },
   DDI038: { a: ['atazanavir'], b: ['irinotecan'] },
@@ -175,6 +175,677 @@ var NEW_RULES = [{
 
 /* Label/management texts aligned with the decisions above. */
 var TEXT_OVERRIDES = {
+  DDI005: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "drug_b": "Midazolam / Triazolam (verify route)",
+    "management_es": "Confirmar vía, producto y pauta; revisión especializada, no ajustar ni retirar automáticamente.",
+    "management_en": "Verify route, product and regimen; specialist review, do not automatically adjust or withdraw.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "midazolam"
+        ],
+        "es": "La vía oral está contraindicada con el potenciador. La vía parenteral requiere entorno de monitorización intensiva y capacidad de tratar depresión respiratoria/sedación prolongada; verificar vía, producto y pauta con especialista. No ajustar automáticamente.",
+        "en": "Oral use is contraindicated with the booster. Parenteral use requires an intensive monitoring setting with capacity to manage respiratory depression/prolonged sedation; verify route, product and regimen with specialists. Do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "triazolam"
+        ],
+        "es": "Coadministración contraindicada por riesgo de sedación profunda y depresión respiratoria. Revisión prioritaria; no retirar ni sustituir automáticamente.",
+        "en": "Coadministration contraindicated due to risk of deep sedation and respiratory depression. Priority review; do not automatically withdraw or substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "midazolam"
+        ],
+        "es": "La vía oral está contraindicada con el potenciador. La vía parenteral requiere entorno de monitorización intensiva y capacidad de tratar depresión respiratoria/sedación prolongada; verificar vía, producto y pauta con especialista. No ajustar automáticamente.",
+        "en": "Oral use is contraindicated with the booster. Parenteral use requires an intensive monitoring setting with capacity to manage respiratory depression/prolonged sedation; verify route, product and regimen with specialists. Do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "triazolam"
+        ],
+        "es": "Coadministración contraindicada por riesgo de sedación profunda y depresión respiratoria. Revisión prioritaria; no retirar ni sustituir automáticamente.",
+        "en": "Coadministration contraindicated due to risk of deep sedation and respiratory depression. Priority review; do not automatically withdraw or substitute.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      }
+    ]
+  },
+  DDI021: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+    ],
+    "management_es": "Coadministración no recomendada por aumento de exposición a salmeterol y riesgo de efectos cardiovasculares graves. Revisar tratamiento respiratorio, síntomas y riesgo cardiovascular con el equipo prescriptor; no sustituir automáticamente.",
+    "management_en": "Coadministration is not recommended due to increased salmeterol exposure and risk of serious cardiovascular effects. Review respiratory treatment, symptoms and cardiovascular risk with the prescribing team; do not automatically substitute.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "salmeterol"
+        ],
+        "es": "Coadministración no recomendada según ficha.",
+        "en": "Coadministration not recommended according to product information.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "salmeterol"
+        ],
+        "es": "Coadministración no recomendada según ficha.",
+        "en": "Coadministration not recommended according to product information.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI029: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+    ],
+    "management_es": "Puede aumentar la exposición a trazodona. Revisar sedación, hipotensión, síncope, riesgo de caídas y riesgo cardiovascular con el equipo prescriptor; considerar ajuste individual según ficha, no ajuste o sustitución automáticos.",
+    "management_en": "Trazodone exposure may increase. Review sedation, hypotension, syncope, fall and cardiovascular risk with the prescribing team; consider individualized adjustment according to product information, not automatic adjustment or substitution."
+  },
+  DDI032: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+      "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+      "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+      "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+      "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+    ],
+    "drug_b": "Fentanyl / Alfentanil / Buprenorphine / Oxycodone / Tramadol (verify formulation)",
+    "management_es": "Confirmar formulación, indicación, tolerancia y régimen; no ajustar, interrumpir ni sustituir automáticamente.",
+    "management_en": "Verify formulation, indication, tolerance and regimen; do not automatically adjust, interrupt or substitute.",
+    "mechanism_es": "Interacción metabólica dependiente del opioide, formulación y pauta; puede variar la exposición al fármaco o a sus metabolitos.",
+    "mechanism_en": "Metabolic interaction depends on opioid, formulation and regimen; exposure to drug or metabolites may change.",
+    "consequence_es": "Riesgo de toxicidad opioide, incluida depresión respiratoria, o respuesta analgésica alterada según fármaco.",
+    "consequence_en": "Risk of opioid toxicity, including respiratory depression, or altered analgesic response depending on drug.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "fentanyl",
+          "oxycodone"
+        ],
+        "es": "Riesgo de exposición elevada y depresión respiratoria potencialmente grave. Verificar formulación, pauta, otros depresores y régimen; revisión especializada y vigilancia clínica.",
+        "en": "Risk of increased exposure and potentially serious respiratory depression. Verify formulation, regimen, other CNS depressants and ART; specialist review and clinical monitoring.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "alfentanil"
+        ],
+        "es": "Riesgo de depresión respiratoria prolongada o retardada; verificar pauta y entorno anestésico con especialista, con vigilancia apropiada.",
+        "en": "Risk of prolonged or delayed respiratory depression; verify regimen and anesthetic setting with specialists, with appropriate monitoring.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "buprenorphine"
+        ],
+        "es": "Interacción variable según IP/potenciador, vía e indicación. Confirmar formulación y tolerancia; vigilar sedación, toxicidad y respuesta. No reducir ni interrumpir automáticamente.",
+        "en": "Interaction varies by PI/booster, route and indication. Verify formulation and tolerance; monitor sedation, toxicity and response. Do not automatically reduce or interrupt.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "tramadol"
+        ],
+        "es": "Puede cambiar la exposición a tramadol y su metabolito activo; riesgo de toxicidad y de pérdida de eficacia analgésica. Consultar ficha específica y revisar respuesta, otros depresores y fármacos serotoninérgicos; no ajustar automáticamente.",
+        "en": "Tramadol and active metabolite exposure may change, with risk of toxicity and reduced analgesic efficacy. Verify product-specific information and review response, other CNS depressants and serotonergic drugs; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "fentanyl",
+          "oxycodone"
+        ],
+        "es": "Riesgo de exposición elevada y depresión respiratoria potencialmente grave. Verificar formulación, pauta, otros depresores y régimen; revisión especializada y vigilancia clínica.",
+        "en": "Risk of increased exposure and potentially serious respiratory depression. Verify formulation, regimen, other CNS depressants and ART; specialist review and clinical monitoring.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "alfentanil"
+        ],
+        "es": "Riesgo de depresión respiratoria prolongada o retardada; verificar pauta y entorno anestésico con especialista, con vigilancia apropiada.",
+        "en": "Risk of prolonged or delayed respiratory depression; verify regimen and anesthetic setting with specialists, with appropriate monitoring.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "buprenorphine"
+        ],
+        "es": "Interacción variable según IP/potenciador, vía e indicación. Confirmar formulación y tolerancia; vigilar sedación, toxicidad y respuesta. No reducir ni interrumpir automáticamente.",
+        "en": "Interaction varies by PI/booster, route and indication. Verify formulation and tolerance; monitor sedation, toxicity and response. Do not automatically reduce or interrupt.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "tramadol"
+        ],
+        "es": "Puede cambiar la exposición a tramadol y su metabolito activo; riesgo de toxicidad y de pérdida de eficacia analgésica. Consultar ficha específica y revisar respuesta, otros depresores y fármacos serotoninérgicos; no ajustar automáticamente.",
+        "en": "Tramadol and active metabolite exposure may change, with risk of toxicity and reduced analgesic efficacy. Verify product-specific information and review response, other CNS depressants and serotonergic drugs; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/83100/FT_83100.pdf#page=13",
+          "https://cima.aemps.es/cima/dochtml/ft/57471/FichaTecnica_57471.html",
+          "https://cima.aemps.es/cima/dochtml/ft/08441010/FT_08441010.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181336005/FT_1181336005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90478/FT_90478.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66575/FT_66575.html",
+          "https://cima.aemps.es/cima/dochtml/ft/65801/FT_65801.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64448/64448_ft.pdf#page=3",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI035: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/90518/FT_90518.html",
+      "https://cima.aemps.es/cima/dochtml/ft/89233/FT_89233.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+    ],
+    "drug_b": "Dexamethasone / Methylprednisolone (verify route and duration)",
+    "drug_b_class": "Corticosteroid (CYP3A substrate; dexamethasone may induce CYP3A)",
+    "management_es": "Confirmar vía, pauta y duración; valorar beneficio-riesgo con especialistas; no retirar bruscamente ni sustituir automáticamente.",
+    "management_en": "Verify route, regimen and duration; assess benefit–risk with specialists; do not abruptly withdraw or automatically substitute.",
+    "mechanism_es": "Inhibición de CYP3A puede aumentar exposición a corticosteroides; dexametasona sistémica puede inducir CYP3A y reducir exposición antirretroviral.",
+    "mechanism_en": "CYP3A inhibition may increase corticosteroid exposure; systemic dexamethasone may induce CYP3A and reduce ART exposure.",
+    "consequence_es": "Toxicidad corticosteroidea, supresión suprarrenal y, con dexametasona, posible pérdida de eficacia antirretroviral.",
+    "consequence_en": "Corticosteroid toxicity, adrenal suppression and, with dexamethasone, possible loss of ART efficacy.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "dexamethasone"
+        ],
+        "es": "Riesgo de toxicidad corticosteroidea y posible reducción de exposición antirretroviral con dexametasona sistémica. Verificar vía, pauta y duración, respuesta virológica y riesgo de supresión suprarrenal con especialistas; no ajustar ni retirar automáticamente.",
+        "en": "Risk of corticosteroid toxicity and possible reduced ART exposure with systemic dexamethasone. Verify route, regimen, duration, virological response and adrenal suppression risk with specialists; do not automatically adjust or withdraw.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90518/FT_90518.html",
+          "https://cima.aemps.es/cima/dochtml/ft/89233/FT_89233.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Interacción bidireccional: inhibición de CYP3A y posible inducción por dexametasona sistémica.",
+        "mechanism_en": "Bidirectional interaction: CYP3A inhibition and possible induction by systemic dexamethasone.",
+        "consequence_es": "Toxicidad corticosteroidea, supresión suprarrenal, posible pérdida de eficacia antirretroviral.",
+        "consequence_en": "Corticosteroid toxicity, adrenal suppression, possible loss of ART efficacy."
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "methylprednisolone"
+        ],
+        "es": "Evitar asociación salvo beneficio que supere riesgo según ficha, con vigilancia especializada de efectos sistémicos. Las inyecciones locales tampoco deben considerarse seguras (NIH desaconseja con IP potenciados). Verificar vía, duración y riesgo de supresión suprarrenal; no retirar automáticamente.",
+        "en": "Avoid coadministration unless benefit outweighs risk according to product information, with specialist monitoring of systemic effects. Local injections must not be assumed safe (NIH advises against them with boosted PIs). Verify route, duration and adrenal suppression risk; do not automatically withdraw.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90518/FT_90518.html",
+          "https://cima.aemps.es/cima/dochtml/ft/89233/FT_89233.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición de CYP3A puede aumentar exposición a metilprednisolona.",
+        "mechanism_en": "CYP3A inhibition may increase methylprednisolone exposure.",
+        "consequence_es": "Toxicidad corticosteroidea, incluida supresión suprarrenal; inyección local no implica seguridad.",
+        "consequence_en": "Corticosteroid toxicity, including adrenal suppression; local injection does not imply safety."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "dexamethasone"
+        ],
+        "es": "Riesgo de toxicidad corticosteroidea y posible reducción de exposición antirretroviral con dexametasona sistémica. Verificar vía, pauta y duración, respuesta virológica y riesgo de supresión suprarrenal con especialistas; no ajustar ni retirar automáticamente.",
+        "en": "Risk of corticosteroid toxicity and possible reduced ART exposure with systemic dexamethasone. Verify route, regimen, duration, virological response and adrenal suppression risk with specialists; do not automatically adjust or withdraw.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90518/FT_90518.html",
+          "https://cima.aemps.es/cima/dochtml/ft/89233/FT_89233.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Interacción bidireccional: inhibición de CYP3A y posible inducción por dexametasona sistémica.",
+        "mechanism_en": "Bidirectional interaction: CYP3A inhibition and possible induction by systemic dexamethasone.",
+        "consequence_es": "Toxicidad corticosteroidea, supresión suprarrenal, posible pérdida de eficacia antirretroviral.",
+        "consequence_en": "Corticosteroid toxicity, adrenal suppression, possible loss of ART efficacy."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "methylprednisolone"
+        ],
+        "es": "Evitar asociación salvo beneficio que supere riesgo según ficha, con vigilancia especializada de efectos sistémicos. Las inyecciones locales tampoco deben considerarse seguras (NIH desaconseja con IP potenciados). Verificar vía, duración y riesgo de supresión suprarrenal; no retirar automáticamente.",
+        "en": "Avoid coadministration unless benefit outweighs risk according to product information, with specialist monitoring of systemic effects. Local injections must not be assumed safe (NIH advises against them with boosted PIs). Verify route, duration and adrenal suppression risk; do not automatically withdraw.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/90518/FT_90518.html",
+          "https://cima.aemps.es/cima/dochtml/ft/89233/FT_89233.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición de CYP3A puede aumentar exposición a metilprednisolona.",
+        "mechanism_en": "CYP3A inhibition may increase methylprednisolone exposure.",
+        "consequence_es": "Toxicidad corticosteroidea, incluida supresión suprarrenal; inyección local no implica seguridad.",
+        "consequence_en": "Corticosteroid toxicity, including adrenal suppression; local injection does not imply safety."
+      }
+    ]
+  },
+  DDI037: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+    ],
+    "severity": "MAJOR",
+    "drug_b": "Alprazolam / Clonazepam / Diazepam (verify route)",
+    "management_es": "Revisar pauta, cronología y otros depresores con el prescriptor; no retirar bruscamente ni sustituir automáticamente.",
+    "management_en": "Review regimen, timing and other CNS depressants with prescriber; do not abruptly withdraw or automatically substitute.",
+    "mechanism_es": "Posible modificación de exposición a benzodiazepinas por metabolismo dependiente de fármaco, potenciador y fase de tratamiento.",
+    "mechanism_en": "Potential change in benzodiazepine exposure through metabolism dependent on drug, booster and treatment phase.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "alprazolam"
+        ],
+        "es": "Puede aumentar exposición; con RTV el efecto depende de la fase de tratamiento. Verificar régimen y cronología, vigilar sedación y respuesta; no ajustar automáticamente.",
+        "en": "Exposure may increase; with RTV the effect depends on treatment phase. Verify regimen and chronology, monitor sedation and response; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "clonazepam"
+        ],
+        "es": "Posible aumento de exposición; evidencia dependiente del régimen. Revisar sedación, respuesta y otros depresores; no ajustar automáticamente.",
+        "en": "Possible increased exposure; evidence is regimen-dependent. Review sedation, response and other CNS depressants; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "diazepam"
+        ],
+        "es": "Contraindicado según Norvir por riesgo de sedación excesiva y depresión respiratoria; revisión prioritaria con prescriptor.",
+        "en": "Contraindicated according to Norvir due to risk of excessive sedation and respiratory depression; priority review with prescriber.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "alprazolam"
+        ],
+        "es": "Puede aumentar exposición a alprazolam; verificar régimen y cronología, vigilar sedación y respuesta; no ajustar automáticamente.",
+        "en": "Alprazolam exposure may increase; verify regimen and chronology, monitor sedation and response; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "clonazepam"
+        ],
+        "es": "Posible aumento de exposición; evidencia dependiente del régimen. Revisar sedación, respuesta y otros depresores; no ajustar automáticamente.",
+        "en": "Possible increased exposure; evidence is regimen-dependent. Review sedation, response and other CNS depressants; do not adjust automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "diazepam"
+        ],
+        "es": "Puede aumentar la exposición; la ficha requiere precaución y vigilancia. Revisión de pauta, otros depresores, sedación y riesgo respiratorio.",
+        "en": "Exposure may increase; product information calls for caution and monitoring. Review regimen, other CNS depressants, sedation and respiratory risk.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/64877/FichaTecnica_64877.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MAJOR"
+      }
+    ]
+  },
+  DDI051: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html"
+    ],
+    "management_es": "Coadministración contraindicada por riesgo de hipotensión grave y síncope. Revisión prioritaria de la pauta completa y tratamiento urológico con el prescriptor; no sustituir automáticamente.",
+    "management_en": "Coadministration contraindicated due to serious hypotension and syncope risk. Prioritize review of full regimen and urological treatment with prescriber; do not automatically substitute."
+  },
+  DDI060: {
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/87",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/23850/FT_23850.html",
+      "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+    ],
+    "management_es": "Revisión de inicio, cambios y retirada del potenciador con el equipo prescriptor; no ajustar automáticamente.",
+    "management_en": "Review initiation, changes and withdrawal of the booster with the prescribing team; do not adjust automatically.",
+    "mechanism_es": "Inhibición de P-gp puede modificar exposición a digoxina; magnitud y evolución dependen del potenciador y cronología.",
+    "mechanism_en": "P-gp inhibition may alter digoxin exposure; magnitude and evolution depend on booster and timing.",
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "digoxin"
+        ],
+        "es": "Interacción dependiente de secuencia y tiempo. Revisar qué tratamiento se inicia/cambia, función renal, electrolitos, concentración de digoxina, síntomas y ECG con el equipo prescriptor; ajustar individualmente según ficha, nunca automáticamente.",
+        "en": "Interaction depends on sequence and time. Review which treatment is started/changed, renal function, electrolytes, digoxin concentration, symptoms and ECG with the prescribing team; individual adjustment according to product information, never automatic.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/23850/FT_23850.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "digoxin"
+        ],
+        "es": "Puede aumentar la concentración máxima de digoxina; revisar pauta, función renal, electrólitos, niveles, síntomas y ECG con el equipo prescriptor y ajustar individualmente según ficha.",
+        "en": "Peak digoxin concentration may increase; review regimen, renal function, electrolytes, concentrations, symptoms and ECG with the prescribing team and adjust individually according to product information.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/23850/FT_23850.html",
+          "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/drug-interactions-protease-inhibitors?view=full"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "context_dependent",
+        "alert_priority": "MODERATE"
+      }
+    ]
+  },
   DDI001: {
     "review_status": "pending_independent_clinical_validation",
     "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/85",
@@ -1237,7 +1908,7 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.9.0';
+    kb.version = '1.10.0';
     kb.last_updated = '2026-12-28';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
