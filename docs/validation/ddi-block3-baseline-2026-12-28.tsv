@@ -1,0 +1,267 @@
+id	a	b	candidate	lang	scenario	note	expected_if_covered	active	inactive	ids	recognized	unique	actual_alert
+DDI006	ritonavir	colchicine	False	es	active	Toma ritonavir. Toma colchicina.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	es	stop	Toma ritonavir. Suspendió colchicina.	False	ritonavir	colchicine		True	True	False
+DDI006	ritonavir	colchicine	False	es	negation	Toma ritonavir. No toma colchicina.	False	ritonavir	colchicine		True	True	False
+DDI006	ritonavir	colchicine	False	es	negated-stop	Toma ritonavir. No se suspendió colchicina.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	es	restart	Toma ritonavir. Suspendió colchicina; reinició colchicina.	True	ritonavir;colchicine	colchicine	DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	es	duplicate	Toma ritonavir. Toma colchicina. colchicina.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	es	future	Toma ritonavir. Se plantea suspender colchicina, que sigue tomando.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	en	active	Taking ritonavir. Taking colchicine.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	en	stop	Taking ritonavir. Stopped colchicine.	False	ritonavir	colchicine		True	True	False
+DDI006	ritonavir	colchicine	False	en	negation	Taking ritonavir. No colchicine.	False	ritonavir	colchicine		True	True	False
+DDI006	ritonavir	colchicine	False	en	negated-stop	Taking ritonavir. colchicine was not discontinued.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	en	restart	Taking ritonavir. Stopped colchicine; restarted colchicine.	True	ritonavir;colchicine	colchicine	DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	en	duplicate	Taking ritonavir. Taking colchicine. colchicine.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI006	ritonavir	colchicine	False	en	future	Taking ritonavir. Plans to stop colchicine, still taking colchicine.	True	ritonavir;colchicine		DDI006	True	True	True
+DDI016	elvitegravir	rifampicin	False	es	active	Toma elvitegravir. Toma rifampicina.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	es	stop	Toma elvitegravir. Suspendió rifampicina.	False	elvitegravir	rifampicin		True	True	False
+DDI016	elvitegravir	rifampicin	False	es	negation	Toma elvitegravir. No toma rifampicina.	False	elvitegravir	rifampicin		True	True	False
+DDI016	elvitegravir	rifampicin	False	es	negated-stop	Toma elvitegravir. No se suspendió rifampicina.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	es	restart	Toma elvitegravir. Suspendió rifampicina; reinició rifampicina.	True	elvitegravir;rifampicin	rifampicin	DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	es	duplicate	Toma elvitegravir. Toma rifampicina. rifampicina.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	es	future	Toma elvitegravir. Se plantea suspender rifampicina, que sigue tomando.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	en	active	Taking elvitegravir. Taking rifampicin.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	en	stop	Taking elvitegravir. Stopped rifampicin.	False	elvitegravir	rifampicin		True	True	False
+DDI016	elvitegravir	rifampicin	False	en	negation	Taking elvitegravir. No rifampicin.	False	elvitegravir	rifampicin		True	True	False
+DDI016	elvitegravir	rifampicin	False	en	negated-stop	Taking elvitegravir. rifampicin was not discontinued.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	en	restart	Taking elvitegravir. Stopped rifampicin; restarted rifampicin.	True	elvitegravir;rifampicin	rifampicin	DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	en	duplicate	Taking elvitegravir. Taking rifampicin. rifampicin.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifampicin	False	en	future	Taking elvitegravir. Plans to stop rifampicin, still taking rifampicin.	True	elvitegravir;rifampicin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	es	active	Toma elvitegravir. Toma rifabutina.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	es	stop	Toma elvitegravir. Suspendió rifabutina.	False	elvitegravir	rifabutin		True	True	False
+DDI016	elvitegravir	rifabutin	False	es	negation	Toma elvitegravir. No toma rifabutina.	False	elvitegravir	rifabutin		True	True	False
+DDI016	elvitegravir	rifabutin	False	es	negated-stop	Toma elvitegravir. No se suspendió rifabutina.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	es	restart	Toma elvitegravir. Suspendió rifabutina; reinició rifabutina.	True	elvitegravir;rifabutin	rifabutin	DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	es	duplicate	Toma elvitegravir. Toma rifabutina. rifabutina.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	es	future	Toma elvitegravir. Se plantea suspender rifabutina, que sigue tomando.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	en	active	Taking elvitegravir. Taking rifabutin.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	en	stop	Taking elvitegravir. Stopped rifabutin.	False	elvitegravir	rifabutin		True	True	False
+DDI016	elvitegravir	rifabutin	False	en	negation	Taking elvitegravir. No rifabutin.	False	elvitegravir	rifabutin		True	True	False
+DDI016	elvitegravir	rifabutin	False	en	negated-stop	Taking elvitegravir. rifabutin was not discontinued.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	en	restart	Taking elvitegravir. Stopped rifabutin; restarted rifabutin.	True	elvitegravir;rifabutin	rifabutin	DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	en	duplicate	Taking elvitegravir. Taking rifabutin. rifabutin.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI016	elvitegravir	rifabutin	False	en	future	Taking elvitegravir. Plans to stop rifabutin, still taking rifabutin.	True	elvitegravir;rifabutin		DDI016	True	True	True
+DDI023	ritonavir	carbamazepine	False	es	active	Toma ritonavir. Toma carbamazepina.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	es	stop	Toma ritonavir. Suspendió carbamazepina.	False	ritonavir	carbamazepine		True	True	False
+DDI023	ritonavir	carbamazepine	False	es	negation	Toma ritonavir. No toma carbamazepina.	False	ritonavir	carbamazepine		True	True	False
+DDI023	ritonavir	carbamazepine	False	es	negated-stop	Toma ritonavir. No se suspendió carbamazepina.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	es	restart	Toma ritonavir. Suspendió carbamazepina; reinició carbamazepina.	True	ritonavir;carbamazepine	carbamazepine	DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	es	duplicate	Toma ritonavir. Toma carbamazepina. carbamazepina.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	es	future	Toma ritonavir. Se plantea suspender carbamazepina, que sigue tomando.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	en	active	Taking ritonavir. Taking carbamazepine.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	en	stop	Taking ritonavir. Stopped carbamazepine.	False	ritonavir	carbamazepine		True	True	False
+DDI023	ritonavir	carbamazepine	False	en	negation	Taking ritonavir. No carbamazepine.	False	ritonavir	carbamazepine		True	True	False
+DDI023	ritonavir	carbamazepine	False	en	negated-stop	Taking ritonavir. carbamazepine was not discontinued.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	en	restart	Taking ritonavir. Stopped carbamazepine; restarted carbamazepine.	True	ritonavir;carbamazepine	carbamazepine	DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	en	duplicate	Taking ritonavir. Taking carbamazepine. carbamazepine.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	carbamazepine	False	en	future	Taking ritonavir. Plans to stop carbamazepine, still taking carbamazepine.	True	ritonavir;carbamazepine		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	es	active	Toma ritonavir. Toma fenitoína.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	es	stop	Toma ritonavir. Suspendió fenitoína.	False	ritonavir	phenytoin		True	True	False
+DDI023	ritonavir	phenytoin	False	es	negation	Toma ritonavir. No toma fenitoína.	False	ritonavir	phenytoin		True	True	False
+DDI023	ritonavir	phenytoin	False	es	negated-stop	Toma ritonavir. No se suspendió fenitoína.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	es	restart	Toma ritonavir. Suspendió fenitoína; reinició fenitoína.	True	ritonavir;phenytoin	phenytoin	DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	es	duplicate	Toma ritonavir. Toma fenitoína. fenitoína.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	es	future	Toma ritonavir. Se plantea suspender fenitoína, que sigue tomando.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	en	active	Taking ritonavir. Taking phenytoin.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	en	stop	Taking ritonavir. Stopped phenytoin.	False	ritonavir	phenytoin		True	True	False
+DDI023	ritonavir	phenytoin	False	en	negation	Taking ritonavir. No phenytoin.	False	ritonavir	phenytoin		True	True	False
+DDI023	ritonavir	phenytoin	False	en	negated-stop	Taking ritonavir. phenytoin was not discontinued.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	en	restart	Taking ritonavir. Stopped phenytoin; restarted phenytoin.	True	ritonavir;phenytoin	phenytoin	DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	en	duplicate	Taking ritonavir. Taking phenytoin. phenytoin.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenytoin	False	en	future	Taking ritonavir. Plans to stop phenytoin, still taking phenytoin.	True	ritonavir;phenytoin		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	es	active	Toma ritonavir. Toma fenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	es	stop	Toma ritonavir. Suspendió fenobarbital.	False	ritonavir	phenobarbital		True	True	False
+DDI023	ritonavir	phenobarbital	False	es	negation	Toma ritonavir. No toma fenobarbital.	False	ritonavir	phenobarbital		True	True	False
+DDI023	ritonavir	phenobarbital	False	es	negated-stop	Toma ritonavir. No se suspendió fenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	es	restart	Toma ritonavir. Suspendió fenobarbital; reinició fenobarbital.	True	ritonavir;phenobarbital	phenobarbital	DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	es	duplicate	Toma ritonavir. Toma fenobarbital. fenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	es	future	Toma ritonavir. Se plantea suspender fenobarbital, que sigue tomando.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	en	active	Taking ritonavir. Taking phenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	en	stop	Taking ritonavir. Stopped phenobarbital.	False	ritonavir	phenobarbital		True	True	False
+DDI023	ritonavir	phenobarbital	False	en	negation	Taking ritonavir. No phenobarbital.	False	ritonavir	phenobarbital		True	True	False
+DDI023	ritonavir	phenobarbital	False	en	negated-stop	Taking ritonavir. phenobarbital was not discontinued.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	en	restart	Taking ritonavir. Stopped phenobarbital; restarted phenobarbital.	True	ritonavir;phenobarbital	phenobarbital	DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	en	duplicate	Taking ritonavir. Taking phenobarbital. phenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	ritonavir	phenobarbital	False	en	future	Taking ritonavir. Plans to stop phenobarbital, still taking phenobarbital.	True	ritonavir;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	es	active	Toma cobicistat. Toma carbamazepina.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	es	stop	Toma cobicistat. Suspendió carbamazepina.	False	cobicistat	carbamazepine		True	True	False
+DDI023	cobicistat	carbamazepine	False	es	negation	Toma cobicistat. No toma carbamazepina.	False	cobicistat	carbamazepine		True	True	False
+DDI023	cobicistat	carbamazepine	False	es	negated-stop	Toma cobicistat. No se suspendió carbamazepina.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	es	restart	Toma cobicistat. Suspendió carbamazepina; reinició carbamazepina.	True	cobicistat;carbamazepine	carbamazepine	DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	es	duplicate	Toma cobicistat. Toma carbamazepina. carbamazepina.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	es	future	Toma cobicistat. Se plantea suspender carbamazepina, que sigue tomando.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	en	active	Taking cobicistat. Taking carbamazepine.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	en	stop	Taking cobicistat. Stopped carbamazepine.	False	cobicistat	carbamazepine		True	True	False
+DDI023	cobicistat	carbamazepine	False	en	negation	Taking cobicistat. No carbamazepine.	False	cobicistat	carbamazepine		True	True	False
+DDI023	cobicistat	carbamazepine	False	en	negated-stop	Taking cobicistat. carbamazepine was not discontinued.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	en	restart	Taking cobicistat. Stopped carbamazepine; restarted carbamazepine.	True	cobicistat;carbamazepine	carbamazepine	DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	en	duplicate	Taking cobicistat. Taking carbamazepine. carbamazepine.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	carbamazepine	False	en	future	Taking cobicistat. Plans to stop carbamazepine, still taking carbamazepine.	True	cobicistat;carbamazepine		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	es	active	Toma cobicistat. Toma fenitoína.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	es	stop	Toma cobicistat. Suspendió fenitoína.	False	cobicistat	phenytoin		True	True	False
+DDI023	cobicistat	phenytoin	False	es	negation	Toma cobicistat. No toma fenitoína.	False	cobicistat	phenytoin		True	True	False
+DDI023	cobicistat	phenytoin	False	es	negated-stop	Toma cobicistat. No se suspendió fenitoína.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	es	restart	Toma cobicistat. Suspendió fenitoína; reinició fenitoína.	True	cobicistat;phenytoin	phenytoin	DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	es	duplicate	Toma cobicistat. Toma fenitoína. fenitoína.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	es	future	Toma cobicistat. Se plantea suspender fenitoína, que sigue tomando.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	en	active	Taking cobicistat. Taking phenytoin.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	en	stop	Taking cobicistat. Stopped phenytoin.	False	cobicistat	phenytoin		True	True	False
+DDI023	cobicistat	phenytoin	False	en	negation	Taking cobicistat. No phenytoin.	False	cobicistat	phenytoin		True	True	False
+DDI023	cobicistat	phenytoin	False	en	negated-stop	Taking cobicistat. phenytoin was not discontinued.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	en	restart	Taking cobicistat. Stopped phenytoin; restarted phenytoin.	True	cobicistat;phenytoin	phenytoin	DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	en	duplicate	Taking cobicistat. Taking phenytoin. phenytoin.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenytoin	False	en	future	Taking cobicistat. Plans to stop phenytoin, still taking phenytoin.	True	cobicistat;phenytoin		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	es	active	Toma cobicistat. Toma fenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	es	stop	Toma cobicistat. Suspendió fenobarbital.	False	cobicistat	phenobarbital		True	True	False
+DDI023	cobicistat	phenobarbital	False	es	negation	Toma cobicistat. No toma fenobarbital.	False	cobicistat	phenobarbital		True	True	False
+DDI023	cobicistat	phenobarbital	False	es	negated-stop	Toma cobicistat. No se suspendió fenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	es	restart	Toma cobicistat. Suspendió fenobarbital; reinició fenobarbital.	True	cobicistat;phenobarbital	phenobarbital	DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	es	duplicate	Toma cobicistat. Toma fenobarbital. fenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	es	future	Toma cobicistat. Se plantea suspender fenobarbital, que sigue tomando.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	en	active	Taking cobicistat. Taking phenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	en	stop	Taking cobicistat. Stopped phenobarbital.	False	cobicistat	phenobarbital		True	True	False
+DDI023	cobicistat	phenobarbital	False	en	negation	Taking cobicistat. No phenobarbital.	False	cobicistat	phenobarbital		True	True	False
+DDI023	cobicistat	phenobarbital	False	en	negated-stop	Taking cobicistat. phenobarbital was not discontinued.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	en	restart	Taking cobicistat. Stopped phenobarbital; restarted phenobarbital.	True	cobicistat;phenobarbital	phenobarbital	DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	en	duplicate	Taking cobicistat. Taking phenobarbital. phenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI023	cobicistat	phenobarbital	False	en	future	Taking cobicistat. Plans to stop phenobarbital, still taking phenobarbital.	True	cobicistat;phenobarbital		DDI023	True	True	True
+DDI025	dolutegravir	rifampicin	False	es	active	Toma dolutegravir. Toma rifampicina.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	es	stop	Toma dolutegravir. Suspendió rifampicina.	False	dolutegravir	rifampicin		True	True	False
+DDI025	dolutegravir	rifampicin	False	es	negation	Toma dolutegravir. No toma rifampicina.	False	dolutegravir	rifampicin		True	True	False
+DDI025	dolutegravir	rifampicin	False	es	negated-stop	Toma dolutegravir. No se suspendió rifampicina.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	es	restart	Toma dolutegravir. Suspendió rifampicina; reinició rifampicina.	True	dolutegravir;rifampicin	rifampicin	DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	es	duplicate	Toma dolutegravir. Toma rifampicina. rifampicina.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	es	future	Toma dolutegravir. Se plantea suspender rifampicina, que sigue tomando.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	en	active	Taking dolutegravir. Taking rifampicin.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	en	stop	Taking dolutegravir. Stopped rifampicin.	False	dolutegravir	rifampicin		True	True	False
+DDI025	dolutegravir	rifampicin	False	en	negation	Taking dolutegravir. No rifampicin.	False	dolutegravir	rifampicin		True	True	False
+DDI025	dolutegravir	rifampicin	False	en	negated-stop	Taking dolutegravir. rifampicin was not discontinued.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	en	restart	Taking dolutegravir. Stopped rifampicin; restarted rifampicin.	True	dolutegravir;rifampicin	rifampicin	DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	en	duplicate	Taking dolutegravir. Taking rifampicin. rifampicin.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI025	dolutegravir	rifampicin	False	en	future	Taking dolutegravir. Plans to stop rifampicin, still taking rifampicin.	True	dolutegravir;rifampicin		DDI025	True	True	True
+DDI026	bictegravir	rifampicin	False	es	active	Toma bictegravir. Toma rifampicina.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	es	stop	Toma bictegravir. Suspendió rifampicina.	False	bictegravir	rifampicin		True	True	False
+DDI026	bictegravir	rifampicin	False	es	negation	Toma bictegravir. No toma rifampicina.	False	bictegravir	rifampicin		True	True	False
+DDI026	bictegravir	rifampicin	False	es	negated-stop	Toma bictegravir. No se suspendió rifampicina.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	es	restart	Toma bictegravir. Suspendió rifampicina; reinició rifampicina.	True	bictegravir;rifampicin	rifampicin	DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	es	duplicate	Toma bictegravir. Toma rifampicina. rifampicina.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	es	future	Toma bictegravir. Se plantea suspender rifampicina, que sigue tomando.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	en	active	Taking bictegravir. Taking rifampicin.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	en	stop	Taking bictegravir. Stopped rifampicin.	False	bictegravir	rifampicin		True	True	False
+DDI026	bictegravir	rifampicin	False	en	negation	Taking bictegravir. No rifampicin.	False	bictegravir	rifampicin		True	True	False
+DDI026	bictegravir	rifampicin	False	en	negated-stop	Taking bictegravir. rifampicin was not discontinued.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	en	restart	Taking bictegravir. Stopped rifampicin; restarted rifampicin.	True	bictegravir;rifampicin	rifampicin	DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	en	duplicate	Taking bictegravir. Taking rifampicin. rifampicin.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifampicin	False	en	future	Taking bictegravir. Plans to stop rifampicin, still taking rifampicin.	True	bictegravir;rifampicin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	es	active	Toma bictegravir. Toma rifabutina.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	es	stop	Toma bictegravir. Suspendió rifabutina.	False	bictegravir	rifabutin		True	True	False
+DDI026	bictegravir	rifabutin	False	es	negation	Toma bictegravir. No toma rifabutina.	False	bictegravir	rifabutin		True	True	False
+DDI026	bictegravir	rifabutin	False	es	negated-stop	Toma bictegravir. No se suspendió rifabutina.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	es	restart	Toma bictegravir. Suspendió rifabutina; reinició rifabutina.	True	bictegravir;rifabutin	rifabutin	DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	es	duplicate	Toma bictegravir. Toma rifabutina. rifabutina.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	es	future	Toma bictegravir. Se plantea suspender rifabutina, que sigue tomando.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	en	active	Taking bictegravir. Taking rifabutin.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	en	stop	Taking bictegravir. Stopped rifabutin.	False	bictegravir	rifabutin		True	True	False
+DDI026	bictegravir	rifabutin	False	en	negation	Taking bictegravir. No rifabutin.	False	bictegravir	rifabutin		True	True	False
+DDI026	bictegravir	rifabutin	False	en	negated-stop	Taking bictegravir. rifabutin was not discontinued.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	en	restart	Taking bictegravir. Stopped rifabutin; restarted rifabutin.	True	bictegravir;rifabutin	rifabutin	DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	en	duplicate	Taking bictegravir. Taking rifabutin. rifabutin.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI026	bictegravir	rifabutin	False	en	future	Taking bictegravir. Plans to stop rifabutin, still taking rifabutin.	True	bictegravir;rifabutin		DDI026	True	True	True
+DDI043	raltegravir	rifampicin	False	es	active	Toma raltegravir. Toma rifampicina.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	es	stop	Toma raltegravir. Suspendió rifampicina.	False	raltegravir	rifampicin		True	True	False
+DDI043	raltegravir	rifampicin	False	es	negation	Toma raltegravir. No toma rifampicina.	False	raltegravir	rifampicin		True	True	False
+DDI043	raltegravir	rifampicin	False	es	negated-stop	Toma raltegravir. No se suspendió rifampicina.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	es	restart	Toma raltegravir. Suspendió rifampicina; reinició rifampicina.	True	raltegravir;rifampicin	rifampicin	DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	es	duplicate	Toma raltegravir. Toma rifampicina. rifampicina.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	es	future	Toma raltegravir. Se plantea suspender rifampicina, que sigue tomando.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	en	active	Taking raltegravir. Taking rifampicin.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	en	stop	Taking raltegravir. Stopped rifampicin.	False	raltegravir	rifampicin		True	True	False
+DDI043	raltegravir	rifampicin	False	en	negation	Taking raltegravir. No rifampicin.	False	raltegravir	rifampicin		True	True	False
+DDI043	raltegravir	rifampicin	False	en	negated-stop	Taking raltegravir. rifampicin was not discontinued.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	en	restart	Taking raltegravir. Stopped rifampicin; restarted rifampicin.	True	raltegravir;rifampicin	rifampicin	DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	en	duplicate	Taking raltegravir. Taking rifampicin. rifampicin.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI043	raltegravir	rifampicin	False	en	future	Taking raltegravir. Plans to stop rifampicin, still taking rifampicin.	True	raltegravir;rifampicin		DDI043	True	True	True
+DDI052	ritonavir	rifabutin	False	es	active	Toma ritonavir. Toma rifabutina.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	es	stop	Toma ritonavir. Suspendió rifabutina.	False	ritonavir	rifabutin		True	True	False
+DDI052	ritonavir	rifabutin	False	es	negation	Toma ritonavir. No toma rifabutina.	False	ritonavir	rifabutin		True	True	False
+DDI052	ritonavir	rifabutin	False	es	negated-stop	Toma ritonavir. No se suspendió rifabutina.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	es	restart	Toma ritonavir. Suspendió rifabutina; reinició rifabutina.	True	ritonavir;rifabutin	rifabutin	DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	es	duplicate	Toma ritonavir. Toma rifabutina. rifabutina.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	es	future	Toma ritonavir. Se plantea suspender rifabutina, que sigue tomando.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	en	active	Taking ritonavir. Taking rifabutin.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	en	stop	Taking ritonavir. Stopped rifabutin.	False	ritonavir	rifabutin		True	True	False
+DDI052	ritonavir	rifabutin	False	en	negation	Taking ritonavir. No rifabutin.	False	ritonavir	rifabutin		True	True	False
+DDI052	ritonavir	rifabutin	False	en	negated-stop	Taking ritonavir. rifabutin was not discontinued.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	en	restart	Taking ritonavir. Stopped rifabutin; restarted rifabutin.	True	ritonavir;rifabutin	rifabutin	DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	en	duplicate	Taking ritonavir. Taking rifabutin. rifabutin.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	ritonavir	rifabutin	False	en	future	Taking ritonavir. Plans to stop rifabutin, still taking rifabutin.	True	ritonavir;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	es	active	Toma cobicistat. Toma rifabutina.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	es	stop	Toma cobicistat. Suspendió rifabutina.	False	cobicistat	rifabutin		True	True	False
+DDI052	cobicistat	rifabutin	False	es	negation	Toma cobicistat. No toma rifabutina.	False	cobicistat	rifabutin		True	True	False
+DDI052	cobicistat	rifabutin	False	es	negated-stop	Toma cobicistat. No se suspendió rifabutina.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	es	restart	Toma cobicistat. Suspendió rifabutina; reinició rifabutina.	True	cobicistat;rifabutin	rifabutin	DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	es	duplicate	Toma cobicistat. Toma rifabutina. rifabutina.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	es	future	Toma cobicistat. Se plantea suspender rifabutina, que sigue tomando.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	en	active	Taking cobicistat. Taking rifabutin.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	en	stop	Taking cobicistat. Stopped rifabutin.	False	cobicistat	rifabutin		True	True	False
+DDI052	cobicistat	rifabutin	False	en	negation	Taking cobicistat. No rifabutin.	False	cobicistat	rifabutin		True	True	False
+DDI052	cobicistat	rifabutin	False	en	negated-stop	Taking cobicistat. rifabutin was not discontinued.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	en	restart	Taking cobicistat. Stopped rifabutin; restarted rifabutin.	True	cobicistat;rifabutin	rifabutin	DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	en	duplicate	Taking cobicistat. Taking rifabutin. rifabutin.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI052	cobicistat	rifabutin	False	en	future	Taking cobicistat. Plans to stop rifabutin, still taking rifabutin.	True	cobicistat;rifabutin		DDI052	True	True	True
+DDI061	rilpivirine	famotidine	False	es	active	Toma rilpivirina. Toma famotidina.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	es	stop	Toma rilpivirina. Suspendió famotidina.	False	rilpivirine	famotidine		True	True	False
+DDI061	rilpivirine	famotidine	False	es	negation	Toma rilpivirina. No toma famotidina.	False	rilpivirine	famotidine		True	True	False
+DDI061	rilpivirine	famotidine	False	es	negated-stop	Toma rilpivirina. No se suspendió famotidina.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	es	restart	Toma rilpivirina. Suspendió famotidina; reinició famotidina.	True	rilpivirine;famotidine	famotidine	DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	es	duplicate	Toma rilpivirina. Toma famotidina. famotidina.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	es	future	Toma rilpivirina. Se plantea suspender famotidina, que sigue tomando.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	en	active	Taking rilpivirine. Taking famotidine.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	en	stop	Taking rilpivirine. Stopped famotidine.	False	rilpivirine	famotidine		True	True	False
+DDI061	rilpivirine	famotidine	False	en	negation	Taking rilpivirine. No famotidine.	False	rilpivirine	famotidine		True	True	False
+DDI061	rilpivirine	famotidine	False	en	negated-stop	Taking rilpivirine. famotidine was not discontinued.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	en	restart	Taking rilpivirine. Stopped famotidine; restarted famotidine.	True	rilpivirine;famotidine	famotidine	DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	en	duplicate	Taking rilpivirine. Taking famotidine. famotidine.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	famotidine	False	en	future	Taking rilpivirine. Plans to stop famotidine, still taking famotidine.	True	rilpivirine;famotidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	es	active	Toma rilpivirina. Toma ranitidina.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	es	stop	Toma rilpivirina. Suspendió ranitidina.	False	rilpivirine	ranitidine		True	True	False
+DDI061	rilpivirine	ranitidine	False	es	negation	Toma rilpivirina. No toma ranitidina.	False	rilpivirine	ranitidine		True	True	False
+DDI061	rilpivirine	ranitidine	False	es	negated-stop	Toma rilpivirina. No se suspendió ranitidina.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	es	restart	Toma rilpivirina. Suspendió ranitidina; reinició ranitidina.	True	rilpivirine;ranitidine	ranitidine	DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	es	duplicate	Toma rilpivirina. Toma ranitidina. ranitidina.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	es	future	Toma rilpivirina. Se plantea suspender ranitidina, que sigue tomando.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	en	active	Taking rilpivirine. Taking ranitidine.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	en	stop	Taking rilpivirine. Stopped ranitidine.	False	rilpivirine	ranitidine		True	True	False
+DDI061	rilpivirine	ranitidine	False	en	negation	Taking rilpivirine. No ranitidine.	False	rilpivirine	ranitidine		True	True	False
+DDI061	rilpivirine	ranitidine	False	en	negated-stop	Taking rilpivirine. ranitidine was not discontinued.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	en	restart	Taking rilpivirine. Stopped ranitidine; restarted ranitidine.	True	rilpivirine;ranitidine	ranitidine	DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	en	duplicate	Taking rilpivirine. Taking ranitidine. ranitidine.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	ranitidine	False	en	future	Taking rilpivirine. Plans to stop ranitidine, still taking ranitidine.	True	rilpivirine;ranitidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	es	active	Toma rilpivirina. Toma cimetidina.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	es	stop	Toma rilpivirina. Suspendió cimetidina.	False	rilpivirine	cimetidine		True	True	False
+DDI061	rilpivirine	cimetidine	False	es	negation	Toma rilpivirina. No toma cimetidina.	False	rilpivirine	cimetidine		True	True	False
+DDI061	rilpivirine	cimetidine	False	es	negated-stop	Toma rilpivirina. No se suspendió cimetidina.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	es	restart	Toma rilpivirina. Suspendió cimetidina; reinició cimetidina.	True	rilpivirine;cimetidine	cimetidine	DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	es	duplicate	Toma rilpivirina. Toma cimetidina. cimetidina.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	es	future	Toma rilpivirina. Se plantea suspender cimetidina, que sigue tomando.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	en	active	Taking rilpivirine. Taking cimetidine.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	en	stop	Taking rilpivirine. Stopped cimetidine.	False	rilpivirine	cimetidine		True	True	False
+DDI061	rilpivirine	cimetidine	False	en	negation	Taking rilpivirine. No cimetidine.	False	rilpivirine	cimetidine		True	True	False
+DDI061	rilpivirine	cimetidine	False	en	negated-stop	Taking rilpivirine. cimetidine was not discontinued.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	en	restart	Taking rilpivirine. Stopped cimetidine; restarted cimetidine.	True	rilpivirine;cimetidine	cimetidine	DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	en	duplicate	Taking rilpivirine. Taking cimetidine. cimetidine.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI061	rilpivirine	cimetidine	False	en	future	Taking rilpivirine. Plans to stop cimetidine, still taking cimetidine.	True	rilpivirine;cimetidine		DDI061	True	True	True
+DDI006	cobicistat	colchicine	True	es	active	Toma cobicistat. Toma colchicina.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	es	stop	Toma cobicistat. Suspendió colchicina.	False	cobicistat	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	es	negation	Toma cobicistat. No toma colchicina.	False	cobicistat	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	es	negated-stop	Toma cobicistat. No se suspendió colchicina.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	es	restart	Toma cobicistat. Suspendió colchicina; reinició colchicina.	True	cobicistat;colchicine	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	es	duplicate	Toma cobicistat. Toma colchicina. colchicina.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	es	future	Toma cobicistat. Se plantea suspender colchicina, que sigue tomando.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	en	active	Taking cobicistat. Taking colchicine.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	en	stop	Taking cobicistat. Stopped colchicine.	False	cobicistat	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	en	negation	Taking cobicistat. No colchicine.	False	cobicistat	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	en	negated-stop	Taking cobicistat. colchicine was not discontinued.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	en	restart	Taking cobicistat. Stopped colchicine; restarted colchicine.	True	cobicistat;colchicine	colchicine		True	True	False
+DDI006	cobicistat	colchicine	True	en	duplicate	Taking cobicistat. Taking colchicine. colchicine.	True	cobicistat;colchicine			True	True	False
+DDI006	cobicistat	colchicine	True	en	future	Taking cobicistat. Plans to stop colchicine, still taking colchicine.	True	cobicistat;colchicine			True	True	False
