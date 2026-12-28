@@ -18,11 +18,11 @@ Propuesta: mantener los 2 pares; rifampicina CONTRAINDICATED, rifabutina MAJOR/n
 - EN: “Coadministration with elvitegravir/cobicistat is contraindicated due to risk of loss of efficacy and resistance. Priority specialist review of the full regimen.”
 - ES rifabutina: «Coadministración no recomendada; posible pérdida de exposición a elvitegravir/cobicistat y aumento del metabolito activo de rifabutina. Si excepcionalmente necesaria, manejo y seguimiento según ficha y especialista; no ajustar automáticamente.»
 - EN: “Coadministration is not recommended; potential reduction in elvitegravir/cobicistat exposure and increased exposure to the active rifabutin metabolite. If exceptionally necessary, specialist management and monitoring according to product information; no automatic adjustment.”
-Fuente: [Genvoya 4.3/4.5](https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html). [Stribild 4.3/4.5](https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html) requiere comprobación de su ficha antes de generalizar la excepción.
+Fuente: [Genvoya 4.3/4.5](https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html). [Stribild 4.3/4.5](https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html) confirma la no recomendación de rifabutina y la existencia de una excepción condicionada; no generalizar pautas a otros productos.
 
 ### DDI023 — RTV/COBI + carbamazepina, fenitoína, fenobarbital
 Actual: MAJOR para los seis pares, alternativas y niveles como solución genérica. Tybost/Genvoya/Prezista-COBI contraindican los tres inductores. Prezista-RTV: fenitoína/fenobarbital no deben coadministrarse, carbamazepina requiere vigilancia y ajuste individual; Kaletra tiene recomendaciones distintas por fármaco/pauta. No extrapolar manejo DRV/r a todas las pautas.
-Propuesta: conservar seis pares; COBI + cualquiera CONTRAINDICATED; RTV + cualquiera MAJOR con manejo por molécula/regímen y sin declarar contraindicación universal; conservar máximo si coexisten. No sugerir sustituto ni retirar anticonvulsivante automáticamente.
+Propuesta: conservar seis pares; COBI + cualquiera CONTRAINDICATED; RTV + cualquiera MAJOR con manejo por molécula/régimen y sin declarar contraindicación universal; conservar máximo si coexisten. No sugerir sustituto ni retirar anticonvulsivante automáticamente.
 - ES COBI: «Coadministración contraindicada con estos inductores potentes según fichas aplicables; riesgo de pérdida de eficacia antirretroviral. Revisar régimen completo y tratamiento anticonvulsivante con los especialistas.»
 - EN: “Coadministration with these strong inducers is contraindicated according to applicable product information; risk of loss of ART efficacy. Review the full regimen and anticonvulsant therapy with specialists.”
 - ES RTV: «Interacción bidireccional dependiente del IP y del anticonvulsivante. Con darunavir/ritonavir no se deben coadministrar fenitoína/fenobarbital; carbamazepina requiere valoración y monitorización individual. Otras pautas requieren consulta de su ficha específica. No sustituir ni ajustar automáticamente.»
@@ -83,4 +83,4 @@ Pendientes fuera de alcance: nizatidina, rifapentina, oxcarbazepina (sin IDs); n
 | DDI026 | Rifampicina CI / rifabutina MAJOR no recomendada | Pendiente |
 | DDI043 | MAJOR, manejo por formulación sin dosis automática | Pendiente |
 | DDI052 | MODERATE→MAJOR ambos, manejo por potenciador | Pendiente |
-| DDI061 | MAJOR no; mantener MODERATE, corregir D1 a H2 ≥12 h antes o ≥4 h después, solo oral | Pendiente |
+| DDI061 | Mantener MODERATE, corregir D1 a H2 ≥12 h antes o ≥4 h después, solo oral | Pendiente |
