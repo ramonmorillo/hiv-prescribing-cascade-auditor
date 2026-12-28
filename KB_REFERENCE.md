@@ -19,6 +19,14 @@ El entorno activo puede seleccionarse desde el panel ⚙ Tools de la interfaz. P
 
 ---
 
+## Fundamento conceptual y alcance de la evidencia
+
+Cecilia Solís-Martín, Ramón Morillo-Verdugo, Elena Talero, José Ramón Blanco-Ramos. Prescribing cascades in people living with HIV: A scoping review of the evidence and knowledge gaps. *British Journal of Clinical Pharmacology*. 2026; publicación en línea 1 de diciembre de 2026. [DOI: 10.1002/bcp.70934](https://doi.org/10.1002/bcp.70934).
+
+La revisión caracteriza el problema de las cascadas en personas que viven con VIH e identifica lagunas metodológicas. Constituye un fundamento científico del diseño general de la herramienta; no verifica por sí sola la validez de reglas individuales, interacciones, ni el rendimiento clínico del motor. Las referencias de cada regla, la revisión farmacéutica y la validación independiente permanecen diferenciadas.
+
+---
+
 ## Criterios de inclusión de la KB
 
 Un patrón de cascada se incluye en la KB cuando cumple los siguientes criterios editoriales:

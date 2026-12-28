@@ -946,6 +946,18 @@ select.input { padding-right: 2rem; }
 .token-list li { padding: 1px 8px; border-radius: var(--radius-pill); background: var(--ink-100); font-size: var(--text-xs); }
 .empty-state { margin: 0; padding: var(--sp-8); border: 1px dashed var(--ink-300); border-radius: var(--radius-md); color: var(--ink-500); text-align: center; font-size: var(--text-sm); }
 
+/* Conceptual project evidence, independent of KB rules and case results. */
+.app-publication-section { margin-bottom: var(--sp-6); }
+.app-publication { padding: var(--sp-5) var(--sp-6); border: 1px solid var(--ink-200); border-left: 4px solid var(--teal-600, #0d9488); border-radius: var(--radius-lg); background: var(--ink-50); }
+.app-publication__journal { margin: 0 0 var(--sp-2); color: var(--ink-700); font-size: var(--text-sm); font-weight: 650; }
+.app-publication__title { font-family: var(--font-serif); margin: 0 0 var(--sp-3); color: var(--ink-900); font-size: 1.25rem; line-height: 1.35; }
+.app-publication__authors, .app-publication__date, .app-publication__doi, .app-publication__body { font-size: var(--text-sm); color: var(--ink-600); overflow-wrap: anywhere; }
+.app-publication__link, .publication-kb a { font-size: var(--text-sm); font-weight: 650; }
+.app-publication__note { border-top: 1px solid var(--ink-200); padding-top: var(--sp-3); }
+.publication-kb { padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); border: 1px solid var(--ink-200); border-radius: var(--radius-md); background: var(--ink-50); font-size: var(--text-sm); }
+.publication-kb p { margin: 0 0 var(--sp-1); }
+@media (max-width: 600px) { .app-publication { padding: var(--sp-4); } }
+
 .award-panel {
   display: flex;
   gap: var(--sp-6);

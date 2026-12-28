@@ -19,6 +19,14 @@ En el contexto VIH, este problema es especialmente relevante: las PVVIH suelen r
 
 ---
 
+## Fundamento científico del proyecto
+
+Cecilia Solís-Martín, Ramón Morillo-Verdugo, Elena Talero, José Ramón Blanco-Ramos. Prescribing cascades in people living with HIV: A scoping review of the evidence and knowledge gaps. *British Journal of Clinical Pharmacology*. 2026; publicación en línea 1 de diciembre de 2026. [DOI: 10.1002/bcp.70934](https://doi.org/10.1002/bcp.70934).
+
+Revisión de alcance (JBI, PRISMA-ScR; 246 artículos cribados, cinco incluidos; PMID [43119728](https://pubmed.ncbi.nlm.nih.gov/43119728/)). Identifica la limitada evidencia y las lagunas en métodos de detección de cascadas en PVVIH, y fundamenta la necesidad de una revisión farmacoterapéutica estructurada y específica del VIH. Es una base conceptual del proyecto, no una validación clínica de la herramienta ni una referencia que respalde por sí sola todas las reglas individuales.
+
+---
+
 ## Alcance clínico
 
 La herramienta está orientada a la revisión farmacoterapéutica de:

@@ -15,6 +15,15 @@
   var LS_CASE_KEY = 'hiv_cascade_state';  /* same key as app.js */
 
   var EN = {
+    publication_title: "Scientific foundation",
+    publication_intro: "An HIV-specific scoping review identifies the need for detection methods and structured medication review.",
+    publication_date: "Published online 1 December 2026",
+    publication_findings: "After screening 246 articles, five were included in the review (JBI methodology and PRISMA-ScR). The limited evidence particularly highlights cascades related to adverse drug reactions, overlapping toxicities and drug interactions.",
+    publication_connection: "This review is a scientific foundation of HIV Prescribing Cascade Auditor: it supports an HIV-specific, traceable approach designed to facilitate professional medication review.",
+    publication_limit: "The review does not clinically validate the software or individual knowledge-base rules. Signals require professional review and specific pharmacological sources.",
+    publication_link: "Read the original article (open access)",
+    publication_hero: "Scientific foundation published in British Journal of Clinical Pharmacology",
+
     meta_description: 'A decision-support tool for medication review that identifies possible prescribing cascades in people living with HIV. Local in-browser processing; no clinical data is sent anywhere.',
     skip_link: 'Skip to main content',
     brand_label: 'HIV Prescribing Cascade Auditor — home',
