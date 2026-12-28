@@ -1,0 +1,827 @@
+id	a	b	scope	lang	scenario	note	expected_if_covered	active	inactive	ids	strict_disjoint	unique	actual_alert	actual_severity	current_state_correct
+DDI004	efavirenz	dabigatran	existing	es	active	Toma efavirenz. Toma dabigatrán.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	es	stop	Toma efavirenz. Suspendió dabigatrán.	False	efavirenz	dabigatran		True	True	False		True
+DDI004	efavirenz	dabigatran	existing	es	negation	Toma efavirenz. No toma dabigatrán.	False	efavirenz	dabigatran		True	True	False		True
+DDI004	efavirenz	dabigatran	existing	es	negated-stop	Toma efavirenz. No se suspendió dabigatrán.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	es	restart	Toma efavirenz. Suspendió dabigatrán; reinició dabigatrán.	True	efavirenz;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	es	duplicate	Toma efavirenz. Toma dabigatrán. dabigatrán.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	es	future	Toma efavirenz. Se plantea suspender dabigatrán, que sigue tomando.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	en	active	Taking efavirenz. Taking dabigatran.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	en	stop	Taking efavirenz. Stopped dabigatran.	False	efavirenz	dabigatran		True	True	False		True
+DDI004	efavirenz	dabigatran	existing	en	negation	Taking efavirenz. No dabigatran.	False	efavirenz	dabigatran		True	True	False		True
+DDI004	efavirenz	dabigatran	existing	en	negated-stop	Taking efavirenz. dabigatran was not discontinued.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	en	restart	Taking efavirenz. Stopped dabigatran; restarted dabigatran.	True	efavirenz;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	en	duplicate	Taking efavirenz. Taking dabigatran. dabigatran.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	dabigatran	existing	en	future	Taking efavirenz. Plans to stop dabigatran, still taking dabigatran.	True	efavirenz;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	es	active	Toma efavirenz. Toma rivaroxabán.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	es	stop	Toma efavirenz. Suspendió rivaroxabán.	False	efavirenz	rivaroxaban		True	True	False		True
+DDI004	efavirenz	rivaroxaban	existing	es	negation	Toma efavirenz. No toma rivaroxabán.	False	efavirenz	rivaroxaban		True	True	False		True
+DDI004	efavirenz	rivaroxaban	existing	es	negated-stop	Toma efavirenz. No se suspendió rivaroxabán.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	es	restart	Toma efavirenz. Suspendió rivaroxabán; reinició rivaroxabán.	True	efavirenz;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	es	duplicate	Toma efavirenz. Toma rivaroxabán. rivaroxabán.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	es	future	Toma efavirenz. Se plantea suspender rivaroxabán, que sigue tomando.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	en	active	Taking efavirenz. Taking rivaroxaban.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	en	stop	Taking efavirenz. Stopped rivaroxaban.	False	efavirenz	rivaroxaban		True	True	False		True
+DDI004	efavirenz	rivaroxaban	existing	en	negation	Taking efavirenz. No rivaroxaban.	False	efavirenz	rivaroxaban		True	True	False		True
+DDI004	efavirenz	rivaroxaban	existing	en	negated-stop	Taking efavirenz. rivaroxaban was not discontinued.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	en	restart	Taking efavirenz. Stopped rivaroxaban; restarted rivaroxaban.	True	efavirenz;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	en	duplicate	Taking efavirenz. Taking rivaroxaban. rivaroxaban.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	rivaroxaban	existing	en	future	Taking efavirenz. Plans to stop rivaroxaban, still taking rivaroxaban.	True	efavirenz;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	es	active	Toma efavirenz. Toma apixabán.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	es	stop	Toma efavirenz. Suspendió apixabán.	False	efavirenz	apixaban		True	True	False		True
+DDI004	efavirenz	apixaban	existing	es	negation	Toma efavirenz. No toma apixabán.	False	efavirenz	apixaban		True	True	False		True
+DDI004	efavirenz	apixaban	existing	es	negated-stop	Toma efavirenz. No se suspendió apixabán.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	es	restart	Toma efavirenz. Suspendió apixabán; reinició apixabán.	True	efavirenz;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	es	duplicate	Toma efavirenz. Toma apixabán. apixabán.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	es	future	Toma efavirenz. Se plantea suspender apixabán, que sigue tomando.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	en	active	Taking efavirenz. Taking apixaban.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	en	stop	Taking efavirenz. Stopped apixaban.	False	efavirenz	apixaban		True	True	False		True
+DDI004	efavirenz	apixaban	existing	en	negation	Taking efavirenz. No apixaban.	False	efavirenz	apixaban		True	True	False		True
+DDI004	efavirenz	apixaban	existing	en	negated-stop	Taking efavirenz. apixaban was not discontinued.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	en	restart	Taking efavirenz. Stopped apixaban; restarted apixaban.	True	efavirenz;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	en	duplicate	Taking efavirenz. Taking apixaban. apixaban.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	apixaban	existing	en	future	Taking efavirenz. Plans to stop apixaban, still taking apixaban.	True	efavirenz;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	es	active	Toma efavirenz. Toma edoxabán.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	es	stop	Toma efavirenz. Suspendió edoxabán.	False	efavirenz	edoxaban		True	True	False		True
+DDI004	efavirenz	edoxaban	existing	es	negation	Toma efavirenz. No toma edoxabán.	False	efavirenz	edoxaban		True	True	False		True
+DDI004	efavirenz	edoxaban	existing	es	negated-stop	Toma efavirenz. No se suspendió edoxabán.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	es	restart	Toma efavirenz. Suspendió edoxabán; reinició edoxabán.	True	efavirenz;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	es	duplicate	Toma efavirenz. Toma edoxabán. edoxabán.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	es	future	Toma efavirenz. Se plantea suspender edoxabán, que sigue tomando.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	en	active	Taking efavirenz. Taking edoxaban.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	en	stop	Taking efavirenz. Stopped edoxaban.	False	efavirenz	edoxaban		True	True	False		True
+DDI004	efavirenz	edoxaban	existing	en	negation	Taking efavirenz. No edoxaban.	False	efavirenz	edoxaban		True	True	False		True
+DDI004	efavirenz	edoxaban	existing	en	negated-stop	Taking efavirenz. edoxaban was not discontinued.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	en	restart	Taking efavirenz. Stopped edoxaban; restarted edoxaban.	True	efavirenz;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	en	duplicate	Taking efavirenz. Taking edoxaban. edoxaban.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	efavirenz	edoxaban	existing	en	future	Taking efavirenz. Plans to stop edoxaban, still taking edoxaban.	True	efavirenz;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	es	active	Toma nevirapina. Toma warfarina.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	es	stop	Toma nevirapina. Suspendió warfarina.	False	nevirapine	warfarin		True	True	False		True
+DDI004	nevirapine	warfarin	existing	es	negation	Toma nevirapina. No toma warfarina.	False	nevirapine	warfarin		True	True	False		True
+DDI004	nevirapine	warfarin	existing	es	negated-stop	Toma nevirapina. No se suspendió warfarina.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	es	restart	Toma nevirapina. Suspendió warfarina; reinició warfarina.	True	nevirapine;warfarin	warfarin	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	es	duplicate	Toma nevirapina. Toma warfarina. warfarina.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	es	future	Toma nevirapina. Se plantea suspender warfarina, que sigue tomando.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	en	active	Taking nevirapine. Taking warfarin.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	en	stop	Taking nevirapine. Stopped warfarin.	False	nevirapine	warfarin		True	True	False		True
+DDI004	nevirapine	warfarin	existing	en	negation	Taking nevirapine. No warfarin.	False	nevirapine	warfarin		True	True	False		True
+DDI004	nevirapine	warfarin	existing	en	negated-stop	Taking nevirapine. warfarin was not discontinued.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	en	restart	Taking nevirapine. Stopped warfarin; restarted warfarin.	True	nevirapine;warfarin	warfarin	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	en	duplicate	Taking nevirapine. Taking warfarin. warfarin.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	warfarin	existing	en	future	Taking nevirapine. Plans to stop warfarin, still taking warfarin.	True	nevirapine;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	es	active	Toma nevirapina. Toma acenocumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	es	stop	Toma nevirapina. Suspendió acenocumarol.	False	nevirapine	acenocoumarol		True	True	False		True
+DDI004	nevirapine	acenocoumarol	existing	es	negation	Toma nevirapina. No toma acenocumarol.	False	nevirapine	acenocoumarol		True	True	False		True
+DDI004	nevirapine	acenocoumarol	existing	es	negated-stop	Toma nevirapina. No se suspendió acenocumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	es	restart	Toma nevirapina. Suspendió acenocumarol; reinició acenocumarol.	True	nevirapine;acenocoumarol	acenocoumarol	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	es	duplicate	Toma nevirapina. Toma acenocumarol. acenocumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	es	future	Toma nevirapina. Se plantea suspender acenocumarol, que sigue tomando.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	en	active	Taking nevirapine. Taking acenocoumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	en	stop	Taking nevirapine. Stopped acenocoumarol.	False	nevirapine	acenocoumarol		True	True	False		True
+DDI004	nevirapine	acenocoumarol	existing	en	negation	Taking nevirapine. No acenocoumarol.	False	nevirapine	acenocoumarol		True	True	False		True
+DDI004	nevirapine	acenocoumarol	existing	en	negated-stop	Taking nevirapine. acenocoumarol was not discontinued.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	en	restart	Taking nevirapine. Stopped acenocoumarol; restarted acenocoumarol.	True	nevirapine;acenocoumarol	acenocoumarol	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	en	duplicate	Taking nevirapine. Taking acenocoumarol. acenocoumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	acenocoumarol	existing	en	future	Taking nevirapine. Plans to stop acenocoumarol, still taking acenocoumarol.	True	nevirapine;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	es	active	Toma nevirapina. Toma dabigatrán.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	es	stop	Toma nevirapina. Suspendió dabigatrán.	False	nevirapine	dabigatran		True	True	False		True
+DDI004	nevirapine	dabigatran	existing	es	negation	Toma nevirapina. No toma dabigatrán.	False	nevirapine	dabigatran		True	True	False		True
+DDI004	nevirapine	dabigatran	existing	es	negated-stop	Toma nevirapina. No se suspendió dabigatrán.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	es	restart	Toma nevirapina. Suspendió dabigatrán; reinició dabigatrán.	True	nevirapine;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	es	duplicate	Toma nevirapina. Toma dabigatrán. dabigatrán.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	es	future	Toma nevirapina. Se plantea suspender dabigatrán, que sigue tomando.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	en	active	Taking nevirapine. Taking dabigatran.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	en	stop	Taking nevirapine. Stopped dabigatran.	False	nevirapine	dabigatran		True	True	False		True
+DDI004	nevirapine	dabigatran	existing	en	negation	Taking nevirapine. No dabigatran.	False	nevirapine	dabigatran		True	True	False		True
+DDI004	nevirapine	dabigatran	existing	en	negated-stop	Taking nevirapine. dabigatran was not discontinued.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	en	restart	Taking nevirapine. Stopped dabigatran; restarted dabigatran.	True	nevirapine;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	en	duplicate	Taking nevirapine. Taking dabigatran. dabigatran.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	dabigatran	existing	en	future	Taking nevirapine. Plans to stop dabigatran, still taking dabigatran.	True	nevirapine;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	es	active	Toma nevirapina. Toma rivaroxabán.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	es	stop	Toma nevirapina. Suspendió rivaroxabán.	False	nevirapine	rivaroxaban		True	True	False		True
+DDI004	nevirapine	rivaroxaban	existing	es	negation	Toma nevirapina. No toma rivaroxabán.	False	nevirapine	rivaroxaban		True	True	False		True
+DDI004	nevirapine	rivaroxaban	existing	es	negated-stop	Toma nevirapina. No se suspendió rivaroxabán.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	es	restart	Toma nevirapina. Suspendió rivaroxabán; reinició rivaroxabán.	True	nevirapine;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	es	duplicate	Toma nevirapina. Toma rivaroxabán. rivaroxabán.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	es	future	Toma nevirapina. Se plantea suspender rivaroxabán, que sigue tomando.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	en	active	Taking nevirapine. Taking rivaroxaban.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	en	stop	Taking nevirapine. Stopped rivaroxaban.	False	nevirapine	rivaroxaban		True	True	False		True
+DDI004	nevirapine	rivaroxaban	existing	en	negation	Taking nevirapine. No rivaroxaban.	False	nevirapine	rivaroxaban		True	True	False		True
+DDI004	nevirapine	rivaroxaban	existing	en	negated-stop	Taking nevirapine. rivaroxaban was not discontinued.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	en	restart	Taking nevirapine. Stopped rivaroxaban; restarted rivaroxaban.	True	nevirapine;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	en	duplicate	Taking nevirapine. Taking rivaroxaban. rivaroxaban.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	rivaroxaban	existing	en	future	Taking nevirapine. Plans to stop rivaroxaban, still taking rivaroxaban.	True	nevirapine;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	es	active	Toma nevirapina. Toma apixabán.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	es	stop	Toma nevirapina. Suspendió apixabán.	False	nevirapine	apixaban		True	True	False		True
+DDI004	nevirapine	apixaban	existing	es	negation	Toma nevirapina. No toma apixabán.	False	nevirapine	apixaban		True	True	False		True
+DDI004	nevirapine	apixaban	existing	es	negated-stop	Toma nevirapina. No se suspendió apixabán.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	es	restart	Toma nevirapina. Suspendió apixabán; reinició apixabán.	True	nevirapine;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	es	duplicate	Toma nevirapina. Toma apixabán. apixabán.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	es	future	Toma nevirapina. Se plantea suspender apixabán, que sigue tomando.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	en	active	Taking nevirapine. Taking apixaban.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	en	stop	Taking nevirapine. Stopped apixaban.	False	nevirapine	apixaban		True	True	False		True
+DDI004	nevirapine	apixaban	existing	en	negation	Taking nevirapine. No apixaban.	False	nevirapine	apixaban		True	True	False		True
+DDI004	nevirapine	apixaban	existing	en	negated-stop	Taking nevirapine. apixaban was not discontinued.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	en	restart	Taking nevirapine. Stopped apixaban; restarted apixaban.	True	nevirapine;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	en	duplicate	Taking nevirapine. Taking apixaban. apixaban.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	apixaban	existing	en	future	Taking nevirapine. Plans to stop apixaban, still taking apixaban.	True	nevirapine;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	es	active	Toma nevirapina. Toma edoxabán.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	es	stop	Toma nevirapina. Suspendió edoxabán.	False	nevirapine	edoxaban		True	True	False		True
+DDI004	nevirapine	edoxaban	existing	es	negation	Toma nevirapina. No toma edoxabán.	False	nevirapine	edoxaban		True	True	False		True
+DDI004	nevirapine	edoxaban	existing	es	negated-stop	Toma nevirapina. No se suspendió edoxabán.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	es	restart	Toma nevirapina. Suspendió edoxabán; reinició edoxabán.	True	nevirapine;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	es	duplicate	Toma nevirapina. Toma edoxabán. edoxabán.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	es	future	Toma nevirapina. Se plantea suspender edoxabán, que sigue tomando.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	en	active	Taking nevirapine. Taking edoxaban.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	en	stop	Taking nevirapine. Stopped edoxaban.	False	nevirapine	edoxaban		True	True	False		True
+DDI004	nevirapine	edoxaban	existing	en	negation	Taking nevirapine. No edoxaban.	False	nevirapine	edoxaban		True	True	False		True
+DDI004	nevirapine	edoxaban	existing	en	negated-stop	Taking nevirapine. edoxaban was not discontinued.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	en	restart	Taking nevirapine. Stopped edoxaban; restarted edoxaban.	True	nevirapine;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	en	duplicate	Taking nevirapine. Taking edoxaban. edoxaban.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	nevirapine	edoxaban	existing	en	future	Taking nevirapine. Plans to stop edoxaban, still taking edoxaban.	True	nevirapine;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	es	active	Toma rifampicina. Toma warfarina.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	es	stop	Toma rifampicina. Suspendió warfarina.	False	rifampicin	warfarin		True	True	False		True
+DDI004	rifampicin	warfarin	existing	es	negation	Toma rifampicina. No toma warfarina.	False	rifampicin	warfarin		True	True	False		True
+DDI004	rifampicin	warfarin	existing	es	negated-stop	Toma rifampicina. No se suspendió warfarina.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	es	restart	Toma rifampicina. Suspendió warfarina; reinició warfarina.	True	rifampicin;warfarin	warfarin	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	es	duplicate	Toma rifampicina. Toma warfarina. warfarina.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	es	future	Toma rifampicina. Se plantea suspender warfarina, que sigue tomando.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	en	active	Taking rifampicin. Taking warfarin.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	en	stop	Taking rifampicin. Stopped warfarin.	False	rifampicin	warfarin		True	True	False		True
+DDI004	rifampicin	warfarin	existing	en	negation	Taking rifampicin. No warfarin.	False	rifampicin	warfarin		True	True	False		True
+DDI004	rifampicin	warfarin	existing	en	negated-stop	Taking rifampicin. warfarin was not discontinued.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	en	restart	Taking rifampicin. Stopped warfarin; restarted warfarin.	True	rifampicin;warfarin	warfarin	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	en	duplicate	Taking rifampicin. Taking warfarin. warfarin.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	warfarin	existing	en	future	Taking rifampicin. Plans to stop warfarin, still taking warfarin.	True	rifampicin;warfarin		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	es	active	Toma rifampicina. Toma acenocumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	es	stop	Toma rifampicina. Suspendió acenocumarol.	False	rifampicin	acenocoumarol		True	True	False		True
+DDI004	rifampicin	acenocoumarol	existing	es	negation	Toma rifampicina. No toma acenocumarol.	False	rifampicin	acenocoumarol		True	True	False		True
+DDI004	rifampicin	acenocoumarol	existing	es	negated-stop	Toma rifampicina. No se suspendió acenocumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	es	restart	Toma rifampicina. Suspendió acenocumarol; reinició acenocumarol.	True	rifampicin;acenocoumarol	acenocoumarol	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	es	duplicate	Toma rifampicina. Toma acenocumarol. acenocumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	es	future	Toma rifampicina. Se plantea suspender acenocumarol, que sigue tomando.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	en	active	Taking rifampicin. Taking acenocoumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	en	stop	Taking rifampicin. Stopped acenocoumarol.	False	rifampicin	acenocoumarol		True	True	False		True
+DDI004	rifampicin	acenocoumarol	existing	en	negation	Taking rifampicin. No acenocoumarol.	False	rifampicin	acenocoumarol		True	True	False		True
+DDI004	rifampicin	acenocoumarol	existing	en	negated-stop	Taking rifampicin. acenocoumarol was not discontinued.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	en	restart	Taking rifampicin. Stopped acenocoumarol; restarted acenocoumarol.	True	rifampicin;acenocoumarol	acenocoumarol	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	en	duplicate	Taking rifampicin. Taking acenocoumarol. acenocoumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	acenocoumarol	existing	en	future	Taking rifampicin. Plans to stop acenocoumarol, still taking acenocoumarol.	True	rifampicin;acenocoumarol		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	es	active	Toma rifampicina. Toma dabigatrán.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	es	stop	Toma rifampicina. Suspendió dabigatrán.	False	rifampicin	dabigatran		True	True	False		True
+DDI004	rifampicin	dabigatran	existing	es	negation	Toma rifampicina. No toma dabigatrán.	False	rifampicin	dabigatran		True	True	False		True
+DDI004	rifampicin	dabigatran	existing	es	negated-stop	Toma rifampicina. No se suspendió dabigatrán.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	es	restart	Toma rifampicina. Suspendió dabigatrán; reinició dabigatrán.	True	rifampicin;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	es	duplicate	Toma rifampicina. Toma dabigatrán. dabigatrán.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	es	future	Toma rifampicina. Se plantea suspender dabigatrán, que sigue tomando.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	en	active	Taking rifampicin. Taking dabigatran.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	en	stop	Taking rifampicin. Stopped dabigatran.	False	rifampicin	dabigatran		True	True	False		True
+DDI004	rifampicin	dabigatran	existing	en	negation	Taking rifampicin. No dabigatran.	False	rifampicin	dabigatran		True	True	False		True
+DDI004	rifampicin	dabigatran	existing	en	negated-stop	Taking rifampicin. dabigatran was not discontinued.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	en	restart	Taking rifampicin. Stopped dabigatran; restarted dabigatran.	True	rifampicin;dabigatran	dabigatran	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	en	duplicate	Taking rifampicin. Taking dabigatran. dabigatran.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	dabigatran	existing	en	future	Taking rifampicin. Plans to stop dabigatran, still taking dabigatran.	True	rifampicin;dabigatran		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	es	active	Toma rifampicina. Toma rivaroxabán.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	es	stop	Toma rifampicina. Suspendió rivaroxabán.	False	rifampicin	rivaroxaban		True	True	False		True
+DDI004	rifampicin	rivaroxaban	existing	es	negation	Toma rifampicina. No toma rivaroxabán.	False	rifampicin	rivaroxaban		True	True	False		True
+DDI004	rifampicin	rivaroxaban	existing	es	negated-stop	Toma rifampicina. No se suspendió rivaroxabán.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	es	restart	Toma rifampicina. Suspendió rivaroxabán; reinició rivaroxabán.	True	rifampicin;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	es	duplicate	Toma rifampicina. Toma rivaroxabán. rivaroxabán.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	es	future	Toma rifampicina. Se plantea suspender rivaroxabán, que sigue tomando.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	en	active	Taking rifampicin. Taking rivaroxaban.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	en	stop	Taking rifampicin. Stopped rivaroxaban.	False	rifampicin	rivaroxaban		True	True	False		True
+DDI004	rifampicin	rivaroxaban	existing	en	negation	Taking rifampicin. No rivaroxaban.	False	rifampicin	rivaroxaban		True	True	False		True
+DDI004	rifampicin	rivaroxaban	existing	en	negated-stop	Taking rifampicin. rivaroxaban was not discontinued.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	en	restart	Taking rifampicin. Stopped rivaroxaban; restarted rivaroxaban.	True	rifampicin;rivaroxaban	rivaroxaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	en	duplicate	Taking rifampicin. Taking rivaroxaban. rivaroxaban.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	rivaroxaban	existing	en	future	Taking rifampicin. Plans to stop rivaroxaban, still taking rivaroxaban.	True	rifampicin;rivaroxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	es	active	Toma rifampicina. Toma apixabán.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	es	stop	Toma rifampicina. Suspendió apixabán.	False	rifampicin	apixaban		True	True	False		True
+DDI004	rifampicin	apixaban	existing	es	negation	Toma rifampicina. No toma apixabán.	False	rifampicin	apixaban		True	True	False		True
+DDI004	rifampicin	apixaban	existing	es	negated-stop	Toma rifampicina. No se suspendió apixabán.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	es	restart	Toma rifampicina. Suspendió apixabán; reinició apixabán.	True	rifampicin;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	es	duplicate	Toma rifampicina. Toma apixabán. apixabán.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	es	future	Toma rifampicina. Se plantea suspender apixabán, que sigue tomando.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	en	active	Taking rifampicin. Taking apixaban.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	en	stop	Taking rifampicin. Stopped apixaban.	False	rifampicin	apixaban		True	True	False		True
+DDI004	rifampicin	apixaban	existing	en	negation	Taking rifampicin. No apixaban.	False	rifampicin	apixaban		True	True	False		True
+DDI004	rifampicin	apixaban	existing	en	negated-stop	Taking rifampicin. apixaban was not discontinued.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	en	restart	Taking rifampicin. Stopped apixaban; restarted apixaban.	True	rifampicin;apixaban	apixaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	en	duplicate	Taking rifampicin. Taking apixaban. apixaban.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	apixaban	existing	en	future	Taking rifampicin. Plans to stop apixaban, still taking apixaban.	True	rifampicin;apixaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	es	active	Toma rifampicina. Toma edoxabán.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	es	stop	Toma rifampicina. Suspendió edoxabán.	False	rifampicin	edoxaban		True	True	False		True
+DDI004	rifampicin	edoxaban	existing	es	negation	Toma rifampicina. No toma edoxabán.	False	rifampicin	edoxaban		True	True	False		True
+DDI004	rifampicin	edoxaban	existing	es	negated-stop	Toma rifampicina. No se suspendió edoxabán.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	es	restart	Toma rifampicina. Suspendió edoxabán; reinició edoxabán.	True	rifampicin;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	es	duplicate	Toma rifampicina. Toma edoxabán. edoxabán.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	es	future	Toma rifampicina. Se plantea suspender edoxabán, que sigue tomando.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	en	active	Taking rifampicin. Taking edoxaban.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	en	stop	Taking rifampicin. Stopped edoxaban.	False	rifampicin	edoxaban		True	True	False		True
+DDI004	rifampicin	edoxaban	existing	en	negation	Taking rifampicin. No edoxaban.	False	rifampicin	edoxaban		True	True	False		True
+DDI004	rifampicin	edoxaban	existing	en	negated-stop	Taking rifampicin. edoxaban was not discontinued.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	en	restart	Taking rifampicin. Stopped edoxaban; restarted edoxaban.	True	rifampicin;edoxaban	edoxaban	DDI004	False	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	en	duplicate	Taking rifampicin. Taking edoxaban. edoxaban.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI004	rifampicin	edoxaban	existing	en	future	Taking rifampicin. Plans to stop edoxaban, still taking edoxaban.	True	rifampicin;edoxaban		DDI004	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	es	active	Toma efavirenz. Toma etinilestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	es	stop	Toma efavirenz. Suspendió etinilestradiol.	False	efavirenz	ethinylestradiol		True	True	False		True
+DDI012	efavirenz	ethinylestradiol	existing	es	negation	Toma efavirenz. No toma etinilestradiol.	False	efavirenz	ethinylestradiol		True	True	False		True
+DDI012	efavirenz	ethinylestradiol	existing	es	negated-stop	Toma efavirenz. No se suspendió etinilestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	es	restart	Toma efavirenz. Suspendió etinilestradiol; reinició etinilestradiol.	True	efavirenz;ethinylestradiol	ethinylestradiol	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	es	duplicate	Toma efavirenz. Toma etinilestradiol. etinilestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	es	future	Toma efavirenz. Se plantea suspender etinilestradiol, que sigue tomando.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	en	active	Taking efavirenz. Taking ethinylestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	en	stop	Taking efavirenz. Stopped ethinylestradiol.	False	efavirenz	ethinylestradiol		True	True	False		True
+DDI012	efavirenz	ethinylestradiol	existing	en	negation	Taking efavirenz. No ethinylestradiol.	False	efavirenz	ethinylestradiol		True	True	False		True
+DDI012	efavirenz	ethinylestradiol	existing	en	negated-stop	Taking efavirenz. ethinylestradiol was not discontinued.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	en	restart	Taking efavirenz. Stopped ethinylestradiol; restarted ethinylestradiol.	True	efavirenz;ethinylestradiol	ethinylestradiol	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	en	duplicate	Taking efavirenz. Taking ethinylestradiol. ethinylestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	ethinylestradiol	existing	en	future	Taking efavirenz. Plans to stop ethinylestradiol, still taking ethinylestradiol.	True	efavirenz;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	es	active	Toma efavirenz. Toma levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	es	stop	Toma efavirenz. Suspendió levonorgestrel.	False	efavirenz	levonorgestrel		True	True	False		True
+DDI012	efavirenz	levonorgestrel	existing	es	negation	Toma efavirenz. No toma levonorgestrel.	False	efavirenz	levonorgestrel		True	True	False		True
+DDI012	efavirenz	levonorgestrel	existing	es	negated-stop	Toma efavirenz. No se suspendió levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	es	restart	Toma efavirenz. Suspendió levonorgestrel; reinició levonorgestrel.	True	efavirenz;levonorgestrel	levonorgestrel	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	es	duplicate	Toma efavirenz. Toma levonorgestrel. levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	es	future	Toma efavirenz. Se plantea suspender levonorgestrel, que sigue tomando.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	en	active	Taking efavirenz. Taking levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	en	stop	Taking efavirenz. Stopped levonorgestrel.	False	efavirenz	levonorgestrel		True	True	False		True
+DDI012	efavirenz	levonorgestrel	existing	en	negation	Taking efavirenz. No levonorgestrel.	False	efavirenz	levonorgestrel		True	True	False		True
+DDI012	efavirenz	levonorgestrel	existing	en	negated-stop	Taking efavirenz. levonorgestrel was not discontinued.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	en	restart	Taking efavirenz. Stopped levonorgestrel; restarted levonorgestrel.	True	efavirenz;levonorgestrel	levonorgestrel	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	en	duplicate	Taking efavirenz. Taking levonorgestrel. levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	levonorgestrel	existing	en	future	Taking efavirenz. Plans to stop levonorgestrel, still taking levonorgestrel.	True	efavirenz;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	es	active	Toma efavirenz. Toma desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	es	stop	Toma efavirenz. Suspendió desogestrel.	False	efavirenz	desogestrel		True	True	False		True
+DDI012	efavirenz	desogestrel	existing	es	negation	Toma efavirenz. No toma desogestrel.	False	efavirenz	desogestrel		True	True	False		True
+DDI012	efavirenz	desogestrel	existing	es	negated-stop	Toma efavirenz. No se suspendió desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	es	restart	Toma efavirenz. Suspendió desogestrel; reinició desogestrel.	True	efavirenz;desogestrel	desogestrel	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	es	duplicate	Toma efavirenz. Toma desogestrel. desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	es	future	Toma efavirenz. Se plantea suspender desogestrel, que sigue tomando.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	en	active	Taking efavirenz. Taking desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	en	stop	Taking efavirenz. Stopped desogestrel.	False	efavirenz	desogestrel		True	True	False		True
+DDI012	efavirenz	desogestrel	existing	en	negation	Taking efavirenz. No desogestrel.	False	efavirenz	desogestrel		True	True	False		True
+DDI012	efavirenz	desogestrel	existing	en	negated-stop	Taking efavirenz. desogestrel was not discontinued.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	en	restart	Taking efavirenz. Stopped desogestrel; restarted desogestrel.	True	efavirenz;desogestrel	desogestrel	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	en	duplicate	Taking efavirenz. Taking desogestrel. desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	desogestrel	existing	en	future	Taking efavirenz. Plans to stop desogestrel, still taking desogestrel.	True	efavirenz;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	es	active	Toma efavirenz. Toma noretisterona.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	es	stop	Toma efavirenz. Suspendió noretisterona.	False	efavirenz	norethisterone		True	True	False		True
+DDI012	efavirenz	norethisterone	existing	es	negation	Toma efavirenz. No toma noretisterona.	False	efavirenz	norethisterone		True	True	False		True
+DDI012	efavirenz	norethisterone	existing	es	negated-stop	Toma efavirenz. No se suspendió noretisterona.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	es	restart	Toma efavirenz. Suspendió noretisterona; reinició noretisterona.	True	efavirenz;norethisterone	norethisterone	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	es	duplicate	Toma efavirenz. Toma noretisterona. noretisterona.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	es	future	Toma efavirenz. Se plantea suspender noretisterona, que sigue tomando.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	en	active	Taking efavirenz. Taking norethisterone.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	en	stop	Taking efavirenz. Stopped norethisterone.	False	efavirenz	norethisterone		True	True	False		True
+DDI012	efavirenz	norethisterone	existing	en	negation	Taking efavirenz. No norethisterone.	False	efavirenz	norethisterone		True	True	False		True
+DDI012	efavirenz	norethisterone	existing	en	negated-stop	Taking efavirenz. norethisterone was not discontinued.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	en	restart	Taking efavirenz. Stopped norethisterone; restarted norethisterone.	True	efavirenz;norethisterone	norethisterone	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	en	duplicate	Taking efavirenz. Taking norethisterone. norethisterone.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norethisterone	existing	en	future	Taking efavirenz. Plans to stop norethisterone, still taking norethisterone.	True	efavirenz;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	es	active	Toma efavirenz. Toma drospirenona.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	es	stop	Toma efavirenz. Suspendió drospirenona.	False	efavirenz	drospirenone		True	True	False		True
+DDI012	efavirenz	drospirenone	existing	es	negation	Toma efavirenz. No toma drospirenona.	False	efavirenz	drospirenone		True	True	False		True
+DDI012	efavirenz	drospirenone	existing	es	negated-stop	Toma efavirenz. No se suspendió drospirenona.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	es	restart	Toma efavirenz. Suspendió drospirenona; reinició drospirenona.	True	efavirenz;drospirenone	drospirenone	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	es	duplicate	Toma efavirenz. Toma drospirenona. drospirenona.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	es	future	Toma efavirenz. Se plantea suspender drospirenona, que sigue tomando.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	en	active	Taking efavirenz. Taking drospirenone.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	en	stop	Taking efavirenz. Stopped drospirenone.	False	efavirenz	drospirenone		True	True	False		True
+DDI012	efavirenz	drospirenone	existing	en	negation	Taking efavirenz. No drospirenone.	False	efavirenz	drospirenone		True	True	False		True
+DDI012	efavirenz	drospirenone	existing	en	negated-stop	Taking efavirenz. drospirenone was not discontinued.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	en	restart	Taking efavirenz. Stopped drospirenone; restarted drospirenone.	True	efavirenz;drospirenone	drospirenone	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	en	duplicate	Taking efavirenz. Taking drospirenone. drospirenone.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	drospirenone	existing	en	future	Taking efavirenz. Plans to stop drospirenone, still taking drospirenone.	True	efavirenz;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	es	active	Toma efavirenz. Toma norgestimato.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	es	stop	Toma efavirenz. Suspendió norgestimato.	False	efavirenz	norgestimate		True	True	False		True
+DDI012	efavirenz	norgestimate	existing	es	negation	Toma efavirenz. No toma norgestimato.	False	efavirenz	norgestimate		True	True	False		True
+DDI012	efavirenz	norgestimate	existing	es	negated-stop	Toma efavirenz. No se suspendió norgestimato.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	es	restart	Toma efavirenz. Suspendió norgestimato; reinició norgestimato.	True	efavirenz;norgestimate	norgestimate	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	es	duplicate	Toma efavirenz. Toma norgestimato. norgestimato.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	es	future	Toma efavirenz. Se plantea suspender norgestimato, que sigue tomando.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	en	active	Taking efavirenz. Taking norgestimate.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	en	stop	Taking efavirenz. Stopped norgestimate.	False	efavirenz	norgestimate		True	True	False		True
+DDI012	efavirenz	norgestimate	existing	en	negation	Taking efavirenz. No norgestimate.	False	efavirenz	norgestimate		True	True	False		True
+DDI012	efavirenz	norgestimate	existing	en	negated-stop	Taking efavirenz. norgestimate was not discontinued.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	en	restart	Taking efavirenz. Stopped norgestimate; restarted norgestimate.	True	efavirenz;norgestimate	norgestimate	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	en	duplicate	Taking efavirenz. Taking norgestimate. norgestimate.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	norgestimate	existing	en	future	Taking efavirenz. Plans to stop norgestimate, still taking norgestimate.	True	efavirenz;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	es	active	Toma efavirenz. Toma gestodeno.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	es	stop	Toma efavirenz. Suspendió gestodeno.	False	efavirenz	gestodene		True	True	False		True
+DDI012	efavirenz	gestodene	existing	es	negation	Toma efavirenz. No toma gestodeno.	False	efavirenz	gestodene		True	True	False		True
+DDI012	efavirenz	gestodene	existing	es	negated-stop	Toma efavirenz. No se suspendió gestodeno.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	es	restart	Toma efavirenz. Suspendió gestodeno; reinició gestodeno.	True	efavirenz;gestodene	gestodene	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	es	duplicate	Toma efavirenz. Toma gestodeno. gestodeno.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	es	future	Toma efavirenz. Se plantea suspender gestodeno, que sigue tomando.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	en	active	Taking efavirenz. Taking gestodene.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	en	stop	Taking efavirenz. Stopped gestodene.	False	efavirenz	gestodene		True	True	False		True
+DDI012	efavirenz	gestodene	existing	en	negation	Taking efavirenz. No gestodene.	False	efavirenz	gestodene		True	True	False		True
+DDI012	efavirenz	gestodene	existing	en	negated-stop	Taking efavirenz. gestodene was not discontinued.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	en	restart	Taking efavirenz. Stopped gestodene; restarted gestodene.	True	efavirenz;gestodene	gestodene	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	en	duplicate	Taking efavirenz. Taking gestodene. gestodene.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	gestodene	existing	en	future	Taking efavirenz. Plans to stop gestodene, still taking gestodene.	True	efavirenz;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	es	active	Toma efavirenz. Toma dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	es	stop	Toma efavirenz. Suspendió dienogest.	False	efavirenz	dienogest		True	True	False		True
+DDI012	efavirenz	dienogest	existing	es	negation	Toma efavirenz. No toma dienogest.	False	efavirenz	dienogest		True	True	False		True
+DDI012	efavirenz	dienogest	existing	es	negated-stop	Toma efavirenz. No se suspendió dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	es	restart	Toma efavirenz. Suspendió dienogest; reinició dienogest.	True	efavirenz;dienogest	dienogest	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	es	duplicate	Toma efavirenz. Toma dienogest. dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	es	future	Toma efavirenz. Se plantea suspender dienogest, que sigue tomando.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	en	active	Taking efavirenz. Taking dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	en	stop	Taking efavirenz. Stopped dienogest.	False	efavirenz	dienogest		True	True	False		True
+DDI012	efavirenz	dienogest	existing	en	negation	Taking efavirenz. No dienogest.	False	efavirenz	dienogest		True	True	False		True
+DDI012	efavirenz	dienogest	existing	en	negated-stop	Taking efavirenz. dienogest was not discontinued.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	en	restart	Taking efavirenz. Stopped dienogest; restarted dienogest.	True	efavirenz;dienogest	dienogest	DDI012	False	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	en	duplicate	Taking efavirenz. Taking dienogest. dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	efavirenz	dienogest	existing	en	future	Taking efavirenz. Plans to stop dienogest, still taking dienogest.	True	efavirenz;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	es	active	Toma etravirina. Toma etinilestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	es	stop	Toma etravirina. Suspendió etinilestradiol.	False	etravirine	ethinylestradiol		True	True	False		True
+DDI012	etravirine	ethinylestradiol	existing	es	negation	Toma etravirina. No toma etinilestradiol.	False	etravirine	ethinylestradiol		True	True	False		True
+DDI012	etravirine	ethinylestradiol	existing	es	negated-stop	Toma etravirina. No se suspendió etinilestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	es	restart	Toma etravirina. Suspendió etinilestradiol; reinició etinilestradiol.	True	etravirine;ethinylestradiol	ethinylestradiol	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	es	duplicate	Toma etravirina. Toma etinilestradiol. etinilestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	es	future	Toma etravirina. Se plantea suspender etinilestradiol, que sigue tomando.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	en	active	Taking etravirine. Taking ethinylestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	en	stop	Taking etravirine. Stopped ethinylestradiol.	False	etravirine	ethinylestradiol		True	True	False		True
+DDI012	etravirine	ethinylestradiol	existing	en	negation	Taking etravirine. No ethinylestradiol.	False	etravirine	ethinylestradiol		True	True	False		True
+DDI012	etravirine	ethinylestradiol	existing	en	negated-stop	Taking etravirine. ethinylestradiol was not discontinued.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	en	restart	Taking etravirine. Stopped ethinylestradiol; restarted ethinylestradiol.	True	etravirine;ethinylestradiol	ethinylestradiol	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	en	duplicate	Taking etravirine. Taking ethinylestradiol. ethinylestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	ethinylestradiol	existing	en	future	Taking etravirine. Plans to stop ethinylestradiol, still taking ethinylestradiol.	True	etravirine;ethinylestradiol		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	es	active	Toma etravirina. Toma levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	es	stop	Toma etravirina. Suspendió levonorgestrel.	False	etravirine	levonorgestrel		True	True	False		True
+DDI012	etravirine	levonorgestrel	existing	es	negation	Toma etravirina. No toma levonorgestrel.	False	etravirine	levonorgestrel		True	True	False		True
+DDI012	etravirine	levonorgestrel	existing	es	negated-stop	Toma etravirina. No se suspendió levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	es	restart	Toma etravirina. Suspendió levonorgestrel; reinició levonorgestrel.	True	etravirine;levonorgestrel	levonorgestrel	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	es	duplicate	Toma etravirina. Toma levonorgestrel. levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	es	future	Toma etravirina. Se plantea suspender levonorgestrel, que sigue tomando.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	en	active	Taking etravirine. Taking levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	en	stop	Taking etravirine. Stopped levonorgestrel.	False	etravirine	levonorgestrel		True	True	False		True
+DDI012	etravirine	levonorgestrel	existing	en	negation	Taking etravirine. No levonorgestrel.	False	etravirine	levonorgestrel		True	True	False		True
+DDI012	etravirine	levonorgestrel	existing	en	negated-stop	Taking etravirine. levonorgestrel was not discontinued.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	en	restart	Taking etravirine. Stopped levonorgestrel; restarted levonorgestrel.	True	etravirine;levonorgestrel	levonorgestrel	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	en	duplicate	Taking etravirine. Taking levonorgestrel. levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	levonorgestrel	existing	en	future	Taking etravirine. Plans to stop levonorgestrel, still taking levonorgestrel.	True	etravirine;levonorgestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	es	active	Toma etravirina. Toma desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	es	stop	Toma etravirina. Suspendió desogestrel.	False	etravirine	desogestrel		True	True	False		True
+DDI012	etravirine	desogestrel	existing	es	negation	Toma etravirina. No toma desogestrel.	False	etravirine	desogestrel		True	True	False		True
+DDI012	etravirine	desogestrel	existing	es	negated-stop	Toma etravirina. No se suspendió desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	es	restart	Toma etravirina. Suspendió desogestrel; reinició desogestrel.	True	etravirine;desogestrel	desogestrel	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	es	duplicate	Toma etravirina. Toma desogestrel. desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	es	future	Toma etravirina. Se plantea suspender desogestrel, que sigue tomando.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	en	active	Taking etravirine. Taking desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	en	stop	Taking etravirine. Stopped desogestrel.	False	etravirine	desogestrel		True	True	False		True
+DDI012	etravirine	desogestrel	existing	en	negation	Taking etravirine. No desogestrel.	False	etravirine	desogestrel		True	True	False		True
+DDI012	etravirine	desogestrel	existing	en	negated-stop	Taking etravirine. desogestrel was not discontinued.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	en	restart	Taking etravirine. Stopped desogestrel; restarted desogestrel.	True	etravirine;desogestrel	desogestrel	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	en	duplicate	Taking etravirine. Taking desogestrel. desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	desogestrel	existing	en	future	Taking etravirine. Plans to stop desogestrel, still taking desogestrel.	True	etravirine;desogestrel		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	es	active	Toma etravirina. Toma noretisterona.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	es	stop	Toma etravirina. Suspendió noretisterona.	False	etravirine	norethisterone		True	True	False		True
+DDI012	etravirine	norethisterone	existing	es	negation	Toma etravirina. No toma noretisterona.	False	etravirine	norethisterone		True	True	False		True
+DDI012	etravirine	norethisterone	existing	es	negated-stop	Toma etravirina. No se suspendió noretisterona.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	es	restart	Toma etravirina. Suspendió noretisterona; reinició noretisterona.	True	etravirine;norethisterone	norethisterone	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	es	duplicate	Toma etravirina. Toma noretisterona. noretisterona.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	es	future	Toma etravirina. Se plantea suspender noretisterona, que sigue tomando.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	en	active	Taking etravirine. Taking norethisterone.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	en	stop	Taking etravirine. Stopped norethisterone.	False	etravirine	norethisterone		True	True	False		True
+DDI012	etravirine	norethisterone	existing	en	negation	Taking etravirine. No norethisterone.	False	etravirine	norethisterone		True	True	False		True
+DDI012	etravirine	norethisterone	existing	en	negated-stop	Taking etravirine. norethisterone was not discontinued.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	en	restart	Taking etravirine. Stopped norethisterone; restarted norethisterone.	True	etravirine;norethisterone	norethisterone	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	en	duplicate	Taking etravirine. Taking norethisterone. norethisterone.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norethisterone	existing	en	future	Taking etravirine. Plans to stop norethisterone, still taking norethisterone.	True	etravirine;norethisterone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	es	active	Toma etravirina. Toma drospirenona.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	es	stop	Toma etravirina. Suspendió drospirenona.	False	etravirine	drospirenone		True	True	False		True
+DDI012	etravirine	drospirenone	existing	es	negation	Toma etravirina. No toma drospirenona.	False	etravirine	drospirenone		True	True	False		True
+DDI012	etravirine	drospirenone	existing	es	negated-stop	Toma etravirina. No se suspendió drospirenona.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	es	restart	Toma etravirina. Suspendió drospirenona; reinició drospirenona.	True	etravirine;drospirenone	drospirenone	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	es	duplicate	Toma etravirina. Toma drospirenona. drospirenona.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	es	future	Toma etravirina. Se plantea suspender drospirenona, que sigue tomando.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	en	active	Taking etravirine. Taking drospirenone.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	en	stop	Taking etravirine. Stopped drospirenone.	False	etravirine	drospirenone		True	True	False		True
+DDI012	etravirine	drospirenone	existing	en	negation	Taking etravirine. No drospirenone.	False	etravirine	drospirenone		True	True	False		True
+DDI012	etravirine	drospirenone	existing	en	negated-stop	Taking etravirine. drospirenone was not discontinued.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	en	restart	Taking etravirine. Stopped drospirenone; restarted drospirenone.	True	etravirine;drospirenone	drospirenone	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	en	duplicate	Taking etravirine. Taking drospirenone. drospirenone.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	drospirenone	existing	en	future	Taking etravirine. Plans to stop drospirenone, still taking drospirenone.	True	etravirine;drospirenone		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	es	active	Toma etravirina. Toma norgestimato.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	es	stop	Toma etravirina. Suspendió norgestimato.	False	etravirine	norgestimate		True	True	False		True
+DDI012	etravirine	norgestimate	existing	es	negation	Toma etravirina. No toma norgestimato.	False	etravirine	norgestimate		True	True	False		True
+DDI012	etravirine	norgestimate	existing	es	negated-stop	Toma etravirina. No se suspendió norgestimato.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	es	restart	Toma etravirina. Suspendió norgestimato; reinició norgestimato.	True	etravirine;norgestimate	norgestimate	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	es	duplicate	Toma etravirina. Toma norgestimato. norgestimato.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	es	future	Toma etravirina. Se plantea suspender norgestimato, que sigue tomando.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	en	active	Taking etravirine. Taking norgestimate.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	en	stop	Taking etravirine. Stopped norgestimate.	False	etravirine	norgestimate		True	True	False		True
+DDI012	etravirine	norgestimate	existing	en	negation	Taking etravirine. No norgestimate.	False	etravirine	norgestimate		True	True	False		True
+DDI012	etravirine	norgestimate	existing	en	negated-stop	Taking etravirine. norgestimate was not discontinued.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	en	restart	Taking etravirine. Stopped norgestimate; restarted norgestimate.	True	etravirine;norgestimate	norgestimate	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	en	duplicate	Taking etravirine. Taking norgestimate. norgestimate.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	norgestimate	existing	en	future	Taking etravirine. Plans to stop norgestimate, still taking norgestimate.	True	etravirine;norgestimate		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	es	active	Toma etravirina. Toma gestodeno.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	es	stop	Toma etravirina. Suspendió gestodeno.	False	etravirine	gestodene		True	True	False		True
+DDI012	etravirine	gestodene	existing	es	negation	Toma etravirina. No toma gestodeno.	False	etravirine	gestodene		True	True	False		True
+DDI012	etravirine	gestodene	existing	es	negated-stop	Toma etravirina. No se suspendió gestodeno.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	es	restart	Toma etravirina. Suspendió gestodeno; reinició gestodeno.	True	etravirine;gestodene	gestodene	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	es	duplicate	Toma etravirina. Toma gestodeno. gestodeno.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	es	future	Toma etravirina. Se plantea suspender gestodeno, que sigue tomando.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	en	active	Taking etravirine. Taking gestodene.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	en	stop	Taking etravirine. Stopped gestodene.	False	etravirine	gestodene		True	True	False		True
+DDI012	etravirine	gestodene	existing	en	negation	Taking etravirine. No gestodene.	False	etravirine	gestodene		True	True	False		True
+DDI012	etravirine	gestodene	existing	en	negated-stop	Taking etravirine. gestodene was not discontinued.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	en	restart	Taking etravirine. Stopped gestodene; restarted gestodene.	True	etravirine;gestodene	gestodene	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	en	duplicate	Taking etravirine. Taking gestodene. gestodene.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	gestodene	existing	en	future	Taking etravirine. Plans to stop gestodene, still taking gestodene.	True	etravirine;gestodene		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	es	active	Toma etravirina. Toma dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	es	stop	Toma etravirina. Suspendió dienogest.	False	etravirine	dienogest		True	True	False		True
+DDI012	etravirine	dienogest	existing	es	negation	Toma etravirina. No toma dienogest.	False	etravirine	dienogest		True	True	False		True
+DDI012	etravirine	dienogest	existing	es	negated-stop	Toma etravirina. No se suspendió dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	es	restart	Toma etravirina. Suspendió dienogest; reinició dienogest.	True	etravirine;dienogest	dienogest	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	es	duplicate	Toma etravirina. Toma dienogest. dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	es	future	Toma etravirina. Se plantea suspender dienogest, que sigue tomando.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	en	active	Taking etravirine. Taking dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	en	stop	Taking etravirine. Stopped dienogest.	False	etravirine	dienogest		True	True	False		True
+DDI012	etravirine	dienogest	existing	en	negation	Taking etravirine. No dienogest.	False	etravirine	dienogest		True	True	False		True
+DDI012	etravirine	dienogest	existing	en	negated-stop	Taking etravirine. dienogest was not discontinued.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	en	restart	Taking etravirine. Stopped dienogest; restarted dienogest.	True	etravirine;dienogest	dienogest	DDI012	False	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	en	duplicate	Taking etravirine. Taking dienogest. dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI012	etravirine	dienogest	existing	en	future	Taking etravirine. Plans to stop dienogest, still taking dienogest.	True	etravirine;dienogest		DDI012	True	True	True	MAJOR	True
+DDI015	ritonavir	rifampicin	existing	es	active	Toma ritonavir. Toma rifampicina.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	es	stop	Toma ritonavir. Suspendió rifampicina.	False	ritonavir	rifampicin		True	True	False		True
+DDI015	ritonavir	rifampicin	existing	es	negation	Toma ritonavir. No toma rifampicina.	False	ritonavir	rifampicin		True	True	False		True
+DDI015	ritonavir	rifampicin	existing	es	negated-stop	Toma ritonavir. No se suspendió rifampicina.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	es	restart	Toma ritonavir. Suspendió rifampicina; reinició rifampicina.	True	ritonavir;rifampicin	rifampicin	DDI015	False	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	es	duplicate	Toma ritonavir. Toma rifampicina. rifampicina.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	es	future	Toma ritonavir. Se plantea suspender rifampicina, que sigue tomando.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	en	active	Taking ritonavir. Taking rifampicin.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	en	stop	Taking ritonavir. Stopped rifampicin.	False	ritonavir	rifampicin		True	True	False		True
+DDI015	ritonavir	rifampicin	existing	en	negation	Taking ritonavir. No rifampicin.	False	ritonavir	rifampicin		True	True	False		True
+DDI015	ritonavir	rifampicin	existing	en	negated-stop	Taking ritonavir. rifampicin was not discontinued.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	en	restart	Taking ritonavir. Stopped rifampicin; restarted rifampicin.	True	ritonavir;rifampicin	rifampicin	DDI015	False	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	en	duplicate	Taking ritonavir. Taking rifampicin. rifampicin.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	ritonavir	rifampicin	existing	en	future	Taking ritonavir. Plans to stop rifampicin, still taking rifampicin.	True	ritonavir;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	es	active	Toma cobicistat. Toma rifampicina.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	es	stop	Toma cobicistat. Suspendió rifampicina.	False	cobicistat	rifampicin		True	True	False		True
+DDI015	cobicistat	rifampicin	existing	es	negation	Toma cobicistat. No toma rifampicina.	False	cobicistat	rifampicin		True	True	False		True
+DDI015	cobicistat	rifampicin	existing	es	negated-stop	Toma cobicistat. No se suspendió rifampicina.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	es	restart	Toma cobicistat. Suspendió rifampicina; reinició rifampicina.	True	cobicistat;rifampicin	rifampicin	DDI015	False	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	es	duplicate	Toma cobicistat. Toma rifampicina. rifampicina.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	es	future	Toma cobicistat. Se plantea suspender rifampicina, que sigue tomando.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	en	active	Taking cobicistat. Taking rifampicin.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	en	stop	Taking cobicistat. Stopped rifampicin.	False	cobicistat	rifampicin		True	True	False		True
+DDI015	cobicistat	rifampicin	existing	en	negation	Taking cobicistat. No rifampicin.	False	cobicistat	rifampicin		True	True	False		True
+DDI015	cobicistat	rifampicin	existing	en	negated-stop	Taking cobicistat. rifampicin was not discontinued.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	en	restart	Taking cobicistat. Stopped rifampicin; restarted rifampicin.	True	cobicistat;rifampicin	rifampicin	DDI015	False	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	en	duplicate	Taking cobicistat. Taking rifampicin. rifampicin.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI015	cobicistat	rifampicin	existing	en	future	Taking cobicistat. Plans to stop rifampicin, still taking rifampicin.	True	cobicistat;rifampicin		DDI015	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	es	active	Toma rilpivirina. Toma omeprazol.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	es	stop	Toma rilpivirina. Suspendió omeprazol.	False	rilpivirine	omeprazole		True	True	False		True
+DDI018	rilpivirine	omeprazole	existing	es	negation	Toma rilpivirina. No toma omeprazol.	False	rilpivirine	omeprazole		True	True	False		True
+DDI018	rilpivirine	omeprazole	existing	es	negated-stop	Toma rilpivirina. No se suspendió omeprazol.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	es	restart	Toma rilpivirina. Suspendió omeprazol; reinició omeprazol.	True	rilpivirine;omeprazole	omeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	es	duplicate	Toma rilpivirina. Toma omeprazol. omeprazol.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	es	future	Toma rilpivirina. Se plantea suspender omeprazol, que sigue tomando.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	en	active	Taking rilpivirine. Taking omeprazole.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	en	stop	Taking rilpivirine. Stopped omeprazole.	False	rilpivirine	omeprazole		True	True	False		True
+DDI018	rilpivirine	omeprazole	existing	en	negation	Taking rilpivirine. No omeprazole.	False	rilpivirine	omeprazole		True	True	False		True
+DDI018	rilpivirine	omeprazole	existing	en	negated-stop	Taking rilpivirine. omeprazole was not discontinued.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	en	restart	Taking rilpivirine. Stopped omeprazole; restarted omeprazole.	True	rilpivirine;omeprazole	omeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	en	duplicate	Taking rilpivirine. Taking omeprazole. omeprazole.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	omeprazole	existing	en	future	Taking rilpivirine. Plans to stop omeprazole, still taking omeprazole.	True	rilpivirine;omeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	es	active	Toma rilpivirina. Toma esomeprazol.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	es	stop	Toma rilpivirina. Suspendió esomeprazol.	False	rilpivirine	esomeprazole		True	True	False		True
+DDI018	rilpivirine	esomeprazole	existing	es	negation	Toma rilpivirina. No toma esomeprazol.	False	rilpivirine	esomeprazole		True	True	False		True
+DDI018	rilpivirine	esomeprazole	existing	es	negated-stop	Toma rilpivirina. No se suspendió esomeprazol.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	es	restart	Toma rilpivirina. Suspendió esomeprazol; reinició esomeprazol.	True	rilpivirine;esomeprazole	esomeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	es	duplicate	Toma rilpivirina. Toma esomeprazol. esomeprazol.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	es	future	Toma rilpivirina. Se plantea suspender esomeprazol, que sigue tomando.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	en	active	Taking rilpivirine. Taking esomeprazole.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	en	stop	Taking rilpivirine. Stopped esomeprazole.	False	rilpivirine	esomeprazole		True	True	False		True
+DDI018	rilpivirine	esomeprazole	existing	en	negation	Taking rilpivirine. No esomeprazole.	False	rilpivirine	esomeprazole		True	True	False		True
+DDI018	rilpivirine	esomeprazole	existing	en	negated-stop	Taking rilpivirine. esomeprazole was not discontinued.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	en	restart	Taking rilpivirine. Stopped esomeprazole; restarted esomeprazole.	True	rilpivirine;esomeprazole	esomeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	en	duplicate	Taking rilpivirine. Taking esomeprazole. esomeprazole.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	esomeprazole	existing	en	future	Taking rilpivirine. Plans to stop esomeprazole, still taking esomeprazole.	True	rilpivirine;esomeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	es	active	Toma rilpivirina. Toma pantoprazol.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	es	stop	Toma rilpivirina. Suspendió pantoprazol.	False	rilpivirine	pantoprazole		True	True	False		True
+DDI018	rilpivirine	pantoprazole	existing	es	negation	Toma rilpivirina. No toma pantoprazol.	False	rilpivirine	pantoprazole		True	True	False		True
+DDI018	rilpivirine	pantoprazole	existing	es	negated-stop	Toma rilpivirina. No se suspendió pantoprazol.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	es	restart	Toma rilpivirina. Suspendió pantoprazol; reinició pantoprazol.	True	rilpivirine;pantoprazole	pantoprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	es	duplicate	Toma rilpivirina. Toma pantoprazol. pantoprazol.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	es	future	Toma rilpivirina. Se plantea suspender pantoprazol, que sigue tomando.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	en	active	Taking rilpivirine. Taking pantoprazole.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	en	stop	Taking rilpivirine. Stopped pantoprazole.	False	rilpivirine	pantoprazole		True	True	False		True
+DDI018	rilpivirine	pantoprazole	existing	en	negation	Taking rilpivirine. No pantoprazole.	False	rilpivirine	pantoprazole		True	True	False		True
+DDI018	rilpivirine	pantoprazole	existing	en	negated-stop	Taking rilpivirine. pantoprazole was not discontinued.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	en	restart	Taking rilpivirine. Stopped pantoprazole; restarted pantoprazole.	True	rilpivirine;pantoprazole	pantoprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	en	duplicate	Taking rilpivirine. Taking pantoprazole. pantoprazole.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	pantoprazole	existing	en	future	Taking rilpivirine. Plans to stop pantoprazole, still taking pantoprazole.	True	rilpivirine;pantoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	es	active	Toma rilpivirina. Toma lansoprazol.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	es	stop	Toma rilpivirina. Suspendió lansoprazol.	False	rilpivirine	lansoprazole		True	True	False		True
+DDI018	rilpivirine	lansoprazole	existing	es	negation	Toma rilpivirina. No toma lansoprazol.	False	rilpivirine	lansoprazole		True	True	False		True
+DDI018	rilpivirine	lansoprazole	existing	es	negated-stop	Toma rilpivirina. No se suspendió lansoprazol.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	es	restart	Toma rilpivirina. Suspendió lansoprazol; reinició lansoprazol.	True	rilpivirine;lansoprazole	lansoprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	es	duplicate	Toma rilpivirina. Toma lansoprazol. lansoprazol.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	es	future	Toma rilpivirina. Se plantea suspender lansoprazol, que sigue tomando.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	en	active	Taking rilpivirine. Taking lansoprazole.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	en	stop	Taking rilpivirine. Stopped lansoprazole.	False	rilpivirine	lansoprazole		True	True	False		True
+DDI018	rilpivirine	lansoprazole	existing	en	negation	Taking rilpivirine. No lansoprazole.	False	rilpivirine	lansoprazole		True	True	False		True
+DDI018	rilpivirine	lansoprazole	existing	en	negated-stop	Taking rilpivirine. lansoprazole was not discontinued.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	en	restart	Taking rilpivirine. Stopped lansoprazole; restarted lansoprazole.	True	rilpivirine;lansoprazole	lansoprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	en	duplicate	Taking rilpivirine. Taking lansoprazole. lansoprazole.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	lansoprazole	existing	en	future	Taking rilpivirine. Plans to stop lansoprazole, still taking lansoprazole.	True	rilpivirine;lansoprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	es	active	Toma rilpivirina. Toma rabeprazol.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	es	stop	Toma rilpivirina. Suspendió rabeprazol.	False	rilpivirine	rabeprazole		True	True	False		True
+DDI018	rilpivirine	rabeprazole	existing	es	negation	Toma rilpivirina. No toma rabeprazol.	False	rilpivirine	rabeprazole		True	True	False		True
+DDI018	rilpivirine	rabeprazole	existing	es	negated-stop	Toma rilpivirina. No se suspendió rabeprazol.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	es	restart	Toma rilpivirina. Suspendió rabeprazol; reinició rabeprazol.	True	rilpivirine;rabeprazole	rabeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	es	duplicate	Toma rilpivirina. Toma rabeprazol. rabeprazol.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	es	future	Toma rilpivirina. Se plantea suspender rabeprazol, que sigue tomando.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	en	active	Taking rilpivirine. Taking rabeprazole.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	en	stop	Taking rilpivirine. Stopped rabeprazole.	False	rilpivirine	rabeprazole		True	True	False		True
+DDI018	rilpivirine	rabeprazole	existing	en	negation	Taking rilpivirine. No rabeprazole.	False	rilpivirine	rabeprazole		True	True	False		True
+DDI018	rilpivirine	rabeprazole	existing	en	negated-stop	Taking rilpivirine. rabeprazole was not discontinued.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	en	restart	Taking rilpivirine. Stopped rabeprazole; restarted rabeprazole.	True	rilpivirine;rabeprazole	rabeprazole	DDI018	False	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	en	duplicate	Taking rilpivirine. Taking rabeprazole. rabeprazole.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI018	rilpivirine	rabeprazole	existing	en	future	Taking rilpivirine. Plans to stop rabeprazole, still taking rabeprazole.	True	rilpivirine;rabeprazole		DDI018	True	True	True	CONTRAINDICATED	True
+DDI031	efavirenz	warfarin	existing	es	active	Toma efavirenz. Toma warfarina.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	es	stop	Toma efavirenz. Suspendió warfarina.	False	efavirenz	warfarin		True	True	False		True
+DDI031	efavirenz	warfarin	existing	es	negation	Toma efavirenz. No toma warfarina.	False	efavirenz	warfarin		True	True	False		True
+DDI031	efavirenz	warfarin	existing	es	negated-stop	Toma efavirenz. No se suspendió warfarina.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	es	restart	Toma efavirenz. Suspendió warfarina; reinició warfarina.	True	efavirenz;warfarin	warfarin	DDI031	False	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	es	duplicate	Toma efavirenz. Toma warfarina. warfarina.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	es	future	Toma efavirenz. Se plantea suspender warfarina, que sigue tomando.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	en	active	Taking efavirenz. Taking warfarin.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	en	stop	Taking efavirenz. Stopped warfarin.	False	efavirenz	warfarin		True	True	False		True
+DDI031	efavirenz	warfarin	existing	en	negation	Taking efavirenz. No warfarin.	False	efavirenz	warfarin		True	True	False		True
+DDI031	efavirenz	warfarin	existing	en	negated-stop	Taking efavirenz. warfarin was not discontinued.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	en	restart	Taking efavirenz. Stopped warfarin; restarted warfarin.	True	efavirenz;warfarin	warfarin	DDI031	False	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	en	duplicate	Taking efavirenz. Taking warfarin. warfarin.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	warfarin	existing	en	future	Taking efavirenz. Plans to stop warfarin, still taking warfarin.	True	efavirenz;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	es	active	Toma efavirenz. Toma acenocumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	es	stop	Toma efavirenz. Suspendió acenocumarol.	False	efavirenz	acenocoumarol		True	True	False		True
+DDI031	efavirenz	acenocoumarol	existing	es	negation	Toma efavirenz. No toma acenocumarol.	False	efavirenz	acenocoumarol		True	True	False		True
+DDI031	efavirenz	acenocoumarol	existing	es	negated-stop	Toma efavirenz. No se suspendió acenocumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	es	restart	Toma efavirenz. Suspendió acenocumarol; reinició acenocumarol.	True	efavirenz;acenocoumarol	acenocoumarol	DDI031	False	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	es	duplicate	Toma efavirenz. Toma acenocumarol. acenocumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	es	future	Toma efavirenz. Se plantea suspender acenocumarol, que sigue tomando.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	en	active	Taking efavirenz. Taking acenocoumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	en	stop	Taking efavirenz. Stopped acenocoumarol.	False	efavirenz	acenocoumarol		True	True	False		True
+DDI031	efavirenz	acenocoumarol	existing	en	negation	Taking efavirenz. No acenocoumarol.	False	efavirenz	acenocoumarol		True	True	False		True
+DDI031	efavirenz	acenocoumarol	existing	en	negated-stop	Taking efavirenz. acenocoumarol was not discontinued.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	en	restart	Taking efavirenz. Stopped acenocoumarol; restarted acenocoumarol.	True	efavirenz;acenocoumarol	acenocoumarol	DDI031	False	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	en	duplicate	Taking efavirenz. Taking acenocoumarol. acenocoumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	efavirenz	acenocoumarol	existing	en	future	Taking efavirenz. Plans to stop acenocoumarol, still taking acenocoumarol.	True	efavirenz;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	es	active	Toma etravirina. Toma warfarina.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	es	stop	Toma etravirina. Suspendió warfarina.	False	etravirine	warfarin		True	True	False		True
+DDI031	etravirine	warfarin	existing	es	negation	Toma etravirina. No toma warfarina.	False	etravirine	warfarin		True	True	False		True
+DDI031	etravirine	warfarin	existing	es	negated-stop	Toma etravirina. No se suspendió warfarina.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	es	restart	Toma etravirina. Suspendió warfarina; reinició warfarina.	True	etravirine;warfarin	warfarin	DDI031	False	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	es	duplicate	Toma etravirina. Toma warfarina. warfarina.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	es	future	Toma etravirina. Se plantea suspender warfarina, que sigue tomando.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	en	active	Taking etravirine. Taking warfarin.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	en	stop	Taking etravirine. Stopped warfarin.	False	etravirine	warfarin		True	True	False		True
+DDI031	etravirine	warfarin	existing	en	negation	Taking etravirine. No warfarin.	False	etravirine	warfarin		True	True	False		True
+DDI031	etravirine	warfarin	existing	en	negated-stop	Taking etravirine. warfarin was not discontinued.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	en	restart	Taking etravirine. Stopped warfarin; restarted warfarin.	True	etravirine;warfarin	warfarin	DDI031	False	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	en	duplicate	Taking etravirine. Taking warfarin. warfarin.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	warfarin	existing	en	future	Taking etravirine. Plans to stop warfarin, still taking warfarin.	True	etravirine;warfarin		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	es	active	Toma etravirina. Toma acenocumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	es	stop	Toma etravirina. Suspendió acenocumarol.	False	etravirine	acenocoumarol		True	True	False		True
+DDI031	etravirine	acenocoumarol	existing	es	negation	Toma etravirina. No toma acenocumarol.	False	etravirine	acenocoumarol		True	True	False		True
+DDI031	etravirine	acenocoumarol	existing	es	negated-stop	Toma etravirina. No se suspendió acenocumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	es	restart	Toma etravirina. Suspendió acenocumarol; reinició acenocumarol.	True	etravirine;acenocoumarol	acenocoumarol	DDI031	False	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	es	duplicate	Toma etravirina. Toma acenocumarol. acenocumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	es	future	Toma etravirina. Se plantea suspender acenocumarol, que sigue tomando.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	en	active	Taking etravirine. Taking acenocoumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	en	stop	Taking etravirine. Stopped acenocoumarol.	False	etravirine	acenocoumarol		True	True	False		True
+DDI031	etravirine	acenocoumarol	existing	en	negation	Taking etravirine. No acenocoumarol.	False	etravirine	acenocoumarol		True	True	False		True
+DDI031	etravirine	acenocoumarol	existing	en	negated-stop	Taking etravirine. acenocoumarol was not discontinued.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	en	restart	Taking etravirine. Stopped acenocoumarol; restarted acenocoumarol.	True	etravirine;acenocoumarol	acenocoumarol	DDI031	False	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	en	duplicate	Taking etravirine. Taking acenocoumarol. acenocoumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI031	etravirine	acenocoumarol	existing	en	future	Taking etravirine. Plans to stop acenocoumarol, still taking acenocoumarol.	True	etravirine;acenocoumarol		DDI031	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	es	active	Toma nevirapina. Toma etinilestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	es	stop	Toma nevirapina. Suspendió etinilestradiol.	False	nevirapine	ethinylestradiol		True	True	False		True
+DDI039	nevirapine	ethinylestradiol	existing	es	negation	Toma nevirapina. No toma etinilestradiol.	False	nevirapine	ethinylestradiol		True	True	False		True
+DDI039	nevirapine	ethinylestradiol	existing	es	negated-stop	Toma nevirapina. No se suspendió etinilestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	es	restart	Toma nevirapina. Suspendió etinilestradiol; reinició etinilestradiol.	True	nevirapine;ethinylestradiol	ethinylestradiol	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	es	duplicate	Toma nevirapina. Toma etinilestradiol. etinilestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	es	future	Toma nevirapina. Se plantea suspender etinilestradiol, que sigue tomando.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	en	active	Taking nevirapine. Taking ethinylestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	en	stop	Taking nevirapine. Stopped ethinylestradiol.	False	nevirapine	ethinylestradiol		True	True	False		True
+DDI039	nevirapine	ethinylestradiol	existing	en	negation	Taking nevirapine. No ethinylestradiol.	False	nevirapine	ethinylestradiol		True	True	False		True
+DDI039	nevirapine	ethinylestradiol	existing	en	negated-stop	Taking nevirapine. ethinylestradiol was not discontinued.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	en	restart	Taking nevirapine. Stopped ethinylestradiol; restarted ethinylestradiol.	True	nevirapine;ethinylestradiol	ethinylestradiol	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	en	duplicate	Taking nevirapine. Taking ethinylestradiol. ethinylestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	ethinylestradiol	existing	en	future	Taking nevirapine. Plans to stop ethinylestradiol, still taking ethinylestradiol.	True	nevirapine;ethinylestradiol		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	es	active	Toma nevirapina. Toma levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	es	stop	Toma nevirapina. Suspendió levonorgestrel.	False	nevirapine	levonorgestrel		True	True	False		True
+DDI039	nevirapine	levonorgestrel	existing	es	negation	Toma nevirapina. No toma levonorgestrel.	False	nevirapine	levonorgestrel		True	True	False		True
+DDI039	nevirapine	levonorgestrel	existing	es	negated-stop	Toma nevirapina. No se suspendió levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	es	restart	Toma nevirapina. Suspendió levonorgestrel; reinició levonorgestrel.	True	nevirapine;levonorgestrel	levonorgestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	es	duplicate	Toma nevirapina. Toma levonorgestrel. levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	es	future	Toma nevirapina. Se plantea suspender levonorgestrel, que sigue tomando.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	en	active	Taking nevirapine. Taking levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	en	stop	Taking nevirapine. Stopped levonorgestrel.	False	nevirapine	levonorgestrel		True	True	False		True
+DDI039	nevirapine	levonorgestrel	existing	en	negation	Taking nevirapine. No levonorgestrel.	False	nevirapine	levonorgestrel		True	True	False		True
+DDI039	nevirapine	levonorgestrel	existing	en	negated-stop	Taking nevirapine. levonorgestrel was not discontinued.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	en	restart	Taking nevirapine. Stopped levonorgestrel; restarted levonorgestrel.	True	nevirapine;levonorgestrel	levonorgestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	en	duplicate	Taking nevirapine. Taking levonorgestrel. levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	levonorgestrel	existing	en	future	Taking nevirapine. Plans to stop levonorgestrel, still taking levonorgestrel.	True	nevirapine;levonorgestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	es	active	Toma nevirapina. Toma desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	es	stop	Toma nevirapina. Suspendió desogestrel.	False	nevirapine	desogestrel		True	True	False		True
+DDI039	nevirapine	desogestrel	existing	es	negation	Toma nevirapina. No toma desogestrel.	False	nevirapine	desogestrel		True	True	False		True
+DDI039	nevirapine	desogestrel	existing	es	negated-stop	Toma nevirapina. No se suspendió desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	es	restart	Toma nevirapina. Suspendió desogestrel; reinició desogestrel.	True	nevirapine;desogestrel	desogestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	es	duplicate	Toma nevirapina. Toma desogestrel. desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	es	future	Toma nevirapina. Se plantea suspender desogestrel, que sigue tomando.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	en	active	Taking nevirapine. Taking desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	en	stop	Taking nevirapine. Stopped desogestrel.	False	nevirapine	desogestrel		True	True	False		True
+DDI039	nevirapine	desogestrel	existing	en	negation	Taking nevirapine. No desogestrel.	False	nevirapine	desogestrel		True	True	False		True
+DDI039	nevirapine	desogestrel	existing	en	negated-stop	Taking nevirapine. desogestrel was not discontinued.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	en	restart	Taking nevirapine. Stopped desogestrel; restarted desogestrel.	True	nevirapine;desogestrel	desogestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	en	duplicate	Taking nevirapine. Taking desogestrel. desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	desogestrel	existing	en	future	Taking nevirapine. Plans to stop desogestrel, still taking desogestrel.	True	nevirapine;desogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	es	active	Toma nevirapina. Toma noretisterona.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	es	stop	Toma nevirapina. Suspendió noretisterona.	False	nevirapine	norethisterone		True	True	False		True
+DDI039	nevirapine	norethisterone	existing	es	negation	Toma nevirapina. No toma noretisterona.	False	nevirapine	norethisterone		True	True	False		True
+DDI039	nevirapine	norethisterone	existing	es	negated-stop	Toma nevirapina. No se suspendió noretisterona.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	es	restart	Toma nevirapina. Suspendió noretisterona; reinició noretisterona.	True	nevirapine;norethisterone	norethisterone	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	es	duplicate	Toma nevirapina. Toma noretisterona. noretisterona.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	es	future	Toma nevirapina. Se plantea suspender noretisterona, que sigue tomando.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	en	active	Taking nevirapine. Taking norethisterone.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	en	stop	Taking nevirapine. Stopped norethisterone.	False	nevirapine	norethisterone		True	True	False		True
+DDI039	nevirapine	norethisterone	existing	en	negation	Taking nevirapine. No norethisterone.	False	nevirapine	norethisterone		True	True	False		True
+DDI039	nevirapine	norethisterone	existing	en	negated-stop	Taking nevirapine. norethisterone was not discontinued.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	en	restart	Taking nevirapine. Stopped norethisterone; restarted norethisterone.	True	nevirapine;norethisterone	norethisterone	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	en	duplicate	Taking nevirapine. Taking norethisterone. norethisterone.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norethisterone	existing	en	future	Taking nevirapine. Plans to stop norethisterone, still taking norethisterone.	True	nevirapine;norethisterone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	es	active	Toma nevirapina. Toma drospirenona.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	es	stop	Toma nevirapina. Suspendió drospirenona.	False	nevirapine	drospirenone		True	True	False		True
+DDI039	nevirapine	drospirenone	existing	es	negation	Toma nevirapina. No toma drospirenona.	False	nevirapine	drospirenone		True	True	False		True
+DDI039	nevirapine	drospirenone	existing	es	negated-stop	Toma nevirapina. No se suspendió drospirenona.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	es	restart	Toma nevirapina. Suspendió drospirenona; reinició drospirenona.	True	nevirapine;drospirenone	drospirenone	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	es	duplicate	Toma nevirapina. Toma drospirenona. drospirenona.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	es	future	Toma nevirapina. Se plantea suspender drospirenona, que sigue tomando.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	en	active	Taking nevirapine. Taking drospirenone.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	en	stop	Taking nevirapine. Stopped drospirenone.	False	nevirapine	drospirenone		True	True	False		True
+DDI039	nevirapine	drospirenone	existing	en	negation	Taking nevirapine. No drospirenone.	False	nevirapine	drospirenone		True	True	False		True
+DDI039	nevirapine	drospirenone	existing	en	negated-stop	Taking nevirapine. drospirenone was not discontinued.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	en	restart	Taking nevirapine. Stopped drospirenone; restarted drospirenone.	True	nevirapine;drospirenone	drospirenone	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	en	duplicate	Taking nevirapine. Taking drospirenone. drospirenone.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	drospirenone	existing	en	future	Taking nevirapine. Plans to stop drospirenone, still taking drospirenone.	True	nevirapine;drospirenone		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	es	active	Toma nevirapina. Toma norgestimato.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	es	stop	Toma nevirapina. Suspendió norgestimato.	False	nevirapine	norgestimate		True	True	False		True
+DDI039	nevirapine	norgestimate	existing	es	negation	Toma nevirapina. No toma norgestimato.	False	nevirapine	norgestimate		True	True	False		True
+DDI039	nevirapine	norgestimate	existing	es	negated-stop	Toma nevirapina. No se suspendió norgestimato.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	es	restart	Toma nevirapina. Suspendió norgestimato; reinició norgestimato.	True	nevirapine;norgestimate	norgestimate	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	es	duplicate	Toma nevirapina. Toma norgestimato. norgestimato.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	es	future	Toma nevirapina. Se plantea suspender norgestimato, que sigue tomando.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	en	active	Taking nevirapine. Taking norgestimate.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	en	stop	Taking nevirapine. Stopped norgestimate.	False	nevirapine	norgestimate		True	True	False		True
+DDI039	nevirapine	norgestimate	existing	en	negation	Taking nevirapine. No norgestimate.	False	nevirapine	norgestimate		True	True	False		True
+DDI039	nevirapine	norgestimate	existing	en	negated-stop	Taking nevirapine. norgestimate was not discontinued.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	en	restart	Taking nevirapine. Stopped norgestimate; restarted norgestimate.	True	nevirapine;norgestimate	norgestimate	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	en	duplicate	Taking nevirapine. Taking norgestimate. norgestimate.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	norgestimate	existing	en	future	Taking nevirapine. Plans to stop norgestimate, still taking norgestimate.	True	nevirapine;norgestimate		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	es	active	Toma nevirapina. Toma gestodeno.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	es	stop	Toma nevirapina. Suspendió gestodeno.	False	nevirapine	gestodene		True	True	False		True
+DDI039	nevirapine	gestodene	existing	es	negation	Toma nevirapina. No toma gestodeno.	False	nevirapine	gestodene		True	True	False		True
+DDI039	nevirapine	gestodene	existing	es	negated-stop	Toma nevirapina. No se suspendió gestodeno.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	es	restart	Toma nevirapina. Suspendió gestodeno; reinició gestodeno.	True	nevirapine;gestodene	gestodene	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	es	duplicate	Toma nevirapina. Toma gestodeno. gestodeno.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	es	future	Toma nevirapina. Se plantea suspender gestodeno, que sigue tomando.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	en	active	Taking nevirapine. Taking gestodene.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	en	stop	Taking nevirapine. Stopped gestodene.	False	nevirapine	gestodene		True	True	False		True
+DDI039	nevirapine	gestodene	existing	en	negation	Taking nevirapine. No gestodene.	False	nevirapine	gestodene		True	True	False		True
+DDI039	nevirapine	gestodene	existing	en	negated-stop	Taking nevirapine. gestodene was not discontinued.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	en	restart	Taking nevirapine. Stopped gestodene; restarted gestodene.	True	nevirapine;gestodene	gestodene	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	en	duplicate	Taking nevirapine. Taking gestodene. gestodene.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	gestodene	existing	en	future	Taking nevirapine. Plans to stop gestodene, still taking gestodene.	True	nevirapine;gestodene		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	es	active	Toma nevirapina. Toma dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	es	stop	Toma nevirapina. Suspendió dienogest.	False	nevirapine	dienogest		True	True	False		True
+DDI039	nevirapine	dienogest	existing	es	negation	Toma nevirapina. No toma dienogest.	False	nevirapine	dienogest		True	True	False		True
+DDI039	nevirapine	dienogest	existing	es	negated-stop	Toma nevirapina. No se suspendió dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	es	restart	Toma nevirapina. Suspendió dienogest; reinició dienogest.	True	nevirapine;dienogest	dienogest	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	es	duplicate	Toma nevirapina. Toma dienogest. dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	es	future	Toma nevirapina. Se plantea suspender dienogest, que sigue tomando.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	en	active	Taking nevirapine. Taking dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	en	stop	Taking nevirapine. Stopped dienogest.	False	nevirapine	dienogest		True	True	False		True
+DDI039	nevirapine	dienogest	existing	en	negation	Taking nevirapine. No dienogest.	False	nevirapine	dienogest		True	True	False		True
+DDI039	nevirapine	dienogest	existing	en	negated-stop	Taking nevirapine. dienogest was not discontinued.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	en	restart	Taking nevirapine. Stopped dienogest; restarted dienogest.	True	nevirapine;dienogest	dienogest	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	en	duplicate	Taking nevirapine. Taking dienogest. dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	dienogest	existing	en	future	Taking nevirapine. Plans to stop dienogest, still taking dienogest.	True	nevirapine;dienogest		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	es	active	Toma nevirapina. Toma etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	es	stop	Toma nevirapina. Suspendió etonogestrel.	False	nevirapine	etonogestrel		True	True	False		True
+DDI039	nevirapine	etonogestrel	existing	es	negation	Toma nevirapina. No toma etonogestrel.	False	nevirapine	etonogestrel		True	True	False		True
+DDI039	nevirapine	etonogestrel	existing	es	negated-stop	Toma nevirapina. No se suspendió etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	es	restart	Toma nevirapina. Suspendió etonogestrel; reinició etonogestrel.	True	nevirapine;etonogestrel	etonogestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	es	duplicate	Toma nevirapina. Toma etonogestrel. etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	es	future	Toma nevirapina. Se plantea suspender etonogestrel, que sigue tomando.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	en	active	Taking nevirapine. Taking etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	en	stop	Taking nevirapine. Stopped etonogestrel.	False	nevirapine	etonogestrel		True	True	False		True
+DDI039	nevirapine	etonogestrel	existing	en	negation	Taking nevirapine. No etonogestrel.	False	nevirapine	etonogestrel		True	True	False		True
+DDI039	nevirapine	etonogestrel	existing	en	negated-stop	Taking nevirapine. etonogestrel was not discontinued.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	en	restart	Taking nevirapine. Stopped etonogestrel; restarted etonogestrel.	True	nevirapine;etonogestrel	etonogestrel	DDI039	False	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	en	duplicate	Taking nevirapine. Taking etonogestrel. etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI039	nevirapine	etonogestrel	existing	en	future	Taking nevirapine. Plans to stop etonogestrel, still taking etonogestrel.	True	nevirapine;etonogestrel		DDI039	True	True	True	MAJOR	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	active	Toma atazanavir. Toma tenofovir disoproxilo fumarato.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	stop	Toma atazanavir. Suspendió tenofovir disoproxilo fumarato.	False	atazanavir	tenofovir disoproxil fumarate		True	True	False		True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	negation	Toma atazanavir. No toma tenofovir disoproxilo fumarato.	False	atazanavir	tenofovir disoproxil fumarate		True	True	False		True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	negated-stop	Toma atazanavir. No se suspendió tenofovir disoproxilo fumarato.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	restart	Toma atazanavir. Suspendió tenofovir disoproxilo fumarato; reinició tenofovir disoproxilo fumarato.	True	atazanavir;tenofovir disoproxil fumarate	tenofovir disoproxil fumarate	DDI041	False	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	duplicate	Toma atazanavir. Toma tenofovir disoproxilo fumarato. tenofovir disoproxilo fumarato.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	es	future	Toma atazanavir. Se plantea suspender tenofovir disoproxilo fumarato, que sigue tomando.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	active	Taking atazanavir. Taking tenofovir disoproxil fumarate.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	stop	Taking atazanavir. Stopped tenofovir disoproxil fumarate.	False	atazanavir	tenofovir disoproxil fumarate		True	True	False		True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	negation	Taking atazanavir. No tenofovir disoproxil fumarate.	False	atazanavir	tenofovir disoproxil fumarate		True	True	False		True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	negated-stop	Taking atazanavir. tenofovir disoproxil fumarate was not discontinued.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	restart	Taking atazanavir. Stopped tenofovir disoproxil fumarate; restarted tenofovir disoproxil fumarate.	True	atazanavir;tenofovir disoproxil fumarate	tenofovir disoproxil fumarate	DDI041	False	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	duplicate	Taking atazanavir. Taking tenofovir disoproxil fumarate. tenofovir disoproxil fumarate.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI041	atazanavir	tenofovir disoproxil fumarate	existing	en	future	Taking atazanavir. Plans to stop tenofovir disoproxil fumarate, still taking tenofovir disoproxil fumarate.	True	atazanavir;tenofovir disoproxil fumarate		DDI041	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	es	active	Toma cobicistat. Toma etinilestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	es	stop	Toma cobicistat. Suspendió etinilestradiol.	False	cobicistat	ethinylestradiol		True	True	False		True
+DDI044	cobicistat	ethinylestradiol	existing	es	negation	Toma cobicistat. No toma etinilestradiol.	False	cobicistat	ethinylestradiol		True	True	False		True
+DDI044	cobicistat	ethinylestradiol	existing	es	negated-stop	Toma cobicistat. No se suspendió etinilestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	es	restart	Toma cobicistat. Suspendió etinilestradiol; reinició etinilestradiol.	True	cobicistat;ethinylestradiol	ethinylestradiol	DDI044	False	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	es	duplicate	Toma cobicistat. Toma etinilestradiol. etinilestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	es	future	Toma cobicistat. Se plantea suspender etinilestradiol, que sigue tomando.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	en	active	Taking cobicistat. Taking ethinylestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	en	stop	Taking cobicistat. Stopped ethinylestradiol.	False	cobicistat	ethinylestradiol		True	True	False		True
+DDI044	cobicistat	ethinylestradiol	existing	en	negation	Taking cobicistat. No ethinylestradiol.	False	cobicistat	ethinylestradiol		True	True	False		True
+DDI044	cobicistat	ethinylestradiol	existing	en	negated-stop	Taking cobicistat. ethinylestradiol was not discontinued.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	en	restart	Taking cobicistat. Stopped ethinylestradiol; restarted ethinylestradiol.	True	cobicistat;ethinylestradiol	ethinylestradiol	DDI044	False	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	en	duplicate	Taking cobicistat. Taking ethinylestradiol. ethinylestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	ethinylestradiol	existing	en	future	Taking cobicistat. Plans to stop ethinylestradiol, still taking ethinylestradiol.	True	cobicistat;ethinylestradiol		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	es	active	Toma cobicistat. Toma norgestimato.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	es	stop	Toma cobicistat. Suspendió norgestimato.	False	cobicistat	norgestimate		True	True	False		True
+DDI044	cobicistat	norgestimate	existing	es	negation	Toma cobicistat. No toma norgestimato.	False	cobicistat	norgestimate		True	True	False		True
+DDI044	cobicistat	norgestimate	existing	es	negated-stop	Toma cobicistat. No se suspendió norgestimato.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	es	restart	Toma cobicistat. Suspendió norgestimato; reinició norgestimato.	True	cobicistat;norgestimate	norgestimate	DDI044	False	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	es	duplicate	Toma cobicistat. Toma norgestimato. norgestimato.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	es	future	Toma cobicistat. Se plantea suspender norgestimato, que sigue tomando.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	en	active	Taking cobicistat. Taking norgestimate.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	en	stop	Taking cobicistat. Stopped norgestimate.	False	cobicistat	norgestimate		True	True	False		True
+DDI044	cobicistat	norgestimate	existing	en	negation	Taking cobicistat. No norgestimate.	False	cobicistat	norgestimate		True	True	False		True
+DDI044	cobicistat	norgestimate	existing	en	negated-stop	Taking cobicistat. norgestimate was not discontinued.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	en	restart	Taking cobicistat. Stopped norgestimate; restarted norgestimate.	True	cobicistat;norgestimate	norgestimate	DDI044	False	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	en	duplicate	Taking cobicistat. Taking norgestimate. norgestimate.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI044	cobicistat	norgestimate	existing	en	future	Taking cobicistat. Plans to stop norgestimate, still taking norgestimate.	True	cobicistat;norgestimate		DDI044	True	True	True	MODERATE	True
+DDI004	etravirine	apixaban	proposed	es	active	Toma etravirina. Toma apixabán.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	es	stop	Toma etravirina. Suspendió apixabán.	False	etravirine	apixaban		True	True	False		True
+DDI004	etravirine	apixaban	proposed	es	negation	Toma etravirina. No toma apixabán.	False	etravirine	apixaban		True	True	False		True
+DDI004	etravirine	apixaban	proposed	es	negated-stop	Toma etravirina. No se suspendió apixabán.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	es	restart	Toma etravirina. Suspendió apixabán; reinició apixabán.	True	etravirine;apixaban	apixaban		False	True	False		True
+DDI004	etravirine	apixaban	proposed	es	duplicate	Toma etravirina. Toma apixabán. apixabán.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	es	future	Toma etravirina. Se plantea suspender apixabán, que sigue tomando.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	active	Taking etravirine. Taking apixaban.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	stop	Taking etravirine. Stopped apixaban.	False	etravirine	apixaban		True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	negation	Taking etravirine. No apixaban.	False	etravirine	apixaban		True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	negated-stop	Taking etravirine. apixaban was not discontinued.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	restart	Taking etravirine. Stopped apixaban; restarted apixaban.	True	etravirine;apixaban	apixaban		False	True	False		True
+DDI004	etravirine	apixaban	proposed	en	duplicate	Taking etravirine. Taking apixaban. apixaban.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	apixaban	proposed	en	future	Taking etravirine. Plans to stop apixaban, still taking apixaban.	True	etravirine;apixaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	active	Toma etravirina. Toma rivaroxabán.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	stop	Toma etravirina. Suspendió rivaroxabán.	False	etravirine	rivaroxaban		True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	negation	Toma etravirina. No toma rivaroxabán.	False	etravirine	rivaroxaban		True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	negated-stop	Toma etravirina. No se suspendió rivaroxabán.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	restart	Toma etravirina. Suspendió rivaroxabán; reinició rivaroxabán.	True	etravirine;rivaroxaban	rivaroxaban		False	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	duplicate	Toma etravirina. Toma rivaroxabán. rivaroxabán.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	es	future	Toma etravirina. Se plantea suspender rivaroxabán, que sigue tomando.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	active	Taking etravirine. Taking rivaroxaban.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	stop	Taking etravirine. Stopped rivaroxaban.	False	etravirine	rivaroxaban		True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	negation	Taking etravirine. No rivaroxaban.	False	etravirine	rivaroxaban		True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	negated-stop	Taking etravirine. rivaroxaban was not discontinued.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	restart	Taking etravirine. Stopped rivaroxaban; restarted rivaroxaban.	True	etravirine;rivaroxaban	rivaroxaban		False	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	duplicate	Taking etravirine. Taking rivaroxaban. rivaroxaban.	True	etravirine;rivaroxaban			True	True	False		True
+DDI004	etravirine	rivaroxaban	proposed	en	future	Taking etravirine. Plans to stop rivaroxaban, still taking rivaroxaban.	True	etravirine;rivaroxaban			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	active	Toma efavirenz. Toma etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	stop	Toma efavirenz. Suspendió etonogestrel.	False	efavirenz	etonogestrel		True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	negation	Toma efavirenz. No toma etonogestrel.	False	efavirenz	etonogestrel		True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	negated-stop	Toma efavirenz. No se suspendió etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	restart	Toma efavirenz. Suspendió etonogestrel; reinició etonogestrel.	True	efavirenz;etonogestrel	etonogestrel		False	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	duplicate	Toma efavirenz. Toma etonogestrel. etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	es	future	Toma efavirenz. Se plantea suspender etonogestrel, que sigue tomando.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	active	Taking efavirenz. Taking etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	stop	Taking efavirenz. Stopped etonogestrel.	False	efavirenz	etonogestrel		True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	negation	Taking efavirenz. No etonogestrel.	False	efavirenz	etonogestrel		True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	negated-stop	Taking efavirenz. etonogestrel was not discontinued.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	restart	Taking efavirenz. Stopped etonogestrel; restarted etonogestrel.	True	efavirenz;etonogestrel	etonogestrel		False	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	duplicate	Taking efavirenz. Taking etonogestrel. etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI012	efavirenz	etonogestrel	proposed	en	future	Taking efavirenz. Plans to stop etonogestrel, still taking etonogestrel.	True	efavirenz;etonogestrel			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	active	Toma cobicistat. Toma drospirenona.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	stop	Toma cobicistat. Suspendió drospirenona.	False	cobicistat	drospirenone		True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	negation	Toma cobicistat. No toma drospirenona.	False	cobicistat	drospirenone		True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	negated-stop	Toma cobicistat. No se suspendió drospirenona.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	restart	Toma cobicistat. Suspendió drospirenona; reinició drospirenona.	True	cobicistat;drospirenone	drospirenone		False	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	duplicate	Toma cobicistat. Toma drospirenona. drospirenona.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	es	future	Toma cobicistat. Se plantea suspender drospirenona, que sigue tomando.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	active	Taking cobicistat. Taking drospirenone.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	stop	Taking cobicistat. Stopped drospirenone.	False	cobicistat	drospirenone		True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	negation	Taking cobicistat. No drospirenone.	False	cobicistat	drospirenone		True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	negated-stop	Taking cobicistat. drospirenone was not discontinued.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	restart	Taking cobicistat. Stopped drospirenone; restarted drospirenone.	True	cobicistat;drospirenone	drospirenone		False	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	duplicate	Taking cobicistat. Taking drospirenone. drospirenone.	True	cobicistat;drospirenone			True	True	False		True
+DDI044	cobicistat	drospirenone	proposed	en	future	Taking cobicistat. Plans to stop drospirenone, still taking drospirenone.	True	cobicistat;drospirenone			True	True	False		True

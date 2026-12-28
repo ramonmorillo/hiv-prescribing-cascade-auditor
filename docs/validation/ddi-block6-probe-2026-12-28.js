@@ -1,0 +1,17 @@
+const {CE,loadKB}=require('../../tests/helpers');
+const kb=loadKB(), selected=['DDI004','DDI012','DDI015','DDI018','DDI031','DDI039','DDI041','DDI044'];
+const es={efavirenz:'efavirenz',nevirapine:'nevirapina',rifampicin:'rifampicina',warfarin:'warfarina',acenocoumarol:'acenocumarol',dabigatran:'dabigatrán',rivaroxaban:'rivaroxabán',apixaban:'apixabán',edoxaban:'edoxabán',etravirine:'etravirina',ethinylestradiol:'etinilestradiol',levonorgestrel:'levonorgestrel',desogestrel:'desogestrel',norethisterone:'noretisterona',drospirenone:'drospirenona',norgestimate:'norgestimato',gestodene:'gestodeno',dienogest:'dienogest',ritonavir:'ritonavir',cobicistat:'cobicistat',rilpivirine:'rilpivirina',omeprazole:'omeprazol',esomeprazole:'esomeprazol',pantoprazole:'pantoprazol',lansoprazole:'lansoprazol',rabeprazole:'rabeprazol',etonogestrel:'etonogestrel',atazanavir:'atazanavir','tenofovir disoproxil fumarate':'tenofovir disoproxilo fumarato'};
+const pairs=kb.ddiWatchlist.interactions.filter(r=>selected.includes(r.id)).flatMap(r=>r.participants_a.flatMap(a=>r.participants_b.filter(b=>!(r.excluded_pairs||[]).some(([p,q])=>a===p&&b===q)).map(b=>[r.id,a,b,'existing'])));
+pairs.push(['DDI004','etravirine','apixaban','proposed'],['DDI004','etravirine','rivaroxaban','proposed'],['DDI012','efavirenz','etonogestrel','proposed'],['DDI044','cobicistat','drospirenone','proposed']);
+const bool=x=>x?'True':'False';let counts={};let fail=[];
+console.log('id\ta\tb\tscope\tlang\tscenario\tnote\texpected_if_covered\tactive\tinactive\tids\tstrict_disjoint\tunique\tactual_alert\tactual_severity\tcurrent_state_correct');
+for(const [id,a,b,scope] of pairs)for(const l of ['es','en']){
+ const A=l==='es'?es[a]:a,B=l==='es'?es[b]:b;
+ const scenarios=l==='es'?[['active',`Toma ${A}. Toma ${B}.`,true],['stop',`Toma ${A}. Suspendió ${B}.`,false],['negation',`Toma ${A}. No toma ${B}.`,false],['negated-stop',`Toma ${A}. No se suspendió ${B}.`,true],['restart',`Toma ${A}. Suspendió ${B}; reinició ${B}.`,true],['duplicate',`Toma ${A}. Toma ${B}. ${B}.`,true],['future',`Toma ${A}. Se plantea suspender ${B}, que sigue tomando.`,true]]:[['active',`Taking ${A}. Taking ${B}.`,true],['stop',`Taking ${A}. Stopped ${B}.`,false],['negation',`Taking ${A}. No ${B}.`,false],['negated-stop',`Taking ${A}. ${B} was not discontinued.`,true],['restart',`Taking ${A}. Stopped ${B}; restarted ${B}.`,true],['duplicate',`Taking ${A}. Taking ${B}. ${B}.`,true],['future',`Taking ${A}. Plans to stop ${B}, still taking ${B}.`,true]];
+ for(const [s,n,on] of scenarios){let m=CE.buildCaseModel(n,kb,{lang:l}),ac=m.activeMedications.map(x=>x.normalized_name),ina=m.inactiveOrNegatedMedications.map(x=>x.normalized_name),ids=m.currentInteractions.map(x=>x.id),got=ids.includes(id),rec=ac.includes(a)&&(on?ac.includes(b)&&!ina.includes(b):ina.includes(b)&&!ac.includes(b)),uni=new Set(ids).size===ids.length&&new Set(ac).size===ac.length;
+ const state=ac.includes(a)&&(on?ac.includes(b):ina.includes(b)&&!ac.includes(b));
+ console.log([id,a,b,scope,l,s,n,bool(on),ac.join(';'),ina.join(';'),ids.join(';'),bool(rec),bool(uni),bool(got),m.currentInteractions.find(x=>x.id===id)?.severity||'',bool(state)].join('\t'));
+ let k=scope;counts[k]??={n:0,rec:0,unique:0,correct:0,currentState:0};let c=counts[k];c.n++;c.rec+=rec;c.currentState+=state;c.unique+=uni;c.correct+=got===on;if(!state||!uni||(scope==='existing'&&got!==on))fail.push([id,l,s,n,ac,ina,ids]);
+ }
+}
+console.error(JSON.stringify({counts,fail},null,2));
