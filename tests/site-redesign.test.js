@@ -89,11 +89,31 @@ function run() {
   assert('no official SEFH/CSL logo files are bundled',
     !fs.readdirSync(path.join(__dirname, '..', 'assets', 'brand')).some((f) => /sefh|csl/i.test(f)));
 
+  /* ── Scientific foundation: project-level evidence, not clinical validation. ── */
+  const DOI = 'https://doi.org/10.1002/bcp.70934';
+  const PAPER = 'Prescribing cascades in people living with HIV: A scoping review of the evidence and knowledge gaps';
+  for (const [label, html, count] of [['landing', landing, 1], ['app', app, 2]]) {
+    assert(label+' exact publication title', html.includes(PAPER));
+    assert(label+' exact author names', html.includes('Cecilia Solís-Martín, Ramón Morillo-Verdugo, Elena Talero, José Ramón Blanco-Ramos'));
+    assert(label+' journal and date', html.includes('British Journal of Clinical Pharmacology') && html.includes('1 de diciembre de 2026'));
+    assert(label+' independent clinical review disclaimer', html.includes('La revisión no valida clínicamente el software ni cada regla'));
+    const externalAnchors = [...html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]+"[^>]*>/gi)].map(m=>m[0]);
+    assertEqual(label+' explicit external publication anchors', externalAnchors.length,count);
+    assert(label+' all publication links are static, user-initiated and private',
+      externalAnchors.every(a=>a.includes('href="'+DOI+'"') && a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"')));
+    assert(label+' document denies referrer information', /name="referrer" content="no-referrer"/.test(html));
+    assert(label+' no external assets or requests added', !/<(?:script|img|iframe)\b[^>]*src="https?:\/\//i.test(html));
+  }
+  assert('hero links to scientific foundation before workflow', landing.includes('href="#fundamento"')&&landing.indexOf('id="fundamento"')<landing.indexOf('id="como-funciona"'));
+  assert('app KB and project sections both cite publication', app.includes('class="publication-kb"')&&app.includes('id="about-publication-heading"'));
+  assert('both static languages preserve scientific limitation', statics.es.publication_limit.includes('no valida clínicamente')&&statics.en.publication_limit.includes('does not clinically validate'));
+  assert('English landing has scientific limitation', Landing.EN.publication_limit.includes('does not clinically validate'));
+  ['README.md','KB_REFERENCE.md'].forEach(f=>assert(f+' documents project-level basis',read(f).includes(PAPER)&&read(f).includes(DOI)));
   /* ── Domain independence ── */
   [['index.html', landing], ['app.html', app]].forEach(([label, html]) => {
     const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
-    assert(label + ': all links and assets are relative', refs.every((r) => !/^(?:[a-z]+:)?\/\//i.test(r) && !r.startsWith('/')));
-    refs.filter((r) => !r.startsWith('#')).forEach((r) => {
+    assert(label + ': internal links and assets relative; only approved DOI external', refs.every((r) => r===DOI || (!/^(?:[a-z]+:)?\/\//i.test(r) && !r.startsWith('/'))));
+    refs.filter((r) => r!==DOI && !r.startsWith('#')).forEach((r) => {
       const file = r.split('#')[0];
       if (file) assert(label + ' references an existing file: ' + file, fs.existsSync(path.join(__dirname, '..', file)));
     });
