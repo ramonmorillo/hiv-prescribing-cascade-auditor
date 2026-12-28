@@ -1,0 +1,1219 @@
+id	a	b	scope	lang	scenario	note	expected_if_covered	active	inactive	ids	strict_disjoint	unique	actual_alert	actual_severity	current_state_correct
+DDI024	efavirenz	methadone	existing	es	active	Toma efavirenz. Toma metadona.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	es	stop	Toma efavirenz. Suspendió metadona.	False	efavirenz	methadone		True	True	False		True
+DDI024	efavirenz	methadone	existing	es	negation	Toma efavirenz. No toma metadona.	False	efavirenz	methadone		True	True	False		True
+DDI024	efavirenz	methadone	existing	es	negated-stop	Toma efavirenz. No se suspendió metadona.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	es	restart	Toma efavirenz. Suspendió metadona; reinició metadona.	True	efavirenz;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	es	duplicate	Toma efavirenz. Toma metadona. metadona.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	es	future	Toma efavirenz. Se plantea suspender metadona, que sigue tomando.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	en	active	Taking efavirenz. Taking methadone.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	en	stop	Taking efavirenz. Stopped methadone.	False	efavirenz	methadone		True	True	False		True
+DDI024	efavirenz	methadone	existing	en	negation	Taking efavirenz. No methadone.	False	efavirenz	methadone		True	True	False		True
+DDI024	efavirenz	methadone	existing	en	negated-stop	Taking efavirenz. methadone was not discontinued.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	en	restart	Taking efavirenz. Stopped methadone; restarted methadone.	True	efavirenz;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	en	duplicate	Taking efavirenz. Taking methadone. methadone.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	efavirenz	methadone	existing	en	future	Taking efavirenz. Plans to stop methadone, still taking methadone.	True	efavirenz;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	es	active	Toma nevirapina. Toma metadona.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	es	stop	Toma nevirapina. Suspendió metadona.	False	nevirapine	methadone		True	True	False		True
+DDI024	nevirapine	methadone	existing	es	negation	Toma nevirapina. No toma metadona.	False	nevirapine	methadone		True	True	False		True
+DDI024	nevirapine	methadone	existing	es	negated-stop	Toma nevirapina. No se suspendió metadona.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	es	restart	Toma nevirapina. Suspendió metadona; reinició metadona.	True	nevirapine;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	es	duplicate	Toma nevirapina. Toma metadona. metadona.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	es	future	Toma nevirapina. Se plantea suspender metadona, que sigue tomando.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	en	active	Taking nevirapine. Taking methadone.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	en	stop	Taking nevirapine. Stopped methadone.	False	nevirapine	methadone		True	True	False		True
+DDI024	nevirapine	methadone	existing	en	negation	Taking nevirapine. No methadone.	False	nevirapine	methadone		True	True	False		True
+DDI024	nevirapine	methadone	existing	en	negated-stop	Taking nevirapine. methadone was not discontinued.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	en	restart	Taking nevirapine. Stopped methadone; restarted methadone.	True	nevirapine;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	en	duplicate	Taking nevirapine. Taking methadone. methadone.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	nevirapine	methadone	existing	en	future	Taking nevirapine. Plans to stop methadone, still taking methadone.	True	nevirapine;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	es	active	Toma rifampicina. Toma metadona.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	es	stop	Toma rifampicina. Suspendió metadona.	False	rifampicin	methadone		True	True	False		True
+DDI024	rifampicin	methadone	existing	es	negation	Toma rifampicina. No toma metadona.	False	rifampicin	methadone		True	True	False		True
+DDI024	rifampicin	methadone	existing	es	negated-stop	Toma rifampicina. No se suspendió metadona.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	es	restart	Toma rifampicina. Suspendió metadona; reinició metadona.	True	rifampicin;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	es	duplicate	Toma rifampicina. Toma metadona. metadona.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	es	future	Toma rifampicina. Se plantea suspender metadona, que sigue tomando.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	en	active	Taking rifampicin. Taking methadone.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	en	stop	Taking rifampicin. Stopped methadone.	False	rifampicin	methadone		True	True	False		True
+DDI024	rifampicin	methadone	existing	en	negation	Taking rifampicin. No methadone.	False	rifampicin	methadone		True	True	False		True
+DDI024	rifampicin	methadone	existing	en	negated-stop	Taking rifampicin. methadone was not discontinued.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	en	restart	Taking rifampicin. Stopped methadone; restarted methadone.	True	rifampicin;methadone	methadone	DDI024	False	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	en	duplicate	Taking rifampicin. Taking methadone. methadone.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI024	rifampicin	methadone	existing	en	future	Taking rifampicin. Plans to stop methadone, still taking methadone.	True	rifampicin;methadone		DDI024	True	True	True	MAJOR	True
+DDI027	ritonavir	clarithromycin	existing	es	active	Toma ritonavir. Toma claritromicina.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	es	stop	Toma ritonavir. Suspendió claritromicina.	False	ritonavir	clarithromycin		True	True	False		True
+DDI027	ritonavir	clarithromycin	existing	es	negation	Toma ritonavir. No toma claritromicina.	False	ritonavir	clarithromycin		True	True	False		True
+DDI027	ritonavir	clarithromycin	existing	es	negated-stop	Toma ritonavir. No se suspendió claritromicina.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	es	restart	Toma ritonavir. Suspendió claritromicina; reinició claritromicina.	True	ritonavir;clarithromycin	clarithromycin	DDI027	False	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	es	duplicate	Toma ritonavir. Toma claritromicina. claritromicina.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	es	future	Toma ritonavir. Se plantea suspender claritromicina, que sigue tomando.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	en	active	Taking ritonavir. Taking clarithromycin.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	en	stop	Taking ritonavir. Stopped clarithromycin.	False	ritonavir	clarithromycin		True	True	False		True
+DDI027	ritonavir	clarithromycin	existing	en	negation	Taking ritonavir. No clarithromycin.	False	ritonavir	clarithromycin		True	True	False		True
+DDI027	ritonavir	clarithromycin	existing	en	negated-stop	Taking ritonavir. clarithromycin was not discontinued.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	en	restart	Taking ritonavir. Stopped clarithromycin; restarted clarithromycin.	True	ritonavir;clarithromycin	clarithromycin	DDI027	False	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	en	duplicate	Taking ritonavir. Taking clarithromycin. clarithromycin.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	ritonavir	clarithromycin	existing	en	future	Taking ritonavir. Plans to stop clarithromycin, still taking clarithromycin.	True	ritonavir;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	es	active	Toma cobicistat. Toma claritromicina.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	es	stop	Toma cobicistat. Suspendió claritromicina.	False	cobicistat	clarithromycin		True	True	False		True
+DDI027	cobicistat	clarithromycin	existing	es	negation	Toma cobicistat. No toma claritromicina.	False	cobicistat	clarithromycin		True	True	False		True
+DDI027	cobicistat	clarithromycin	existing	es	negated-stop	Toma cobicistat. No se suspendió claritromicina.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	es	restart	Toma cobicistat. Suspendió claritromicina; reinició claritromicina.	True	cobicistat;clarithromycin	clarithromycin	DDI027	False	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	es	duplicate	Toma cobicistat. Toma claritromicina. claritromicina.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	es	future	Toma cobicistat. Se plantea suspender claritromicina, que sigue tomando.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	en	active	Taking cobicistat. Taking clarithromycin.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	en	stop	Taking cobicistat. Stopped clarithromycin.	False	cobicistat	clarithromycin		True	True	False		True
+DDI027	cobicistat	clarithromycin	existing	en	negation	Taking cobicistat. No clarithromycin.	False	cobicistat	clarithromycin		True	True	False		True
+DDI027	cobicistat	clarithromycin	existing	en	negated-stop	Taking cobicistat. clarithromycin was not discontinued.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	en	restart	Taking cobicistat. Stopped clarithromycin; restarted clarithromycin.	True	cobicistat;clarithromycin	clarithromycin	DDI027	False	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	en	duplicate	Taking cobicistat. Taking clarithromycin. clarithromycin.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI027	cobicistat	clarithromycin	existing	en	future	Taking cobicistat. Plans to stop clarithromycin, still taking clarithromycin.	True	cobicistat;clarithromycin		DDI027	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	es	active	Toma ritonavir. Toma amlodipino.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	es	stop	Toma ritonavir. Suspendió amlodipino.	False	ritonavir	amlodipine		True	True	False		True
+DDI030	ritonavir	amlodipine	existing	es	negation	Toma ritonavir. No toma amlodipino.	False	ritonavir	amlodipine		True	True	False		True
+DDI030	ritonavir	amlodipine	existing	es	negated-stop	Toma ritonavir. No se suspendió amlodipino.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	es	restart	Toma ritonavir. Suspendió amlodipino; reinició amlodipino.	True	ritonavir;amlodipine	amlodipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	es	duplicate	Toma ritonavir. Toma amlodipino. amlodipino.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	es	future	Toma ritonavir. Se plantea suspender amlodipino, que sigue tomando.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	en	active	Taking ritonavir. Taking amlodipine.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	en	stop	Taking ritonavir. Stopped amlodipine.	False	ritonavir	amlodipine		True	True	False		True
+DDI030	ritonavir	amlodipine	existing	en	negation	Taking ritonavir. No amlodipine.	False	ritonavir	amlodipine		True	True	False		True
+DDI030	ritonavir	amlodipine	existing	en	negated-stop	Taking ritonavir. amlodipine was not discontinued.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	en	restart	Taking ritonavir. Stopped amlodipine; restarted amlodipine.	True	ritonavir;amlodipine	amlodipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	en	duplicate	Taking ritonavir. Taking amlodipine. amlodipine.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	amlodipine	existing	en	future	Taking ritonavir. Plans to stop amlodipine, still taking amlodipine.	True	ritonavir;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	es	active	Toma ritonavir. Toma felodipino.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	es	stop	Toma ritonavir. Suspendió felodipino.	False	ritonavir	felodipine		True	True	False		True
+DDI030	ritonavir	felodipine	existing	es	negation	Toma ritonavir. No toma felodipino.	False	ritonavir	felodipine		True	True	False		True
+DDI030	ritonavir	felodipine	existing	es	negated-stop	Toma ritonavir. No se suspendió felodipino.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	es	restart	Toma ritonavir. Suspendió felodipino; reinició felodipino.	True	ritonavir;felodipine	felodipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	es	duplicate	Toma ritonavir. Toma felodipino. felodipino.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	es	future	Toma ritonavir. Se plantea suspender felodipino, que sigue tomando.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	en	active	Taking ritonavir. Taking felodipine.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	en	stop	Taking ritonavir. Stopped felodipine.	False	ritonavir	felodipine		True	True	False		True
+DDI030	ritonavir	felodipine	existing	en	negation	Taking ritonavir. No felodipine.	False	ritonavir	felodipine		True	True	False		True
+DDI030	ritonavir	felodipine	existing	en	negated-stop	Taking ritonavir. felodipine was not discontinued.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	en	restart	Taking ritonavir. Stopped felodipine; restarted felodipine.	True	ritonavir;felodipine	felodipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	en	duplicate	Taking ritonavir. Taking felodipine. felodipine.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	felodipine	existing	en	future	Taking ritonavir. Plans to stop felodipine, still taking felodipine.	True	ritonavir;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	es	active	Toma ritonavir. Toma nifedipino.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	es	stop	Toma ritonavir. Suspendió nifedipino.	False	ritonavir	nifedipine		True	True	False		True
+DDI030	ritonavir	nifedipine	existing	es	negation	Toma ritonavir. No toma nifedipino.	False	ritonavir	nifedipine		True	True	False		True
+DDI030	ritonavir	nifedipine	existing	es	negated-stop	Toma ritonavir. No se suspendió nifedipino.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	es	restart	Toma ritonavir. Suspendió nifedipino; reinició nifedipino.	True	ritonavir;nifedipine	nifedipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	es	duplicate	Toma ritonavir. Toma nifedipino. nifedipino.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	es	future	Toma ritonavir. Se plantea suspender nifedipino, que sigue tomando.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	en	active	Taking ritonavir. Taking nifedipine.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	en	stop	Taking ritonavir. Stopped nifedipine.	False	ritonavir	nifedipine		True	True	False		True
+DDI030	ritonavir	nifedipine	existing	en	negation	Taking ritonavir. No nifedipine.	False	ritonavir	nifedipine		True	True	False		True
+DDI030	ritonavir	nifedipine	existing	en	negated-stop	Taking ritonavir. nifedipine was not discontinued.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	en	restart	Taking ritonavir. Stopped nifedipine; restarted nifedipine.	True	ritonavir;nifedipine	nifedipine	DDI030	False	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	en	duplicate	Taking ritonavir. Taking nifedipine. nifedipine.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	ritonavir	nifedipine	existing	en	future	Taking ritonavir. Plans to stop nifedipine, still taking nifedipine.	True	ritonavir;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	es	active	Toma cobicistat. Toma amlodipino.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	es	stop	Toma cobicistat. Suspendió amlodipino.	False	cobicistat	amlodipine		True	True	False		True
+DDI030	cobicistat	amlodipine	existing	es	negation	Toma cobicistat. No toma amlodipino.	False	cobicistat	amlodipine		True	True	False		True
+DDI030	cobicistat	amlodipine	existing	es	negated-stop	Toma cobicistat. No se suspendió amlodipino.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	es	restart	Toma cobicistat. Suspendió amlodipino; reinició amlodipino.	True	cobicistat;amlodipine	amlodipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	es	duplicate	Toma cobicistat. Toma amlodipino. amlodipino.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	es	future	Toma cobicistat. Se plantea suspender amlodipino, que sigue tomando.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	en	active	Taking cobicistat. Taking amlodipine.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	en	stop	Taking cobicistat. Stopped amlodipine.	False	cobicistat	amlodipine		True	True	False		True
+DDI030	cobicistat	amlodipine	existing	en	negation	Taking cobicistat. No amlodipine.	False	cobicistat	amlodipine		True	True	False		True
+DDI030	cobicistat	amlodipine	existing	en	negated-stop	Taking cobicistat. amlodipine was not discontinued.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	en	restart	Taking cobicistat. Stopped amlodipine; restarted amlodipine.	True	cobicistat;amlodipine	amlodipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	en	duplicate	Taking cobicistat. Taking amlodipine. amlodipine.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	amlodipine	existing	en	future	Taking cobicistat. Plans to stop amlodipine, still taking amlodipine.	True	cobicistat;amlodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	es	active	Toma cobicistat. Toma felodipino.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	es	stop	Toma cobicistat. Suspendió felodipino.	False	cobicistat	felodipine		True	True	False		True
+DDI030	cobicistat	felodipine	existing	es	negation	Toma cobicistat. No toma felodipino.	False	cobicistat	felodipine		True	True	False		True
+DDI030	cobicistat	felodipine	existing	es	negated-stop	Toma cobicistat. No se suspendió felodipino.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	es	restart	Toma cobicistat. Suspendió felodipino; reinició felodipino.	True	cobicistat;felodipine	felodipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	es	duplicate	Toma cobicistat. Toma felodipino. felodipino.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	es	future	Toma cobicistat. Se plantea suspender felodipino, que sigue tomando.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	en	active	Taking cobicistat. Taking felodipine.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	en	stop	Taking cobicistat. Stopped felodipine.	False	cobicistat	felodipine		True	True	False		True
+DDI030	cobicistat	felodipine	existing	en	negation	Taking cobicistat. No felodipine.	False	cobicistat	felodipine		True	True	False		True
+DDI030	cobicistat	felodipine	existing	en	negated-stop	Taking cobicistat. felodipine was not discontinued.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	en	restart	Taking cobicistat. Stopped felodipine; restarted felodipine.	True	cobicistat;felodipine	felodipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	en	duplicate	Taking cobicistat. Taking felodipine. felodipine.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	felodipine	existing	en	future	Taking cobicistat. Plans to stop felodipine, still taking felodipine.	True	cobicistat;felodipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	es	active	Toma cobicistat. Toma nifedipino.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	es	stop	Toma cobicistat. Suspendió nifedipino.	False	cobicistat	nifedipine		True	True	False		True
+DDI030	cobicistat	nifedipine	existing	es	negation	Toma cobicistat. No toma nifedipino.	False	cobicistat	nifedipine		True	True	False		True
+DDI030	cobicistat	nifedipine	existing	es	negated-stop	Toma cobicistat. No se suspendió nifedipino.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	es	restart	Toma cobicistat. Suspendió nifedipino; reinició nifedipino.	True	cobicistat;nifedipine	nifedipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	es	duplicate	Toma cobicistat. Toma nifedipino. nifedipino.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	es	future	Toma cobicistat. Se plantea suspender nifedipino, que sigue tomando.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	en	active	Taking cobicistat. Taking nifedipine.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	en	stop	Taking cobicistat. Stopped nifedipine.	False	cobicistat	nifedipine		True	True	False		True
+DDI030	cobicistat	nifedipine	existing	en	negation	Taking cobicistat. No nifedipine.	False	cobicistat	nifedipine		True	True	False		True
+DDI030	cobicistat	nifedipine	existing	en	negated-stop	Taking cobicistat. nifedipine was not discontinued.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	en	restart	Taking cobicistat. Stopped nifedipine; restarted nifedipine.	True	cobicistat;nifedipine	nifedipine	DDI030	False	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	en	duplicate	Taking cobicistat. Taking nifedipine. nifedipine.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI030	cobicistat	nifedipine	existing	en	future	Taking cobicistat. Plans to stop nifedipine, still taking nifedipine.	True	cobicistat;nifedipine		DDI030	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	es	active	Toma lopinavir. Toma lamotrigina.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	es	stop	Toma lopinavir. Suspendió lamotrigina.	False	lopinavir	lamotrigine		True	True	False		True
+DDI033	lopinavir	lamotrigine	existing	es	negation	Toma lopinavir. No toma lamotrigina.	False	lopinavir	lamotrigine		True	True	False		True
+DDI033	lopinavir	lamotrigine	existing	es	negated-stop	Toma lopinavir. No se suspendió lamotrigina.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	es	restart	Toma lopinavir. Suspendió lamotrigina; reinició lamotrigina.	True	lopinavir;lamotrigine	lamotrigine	DDI033	False	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	es	duplicate	Toma lopinavir. Toma lamotrigina. lamotrigina.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	es	future	Toma lopinavir. Se plantea suspender lamotrigina, que sigue tomando.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	en	active	Taking lopinavir. Taking lamotrigine.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	en	stop	Taking lopinavir. Stopped lamotrigine.	False	lopinavir	lamotrigine		True	True	False		True
+DDI033	lopinavir	lamotrigine	existing	en	negation	Taking lopinavir. No lamotrigine.	False	lopinavir	lamotrigine		True	True	False		True
+DDI033	lopinavir	lamotrigine	existing	en	negated-stop	Taking lopinavir. lamotrigine was not discontinued.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	en	restart	Taking lopinavir. Stopped lamotrigine; restarted lamotrigine.	True	lopinavir;lamotrigine	lamotrigine	DDI033	False	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	en	duplicate	Taking lopinavir. Taking lamotrigine. lamotrigine.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI033	lopinavir	lamotrigine	existing	en	future	Taking lopinavir. Plans to stop lamotrigine, still taking lamotrigine.	True	lopinavir;lamotrigine		DDI033	True	True	True	MODERATE	True
+DDI036	darunavir	hypericum	existing	es	active	Toma darunavir. Toma hipérico.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	es	stop	Toma darunavir. Suspendió hipérico.	False	darunavir	hypericum		True	True	False		True
+DDI036	darunavir	hypericum	existing	es	negation	Toma darunavir. No toma hipérico.	False	darunavir	hypericum		True	True	False		True
+DDI036	darunavir	hypericum	existing	es	negated-stop	Toma darunavir. No se suspendió hipérico.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	es	restart	Toma darunavir. Suspendió hipérico; reinició hipérico.	True	darunavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	es	duplicate	Toma darunavir. Toma hipérico. hipérico.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	es	future	Toma darunavir. Se plantea suspender hipérico, que sigue tomando.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	en	active	Taking darunavir. Taking hypericum.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	en	stop	Taking darunavir. Stopped hypericum.	False	darunavir	hypericum		True	True	False		True
+DDI036	darunavir	hypericum	existing	en	negation	Taking darunavir. No hypericum.	False	darunavir	hypericum		True	True	False		True
+DDI036	darunavir	hypericum	existing	en	negated-stop	Taking darunavir. hypericum was not discontinued.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	en	restart	Taking darunavir. Stopped hypericum; restarted hypericum.	True	darunavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	en	duplicate	Taking darunavir. Taking hypericum. hypericum.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	darunavir	hypericum	existing	en	future	Taking darunavir. Plans to stop hypericum, still taking hypericum.	True	darunavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	es	active	Toma atazanavir. Toma hipérico.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	es	stop	Toma atazanavir. Suspendió hipérico.	False	atazanavir	hypericum		True	True	False		True
+DDI036	atazanavir	hypericum	existing	es	negation	Toma atazanavir. No toma hipérico.	False	atazanavir	hypericum		True	True	False		True
+DDI036	atazanavir	hypericum	existing	es	negated-stop	Toma atazanavir. No se suspendió hipérico.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	es	restart	Toma atazanavir. Suspendió hipérico; reinició hipérico.	True	atazanavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	es	duplicate	Toma atazanavir. Toma hipérico. hipérico.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	es	future	Toma atazanavir. Se plantea suspender hipérico, que sigue tomando.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	en	active	Taking atazanavir. Taking hypericum.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	en	stop	Taking atazanavir. Stopped hypericum.	False	atazanavir	hypericum		True	True	False		True
+DDI036	atazanavir	hypericum	existing	en	negation	Taking atazanavir. No hypericum.	False	atazanavir	hypericum		True	True	False		True
+DDI036	atazanavir	hypericum	existing	en	negated-stop	Taking atazanavir. hypericum was not discontinued.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	en	restart	Taking atazanavir. Stopped hypericum; restarted hypericum.	True	atazanavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	en	duplicate	Taking atazanavir. Taking hypericum. hypericum.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	atazanavir	hypericum	existing	en	future	Taking atazanavir. Plans to stop hypericum, still taking hypericum.	True	atazanavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	es	active	Toma lopinavir. Toma hipérico.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	es	stop	Toma lopinavir. Suspendió hipérico.	False	lopinavir	hypericum		True	True	False		True
+DDI036	lopinavir	hypericum	existing	es	negation	Toma lopinavir. No toma hipérico.	False	lopinavir	hypericum		True	True	False		True
+DDI036	lopinavir	hypericum	existing	es	negated-stop	Toma lopinavir. No se suspendió hipérico.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	es	restart	Toma lopinavir. Suspendió hipérico; reinició hipérico.	True	lopinavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	es	duplicate	Toma lopinavir. Toma hipérico. hipérico.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	es	future	Toma lopinavir. Se plantea suspender hipérico, que sigue tomando.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	en	active	Taking lopinavir. Taking hypericum.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	en	stop	Taking lopinavir. Stopped hypericum.	False	lopinavir	hypericum		True	True	False		True
+DDI036	lopinavir	hypericum	existing	en	negation	Taking lopinavir. No hypericum.	False	lopinavir	hypericum		True	True	False		True
+DDI036	lopinavir	hypericum	existing	en	negated-stop	Taking lopinavir. hypericum was not discontinued.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	en	restart	Taking lopinavir. Stopped hypericum; restarted hypericum.	True	lopinavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	en	duplicate	Taking lopinavir. Taking hypericum. hypericum.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	lopinavir	hypericum	existing	en	future	Taking lopinavir. Plans to stop hypericum, still taking hypericum.	True	lopinavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	es	active	Toma ritonavir. Toma hipérico.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	es	stop	Toma ritonavir. Suspendió hipérico.	False	ritonavir	hypericum		True	True	False		True
+DDI036	ritonavir	hypericum	existing	es	negation	Toma ritonavir. No toma hipérico.	False	ritonavir	hypericum		True	True	False		True
+DDI036	ritonavir	hypericum	existing	es	negated-stop	Toma ritonavir. No se suspendió hipérico.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	es	restart	Toma ritonavir. Suspendió hipérico; reinició hipérico.	True	ritonavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	es	duplicate	Toma ritonavir. Toma hipérico. hipérico.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	es	future	Toma ritonavir. Se plantea suspender hipérico, que sigue tomando.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	en	active	Taking ritonavir. Taking hypericum.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	en	stop	Taking ritonavir. Stopped hypericum.	False	ritonavir	hypericum		True	True	False		True
+DDI036	ritonavir	hypericum	existing	en	negation	Taking ritonavir. No hypericum.	False	ritonavir	hypericum		True	True	False		True
+DDI036	ritonavir	hypericum	existing	en	negated-stop	Taking ritonavir. hypericum was not discontinued.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	en	restart	Taking ritonavir. Stopped hypericum; restarted hypericum.	True	ritonavir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	en	duplicate	Taking ritonavir. Taking hypericum. hypericum.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	ritonavir	hypericum	existing	en	future	Taking ritonavir. Plans to stop hypericum, still taking hypericum.	True	ritonavir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	es	active	Toma cobicistat. Toma hipérico.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	es	stop	Toma cobicistat. Suspendió hipérico.	False	cobicistat	hypericum		True	True	False		True
+DDI036	cobicistat	hypericum	existing	es	negation	Toma cobicistat. No toma hipérico.	False	cobicistat	hypericum		True	True	False		True
+DDI036	cobicistat	hypericum	existing	es	negated-stop	Toma cobicistat. No se suspendió hipérico.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	es	restart	Toma cobicistat. Suspendió hipérico; reinició hipérico.	True	cobicistat;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	es	duplicate	Toma cobicistat. Toma hipérico. hipérico.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	es	future	Toma cobicistat. Se plantea suspender hipérico, que sigue tomando.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	en	active	Taking cobicistat. Taking hypericum.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	en	stop	Taking cobicistat. Stopped hypericum.	False	cobicistat	hypericum		True	True	False		True
+DDI036	cobicistat	hypericum	existing	en	negation	Taking cobicistat. No hypericum.	False	cobicistat	hypericum		True	True	False		True
+DDI036	cobicistat	hypericum	existing	en	negated-stop	Taking cobicistat. hypericum was not discontinued.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	en	restart	Taking cobicistat. Stopped hypericum; restarted hypericum.	True	cobicistat;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	en	duplicate	Taking cobicistat. Taking hypericum. hypericum.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cobicistat	hypericum	existing	en	future	Taking cobicistat. Plans to stop hypericum, still taking hypericum.	True	cobicistat;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	es	active	Toma dolutegravir. Toma hipérico.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	es	stop	Toma dolutegravir. Suspendió hipérico.	False	dolutegravir	hypericum		True	True	False		True
+DDI036	dolutegravir	hypericum	existing	es	negation	Toma dolutegravir. No toma hipérico.	False	dolutegravir	hypericum		True	True	False		True
+DDI036	dolutegravir	hypericum	existing	es	negated-stop	Toma dolutegravir. No se suspendió hipérico.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	es	restart	Toma dolutegravir. Suspendió hipérico; reinició hipérico.	True	dolutegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	es	duplicate	Toma dolutegravir. Toma hipérico. hipérico.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	es	future	Toma dolutegravir. Se plantea suspender hipérico, que sigue tomando.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	en	active	Taking dolutegravir. Taking hypericum.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	en	stop	Taking dolutegravir. Stopped hypericum.	False	dolutegravir	hypericum		True	True	False		True
+DDI036	dolutegravir	hypericum	existing	en	negation	Taking dolutegravir. No hypericum.	False	dolutegravir	hypericum		True	True	False		True
+DDI036	dolutegravir	hypericum	existing	en	negated-stop	Taking dolutegravir. hypericum was not discontinued.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	en	restart	Taking dolutegravir. Stopped hypericum; restarted hypericum.	True	dolutegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	en	duplicate	Taking dolutegravir. Taking hypericum. hypericum.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	dolutegravir	hypericum	existing	en	future	Taking dolutegravir. Plans to stop hypericum, still taking hypericum.	True	dolutegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	es	active	Toma raltegravir. Toma hipérico.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	es	stop	Toma raltegravir. Suspendió hipérico.	False	raltegravir	hypericum		True	True	False		True
+DDI036	raltegravir	hypericum	existing	es	negation	Toma raltegravir. No toma hipérico.	False	raltegravir	hypericum		True	True	False		True
+DDI036	raltegravir	hypericum	existing	es	negated-stop	Toma raltegravir. No se suspendió hipérico.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	es	restart	Toma raltegravir. Suspendió hipérico; reinició hipérico.	True	raltegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	es	duplicate	Toma raltegravir. Toma hipérico. hipérico.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	es	future	Toma raltegravir. Se plantea suspender hipérico, que sigue tomando.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	en	active	Taking raltegravir. Taking hypericum.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	en	stop	Taking raltegravir. Stopped hypericum.	False	raltegravir	hypericum		True	True	False		True
+DDI036	raltegravir	hypericum	existing	en	negation	Taking raltegravir. No hypericum.	False	raltegravir	hypericum		True	True	False		True
+DDI036	raltegravir	hypericum	existing	en	negated-stop	Taking raltegravir. hypericum was not discontinued.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	en	restart	Taking raltegravir. Stopped hypericum; restarted hypericum.	True	raltegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	en	duplicate	Taking raltegravir. Taking hypericum. hypericum.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	raltegravir	hypericum	existing	en	future	Taking raltegravir. Plans to stop hypericum, still taking hypericum.	True	raltegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	es	active	Toma bictegravir. Toma hipérico.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	es	stop	Toma bictegravir. Suspendió hipérico.	False	bictegravir	hypericum		True	True	False		True
+DDI036	bictegravir	hypericum	existing	es	negation	Toma bictegravir. No toma hipérico.	False	bictegravir	hypericum		True	True	False		True
+DDI036	bictegravir	hypericum	existing	es	negated-stop	Toma bictegravir. No se suspendió hipérico.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	es	restart	Toma bictegravir. Suspendió hipérico; reinició hipérico.	True	bictegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	es	duplicate	Toma bictegravir. Toma hipérico. hipérico.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	es	future	Toma bictegravir. Se plantea suspender hipérico, que sigue tomando.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	en	active	Taking bictegravir. Taking hypericum.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	en	stop	Taking bictegravir. Stopped hypericum.	False	bictegravir	hypericum		True	True	False		True
+DDI036	bictegravir	hypericum	existing	en	negation	Taking bictegravir. No hypericum.	False	bictegravir	hypericum		True	True	False		True
+DDI036	bictegravir	hypericum	existing	en	negated-stop	Taking bictegravir. hypericum was not discontinued.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	en	restart	Taking bictegravir. Stopped hypericum; restarted hypericum.	True	bictegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	en	duplicate	Taking bictegravir. Taking hypericum. hypericum.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	bictegravir	hypericum	existing	en	future	Taking bictegravir. Plans to stop hypericum, still taking hypericum.	True	bictegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	es	active	Toma elvitegravir. Toma hipérico.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	es	stop	Toma elvitegravir. Suspendió hipérico.	False	elvitegravir	hypericum		True	True	False		True
+DDI036	elvitegravir	hypericum	existing	es	negation	Toma elvitegravir. No toma hipérico.	False	elvitegravir	hypericum		True	True	False		True
+DDI036	elvitegravir	hypericum	existing	es	negated-stop	Toma elvitegravir. No se suspendió hipérico.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	es	restart	Toma elvitegravir. Suspendió hipérico; reinició hipérico.	True	elvitegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	es	duplicate	Toma elvitegravir. Toma hipérico. hipérico.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	es	future	Toma elvitegravir. Se plantea suspender hipérico, que sigue tomando.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	en	active	Taking elvitegravir. Taking hypericum.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	en	stop	Taking elvitegravir. Stopped hypericum.	False	elvitegravir	hypericum		True	True	False		True
+DDI036	elvitegravir	hypericum	existing	en	negation	Taking elvitegravir. No hypericum.	False	elvitegravir	hypericum		True	True	False		True
+DDI036	elvitegravir	hypericum	existing	en	negated-stop	Taking elvitegravir. hypericum was not discontinued.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	en	restart	Taking elvitegravir. Stopped hypericum; restarted hypericum.	True	elvitegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	en	duplicate	Taking elvitegravir. Taking hypericum. hypericum.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	elvitegravir	hypericum	existing	en	future	Taking elvitegravir. Plans to stop hypericum, still taking hypericum.	True	elvitegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	es	active	Toma cabotegravir. Toma hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	es	stop	Toma cabotegravir. Suspendió hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	cabotegravir	hypericum	existing	es	negation	Toma cabotegravir. No toma hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	cabotegravir	hypericum	existing	es	negated-stop	Toma cabotegravir. No se suspendió hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	es	restart	Toma cabotegravir. Suspendió hipérico; reinició hipérico.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	es	duplicate	Toma cabotegravir. Toma hipérico. hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	es	future	Toma cabotegravir. Se plantea suspender hipérico, que sigue tomando.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	en	active	Taking cabotegravir. Taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	en	stop	Taking cabotegravir. Stopped hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	cabotegravir	hypericum	existing	en	negation	Taking cabotegravir. No hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	cabotegravir	hypericum	existing	en	negated-stop	Taking cabotegravir. hypericum was not discontinued.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	en	restart	Taking cabotegravir. Stopped hypericum; restarted hypericum.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	en	duplicate	Taking cabotegravir. Taking hypericum. hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	cabotegravir	hypericum	existing	en	future	Taking cabotegravir. Plans to stop hypericum, still taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	es	active	Toma efavirenz. Toma hipérico.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	es	stop	Toma efavirenz. Suspendió hipérico.	False	efavirenz	hypericum		True	True	False		True
+DDI036	efavirenz	hypericum	existing	es	negation	Toma efavirenz. No toma hipérico.	False	efavirenz	hypericum		True	True	False		True
+DDI036	efavirenz	hypericum	existing	es	negated-stop	Toma efavirenz. No se suspendió hipérico.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	es	restart	Toma efavirenz. Suspendió hipérico; reinició hipérico.	True	efavirenz;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	es	duplicate	Toma efavirenz. Toma hipérico. hipérico.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	es	future	Toma efavirenz. Se plantea suspender hipérico, que sigue tomando.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	en	active	Taking efavirenz. Taking hypericum.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	en	stop	Taking efavirenz. Stopped hypericum.	False	efavirenz	hypericum		True	True	False		True
+DDI036	efavirenz	hypericum	existing	en	negation	Taking efavirenz. No hypericum.	False	efavirenz	hypericum		True	True	False		True
+DDI036	efavirenz	hypericum	existing	en	negated-stop	Taking efavirenz. hypericum was not discontinued.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	en	restart	Taking efavirenz. Stopped hypericum; restarted hypericum.	True	efavirenz;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	en	duplicate	Taking efavirenz. Taking hypericum. hypericum.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	efavirenz	hypericum	existing	en	future	Taking efavirenz. Plans to stop hypericum, still taking hypericum.	True	efavirenz;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	es	active	Toma rilpivirina. Toma hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	es	stop	Toma rilpivirina. Suspendió hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	rilpivirine	hypericum	existing	es	negation	Toma rilpivirina. No toma hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	rilpivirine	hypericum	existing	es	negated-stop	Toma rilpivirina. No se suspendió hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	es	restart	Toma rilpivirina. Suspendió hipérico; reinició hipérico.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	es	duplicate	Toma rilpivirina. Toma hipérico. hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	es	future	Toma rilpivirina. Se plantea suspender hipérico, que sigue tomando.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	en	active	Taking rilpivirine. Taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	en	stop	Taking rilpivirine. Stopped hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	rilpivirine	hypericum	existing	en	negation	Taking rilpivirine. No hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	rilpivirine	hypericum	existing	en	negated-stop	Taking rilpivirine. hypericum was not discontinued.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	en	restart	Taking rilpivirine. Stopped hypericum; restarted hypericum.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	en	duplicate	Taking rilpivirine. Taking hypericum. hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	rilpivirine	hypericum	existing	en	future	Taking rilpivirine. Plans to stop hypericum, still taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	es	active	Toma nevirapina. Toma hipérico.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	es	stop	Toma nevirapina. Suspendió hipérico.	False	nevirapine	hypericum		True	True	False		True
+DDI036	nevirapine	hypericum	existing	es	negation	Toma nevirapina. No toma hipérico.	False	nevirapine	hypericum		True	True	False		True
+DDI036	nevirapine	hypericum	existing	es	negated-stop	Toma nevirapina. No se suspendió hipérico.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	es	restart	Toma nevirapina. Suspendió hipérico; reinició hipérico.	True	nevirapine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	es	duplicate	Toma nevirapina. Toma hipérico. hipérico.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	es	future	Toma nevirapina. Se plantea suspender hipérico, que sigue tomando.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	en	active	Taking nevirapine. Taking hypericum.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	en	stop	Taking nevirapine. Stopped hypericum.	False	nevirapine	hypericum		True	True	False		True
+DDI036	nevirapine	hypericum	existing	en	negation	Taking nevirapine. No hypericum.	False	nevirapine	hypericum		True	True	False		True
+DDI036	nevirapine	hypericum	existing	en	negated-stop	Taking nevirapine. hypericum was not discontinued.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	en	restart	Taking nevirapine. Stopped hypericum; restarted hypericum.	True	nevirapine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	en	duplicate	Taking nevirapine. Taking hypericum. hypericum.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	nevirapine	hypericum	existing	en	future	Taking nevirapine. Plans to stop hypericum, still taking hypericum.	True	nevirapine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	es	active	Toma doravirine. Toma hipérico.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	es	stop	Toma doravirine. Suspendió hipérico.	False	doravirine	hypericum		True	True	False		True
+DDI036	doravirine	hypericum	existing	es	negation	Toma doravirine. No toma hipérico.	False	doravirine	hypericum		True	True	False		True
+DDI036	doravirine	hypericum	existing	es	negated-stop	Toma doravirine. No se suspendió hipérico.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	es	restart	Toma doravirine. Suspendió hipérico; reinició hipérico.	True	doravirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	es	duplicate	Toma doravirine. Toma hipérico. hipérico.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	es	future	Toma doravirine. Se plantea suspender hipérico, que sigue tomando.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	en	active	Taking doravirine. Taking hypericum.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	en	stop	Taking doravirine. Stopped hypericum.	False	doravirine	hypericum		True	True	False		True
+DDI036	doravirine	hypericum	existing	en	negation	Taking doravirine. No hypericum.	False	doravirine	hypericum		True	True	False		True
+DDI036	doravirine	hypericum	existing	en	negated-stop	Taking doravirine. hypericum was not discontinued.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	en	restart	Taking doravirine. Stopped hypericum; restarted hypericum.	True	doravirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	en	duplicate	Taking doravirine. Taking hypericum. hypericum.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	doravirine	hypericum	existing	en	future	Taking doravirine. Plans to stop hypericum, still taking hypericum.	True	doravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	es	active	Toma etravirina. Toma hipérico.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	es	stop	Toma etravirina. Suspendió hipérico.	False	etravirine	hypericum		True	True	False		True
+DDI036	etravirine	hypericum	existing	es	negation	Toma etravirina. No toma hipérico.	False	etravirine	hypericum		True	True	False		True
+DDI036	etravirine	hypericum	existing	es	negated-stop	Toma etravirina. No se suspendió hipérico.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	es	restart	Toma etravirina. Suspendió hipérico; reinició hipérico.	True	etravirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	es	duplicate	Toma etravirina. Toma hipérico. hipérico.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	es	future	Toma etravirina. Se plantea suspender hipérico, que sigue tomando.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	en	active	Taking etravirine. Taking hypericum.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	en	stop	Taking etravirine. Stopped hypericum.	False	etravirine	hypericum		True	True	False		True
+DDI036	etravirine	hypericum	existing	en	negation	Taking etravirine. No hypericum.	False	etravirine	hypericum		True	True	False		True
+DDI036	etravirine	hypericum	existing	en	negated-stop	Taking etravirine. hypericum was not discontinued.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	en	restart	Taking etravirine. Stopped hypericum; restarted hypericum.	True	etravirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	en	duplicate	Taking etravirine. Taking hypericum. hypericum.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	etravirine	hypericum	existing	en	future	Taking etravirine. Plans to stop hypericum, still taking hypericum.	True	etravirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI038	atazanavir	irinotecan	existing	es	active	Toma atazanavir. Toma irinotecán.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	es	stop	Toma atazanavir. Suspendió irinotecán.	False	atazanavir	irinotecan		True	True	False		True
+DDI038	atazanavir	irinotecan	existing	es	negation	Toma atazanavir. No toma irinotecán.	False	atazanavir	irinotecan		True	True	False		True
+DDI038	atazanavir	irinotecan	existing	es	negated-stop	Toma atazanavir. No se suspendió irinotecán.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	es	restart	Toma atazanavir. Suspendió irinotecán; reinició irinotecán.	True	atazanavir;irinotecan	irinotecan	DDI038	False	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	es	duplicate	Toma atazanavir. Toma irinotecán. irinotecán.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	es	future	Toma atazanavir. Se plantea suspender irinotecán, que sigue tomando.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	en	active	Taking atazanavir. Taking irinotecan.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	en	stop	Taking atazanavir. Stopped irinotecan.	False	atazanavir	irinotecan		True	True	False		True
+DDI038	atazanavir	irinotecan	existing	en	negation	Taking atazanavir. No irinotecan.	False	atazanavir	irinotecan		True	True	False		True
+DDI038	atazanavir	irinotecan	existing	en	negated-stop	Taking atazanavir. irinotecan was not discontinued.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	en	restart	Taking atazanavir. Stopped irinotecan; restarted irinotecan.	True	atazanavir;irinotecan	irinotecan	DDI038	False	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	en	duplicate	Taking atazanavir. Taking irinotecan. irinotecan.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI038	atazanavir	irinotecan	existing	en	future	Taking atazanavir. Plans to stop irinotecan, still taking irinotecan.	True	atazanavir;irinotecan		DDI038	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	es	active	Toma ritonavir. Toma itraconazol.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	es	stop	Toma ritonavir. Suspendió itraconazol.	False	ritonavir	itraconazole		True	True	False		True
+DDI042	ritonavir	itraconazole	existing	es	negation	Toma ritonavir. No toma itraconazol.	False	ritonavir	itraconazole		True	True	False		True
+DDI042	ritonavir	itraconazole	existing	es	negated-stop	Toma ritonavir. No se suspendió itraconazol.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	es	restart	Toma ritonavir. Suspendió itraconazol; reinició itraconazol.	True	ritonavir;itraconazole	itraconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	es	duplicate	Toma ritonavir. Toma itraconazol. itraconazol.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	es	future	Toma ritonavir. Se plantea suspender itraconazol, que sigue tomando.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	en	active	Taking ritonavir. Taking itraconazole.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	en	stop	Taking ritonavir. Stopped itraconazole.	False	ritonavir	itraconazole		True	True	False		True
+DDI042	ritonavir	itraconazole	existing	en	negation	Taking ritonavir. No itraconazole.	False	ritonavir	itraconazole		True	True	False		True
+DDI042	ritonavir	itraconazole	existing	en	negated-stop	Taking ritonavir. itraconazole was not discontinued.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	en	restart	Taking ritonavir. Stopped itraconazole; restarted itraconazole.	True	ritonavir;itraconazole	itraconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	en	duplicate	Taking ritonavir. Taking itraconazole. itraconazole.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	itraconazole	existing	en	future	Taking ritonavir. Plans to stop itraconazole, still taking itraconazole.	True	ritonavir;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	es	active	Toma ritonavir. Toma ketoconazol.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	es	stop	Toma ritonavir. Suspendió ketoconazol.	False	ritonavir	ketoconazole		True	True	False		True
+DDI042	ritonavir	ketoconazole	existing	es	negation	Toma ritonavir. No toma ketoconazol.	False	ritonavir	ketoconazole		True	True	False		True
+DDI042	ritonavir	ketoconazole	existing	es	negated-stop	Toma ritonavir. No se suspendió ketoconazol.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	es	restart	Toma ritonavir. Suspendió ketoconazol; reinició ketoconazol.	True	ritonavir;ketoconazole	ketoconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	es	duplicate	Toma ritonavir. Toma ketoconazol. ketoconazol.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	es	future	Toma ritonavir. Se plantea suspender ketoconazol, que sigue tomando.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	en	active	Taking ritonavir. Taking ketoconazole.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	en	stop	Taking ritonavir. Stopped ketoconazole.	False	ritonavir	ketoconazole		True	True	False		True
+DDI042	ritonavir	ketoconazole	existing	en	negation	Taking ritonavir. No ketoconazole.	False	ritonavir	ketoconazole		True	True	False		True
+DDI042	ritonavir	ketoconazole	existing	en	negated-stop	Taking ritonavir. ketoconazole was not discontinued.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	en	restart	Taking ritonavir. Stopped ketoconazole; restarted ketoconazole.	True	ritonavir;ketoconazole	ketoconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	en	duplicate	Taking ritonavir. Taking ketoconazole. ketoconazole.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	ketoconazole	existing	en	future	Taking ritonavir. Plans to stop ketoconazole, still taking ketoconazole.	True	ritonavir;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	es	active	Toma ritonavir. Toma voriconazol.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	es	stop	Toma ritonavir. Suspendió voriconazol.	False	ritonavir	voriconazole		True	True	False		True
+DDI042	ritonavir	voriconazole	existing	es	negation	Toma ritonavir. No toma voriconazol.	False	ritonavir	voriconazole		True	True	False		True
+DDI042	ritonavir	voriconazole	existing	es	negated-stop	Toma ritonavir. No se suspendió voriconazol.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	es	restart	Toma ritonavir. Suspendió voriconazol; reinició voriconazol.	True	ritonavir;voriconazole	voriconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	es	duplicate	Toma ritonavir. Toma voriconazol. voriconazol.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	es	future	Toma ritonavir. Se plantea suspender voriconazol, que sigue tomando.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	en	active	Taking ritonavir. Taking voriconazole.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	en	stop	Taking ritonavir. Stopped voriconazole.	False	ritonavir	voriconazole		True	True	False		True
+DDI042	ritonavir	voriconazole	existing	en	negation	Taking ritonavir. No voriconazole.	False	ritonavir	voriconazole		True	True	False		True
+DDI042	ritonavir	voriconazole	existing	en	negated-stop	Taking ritonavir. voriconazole was not discontinued.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	en	restart	Taking ritonavir. Stopped voriconazole; restarted voriconazole.	True	ritonavir;voriconazole	voriconazole	DDI042	False	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	en	duplicate	Taking ritonavir. Taking voriconazole. voriconazole.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	ritonavir	voriconazole	existing	en	future	Taking ritonavir. Plans to stop voriconazole, still taking voriconazole.	True	ritonavir;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	es	active	Toma cobicistat. Toma itraconazol.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	es	stop	Toma cobicistat. Suspendió itraconazol.	False	cobicistat	itraconazole		True	True	False		True
+DDI042	cobicistat	itraconazole	existing	es	negation	Toma cobicistat. No toma itraconazol.	False	cobicistat	itraconazole		True	True	False		True
+DDI042	cobicistat	itraconazole	existing	es	negated-stop	Toma cobicistat. No se suspendió itraconazol.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	es	restart	Toma cobicistat. Suspendió itraconazol; reinició itraconazol.	True	cobicistat;itraconazole	itraconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	es	duplicate	Toma cobicistat. Toma itraconazol. itraconazol.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	es	future	Toma cobicistat. Se plantea suspender itraconazol, que sigue tomando.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	en	active	Taking cobicistat. Taking itraconazole.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	en	stop	Taking cobicistat. Stopped itraconazole.	False	cobicistat	itraconazole		True	True	False		True
+DDI042	cobicistat	itraconazole	existing	en	negation	Taking cobicistat. No itraconazole.	False	cobicistat	itraconazole		True	True	False		True
+DDI042	cobicistat	itraconazole	existing	en	negated-stop	Taking cobicistat. itraconazole was not discontinued.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	en	restart	Taking cobicistat. Stopped itraconazole; restarted itraconazole.	True	cobicistat;itraconazole	itraconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	en	duplicate	Taking cobicistat. Taking itraconazole. itraconazole.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	itraconazole	existing	en	future	Taking cobicistat. Plans to stop itraconazole, still taking itraconazole.	True	cobicistat;itraconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	es	active	Toma cobicistat. Toma ketoconazol.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	es	stop	Toma cobicistat. Suspendió ketoconazol.	False	cobicistat	ketoconazole		True	True	False		True
+DDI042	cobicistat	ketoconazole	existing	es	negation	Toma cobicistat. No toma ketoconazol.	False	cobicistat	ketoconazole		True	True	False		True
+DDI042	cobicistat	ketoconazole	existing	es	negated-stop	Toma cobicistat. No se suspendió ketoconazol.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	es	restart	Toma cobicistat. Suspendió ketoconazol; reinició ketoconazol.	True	cobicistat;ketoconazole	ketoconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	es	duplicate	Toma cobicistat. Toma ketoconazol. ketoconazol.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	es	future	Toma cobicistat. Se plantea suspender ketoconazol, que sigue tomando.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	en	active	Taking cobicistat. Taking ketoconazole.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	en	stop	Taking cobicistat. Stopped ketoconazole.	False	cobicistat	ketoconazole		True	True	False		True
+DDI042	cobicistat	ketoconazole	existing	en	negation	Taking cobicistat. No ketoconazole.	False	cobicistat	ketoconazole		True	True	False		True
+DDI042	cobicistat	ketoconazole	existing	en	negated-stop	Taking cobicistat. ketoconazole was not discontinued.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	en	restart	Taking cobicistat. Stopped ketoconazole; restarted ketoconazole.	True	cobicistat;ketoconazole	ketoconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	en	duplicate	Taking cobicistat. Taking ketoconazole. ketoconazole.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	ketoconazole	existing	en	future	Taking cobicistat. Plans to stop ketoconazole, still taking ketoconazole.	True	cobicistat;ketoconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	es	active	Toma cobicistat. Toma voriconazol.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	es	stop	Toma cobicistat. Suspendió voriconazol.	False	cobicistat	voriconazole		True	True	False		True
+DDI042	cobicistat	voriconazole	existing	es	negation	Toma cobicistat. No toma voriconazol.	False	cobicistat	voriconazole		True	True	False		True
+DDI042	cobicistat	voriconazole	existing	es	negated-stop	Toma cobicistat. No se suspendió voriconazol.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	es	restart	Toma cobicistat. Suspendió voriconazol; reinició voriconazol.	True	cobicistat;voriconazole	voriconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	es	duplicate	Toma cobicistat. Toma voriconazol. voriconazol.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	es	future	Toma cobicistat. Se plantea suspender voriconazol, que sigue tomando.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	en	active	Taking cobicistat. Taking voriconazole.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	en	stop	Taking cobicistat. Stopped voriconazole.	False	cobicistat	voriconazole		True	True	False		True
+DDI042	cobicistat	voriconazole	existing	en	negation	Taking cobicistat. No voriconazole.	False	cobicistat	voriconazole		True	True	False		True
+DDI042	cobicistat	voriconazole	existing	en	negated-stop	Taking cobicistat. voriconazole was not discontinued.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	en	restart	Taking cobicistat. Stopped voriconazole; restarted voriconazole.	True	cobicistat;voriconazole	voriconazole	DDI042	False	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	en	duplicate	Taking cobicistat. Taking voriconazole. voriconazole.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI042	cobicistat	voriconazole	existing	en	future	Taking cobicistat. Plans to stop voriconazole, still taking voriconazole.	True	cobicistat;voriconazole		DDI042	True	True	True	MAJOR	True
+DDI047	dolutegravir	dofetilide	existing	es	active	Toma dolutegravir. Toma dofetilida.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	es	stop	Toma dolutegravir. Suspendió dofetilida.	False	dolutegravir	dofetilide		True	True	False		True
+DDI047	dolutegravir	dofetilide	existing	es	negation	Toma dolutegravir. No toma dofetilida.	False	dolutegravir	dofetilide		True	True	False		True
+DDI047	dolutegravir	dofetilide	existing	es	negated-stop	Toma dolutegravir. No se suspendió dofetilida.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	es	restart	Toma dolutegravir. Suspendió dofetilida; reinició dofetilida.	True	dolutegravir;dofetilide	dofetilide	DDI047	False	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	es	duplicate	Toma dolutegravir. Toma dofetilida. dofetilida.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	es	future	Toma dolutegravir. Se plantea suspender dofetilida, que sigue tomando.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	en	active	Taking dolutegravir. Taking dofetilide.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	en	stop	Taking dolutegravir. Stopped dofetilide.	False	dolutegravir	dofetilide		True	True	False		True
+DDI047	dolutegravir	dofetilide	existing	en	negation	Taking dolutegravir. No dofetilide.	False	dolutegravir	dofetilide		True	True	False		True
+DDI047	dolutegravir	dofetilide	existing	en	negated-stop	Taking dolutegravir. dofetilide was not discontinued.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	en	restart	Taking dolutegravir. Stopped dofetilide; restarted dofetilide.	True	dolutegravir;dofetilide	dofetilide	DDI047	False	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	en	duplicate	Taking dolutegravir. Taking dofetilide. dofetilide.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI047	dolutegravir	dofetilide	existing	en	future	Taking dolutegravir. Plans to stop dofetilide, still taking dofetilide.	True	dolutegravir;dofetilide		DDI047	True	True	True	CONTRAINDICATED	True
+DDI030	ritonavir	verapamil	proposed	es	active	Toma ritonavir. Toma verapamilo.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	stop	Toma ritonavir. Suspendió verapamilo.	False	ritonavir	verapamil		True	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	negation	Toma ritonavir. No toma verapamilo.	False	ritonavir	verapamil		True	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	negated-stop	Toma ritonavir. No se suspendió verapamilo.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	restart	Toma ritonavir. Suspendió verapamilo; reinició verapamilo.	True	ritonavir;verapamil	verapamil		False	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	duplicate	Toma ritonavir. Toma verapamilo. verapamilo.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	es	future	Toma ritonavir. Se plantea suspender verapamilo, que sigue tomando.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	active	Taking ritonavir. Taking verapamil.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	stop	Taking ritonavir. Stopped verapamil.	False	ritonavir	verapamil		True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	negation	Taking ritonavir. No verapamil.	False	ritonavir	verapamil		True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	negated-stop	Taking ritonavir. verapamil was not discontinued.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	restart	Taking ritonavir. Stopped verapamil; restarted verapamil.	True	ritonavir;verapamil	verapamil		False	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	duplicate	Taking ritonavir. Taking verapamil. verapamil.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	verapamil	proposed	en	future	Taking ritonavir. Plans to stop verapamil, still taking verapamil.	True	ritonavir;verapamil			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	active	Toma ritonavir. Toma diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	stop	Toma ritonavir. Suspendió diltiazem.	False	ritonavir	diltiazem		True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	negation	Toma ritonavir. No toma diltiazem.	False	ritonavir	diltiazem		True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	negated-stop	Toma ritonavir. No se suspendió diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	restart	Toma ritonavir. Suspendió diltiazem; reinició diltiazem.	True	ritonavir;diltiazem	diltiazem		False	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	duplicate	Toma ritonavir. Toma diltiazem. diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	es	future	Toma ritonavir. Se plantea suspender diltiazem, que sigue tomando.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	active	Taking ritonavir. Taking diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	stop	Taking ritonavir. Stopped diltiazem.	False	ritonavir	diltiazem		True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	negation	Taking ritonavir. No diltiazem.	False	ritonavir	diltiazem		True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	negated-stop	Taking ritonavir. diltiazem was not discontinued.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	restart	Taking ritonavir. Stopped diltiazem; restarted diltiazem.	True	ritonavir;diltiazem	diltiazem		False	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	duplicate	Taking ritonavir. Taking diltiazem. diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	diltiazem	proposed	en	future	Taking ritonavir. Plans to stop diltiazem, still taking diltiazem.	True	ritonavir;diltiazem			True	True	False		True
+DDI030	ritonavir	nicardipine	proposed	es	active	Toma ritonavir. Toma nicardipino.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	stop	Toma ritonavir. Suspendió nicardipino.	False	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	negation	Toma ritonavir. No toma nicardipino.	False	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	negated-stop	Toma ritonavir. No se suspendió nicardipino.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	restart	Toma ritonavir. Suspendió nicardipino; reinició nicardipino.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	duplicate	Toma ritonavir. Toma nicardipino. nicardipino.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	es	future	Toma ritonavir. Se plantea suspender nicardipino, que sigue tomando.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	active	Taking ritonavir. Taking nicardipine.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	stop	Taking ritonavir. Stopped nicardipine.	False	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	negation	Taking ritonavir. No nicardipine.	False	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	negated-stop	Taking ritonavir. nicardipine was not discontinued.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	restart	Taking ritonavir. Stopped nicardipine; restarted nicardipine.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	duplicate	Taking ritonavir. Taking nicardipine. nicardipine.	True	ritonavir			False	True	False		False
+DDI030	ritonavir	nicardipine	proposed	en	future	Taking ritonavir. Plans to stop nicardipine, still taking nicardipine.	True	ritonavir			False	True	False		False
+DDI030	cobicistat	verapamil	proposed	es	active	Toma cobicistat. Toma verapamilo.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	stop	Toma cobicistat. Suspendió verapamilo.	False	cobicistat	verapamil		True	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	negation	Toma cobicistat. No toma verapamilo.	False	cobicistat	verapamil		True	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	negated-stop	Toma cobicistat. No se suspendió verapamilo.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	restart	Toma cobicistat. Suspendió verapamilo; reinició verapamilo.	True	cobicistat;verapamil	verapamil		False	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	duplicate	Toma cobicistat. Toma verapamilo. verapamilo.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	es	future	Toma cobicistat. Se plantea suspender verapamilo, que sigue tomando.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	active	Taking cobicistat. Taking verapamil.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	stop	Taking cobicistat. Stopped verapamil.	False	cobicistat	verapamil		True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	negation	Taking cobicistat. No verapamil.	False	cobicistat	verapamil		True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	negated-stop	Taking cobicistat. verapamil was not discontinued.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	restart	Taking cobicistat. Stopped verapamil; restarted verapamil.	True	cobicistat;verapamil	verapamil		False	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	duplicate	Taking cobicistat. Taking verapamil. verapamil.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	verapamil	proposed	en	future	Taking cobicistat. Plans to stop verapamil, still taking verapamil.	True	cobicistat;verapamil			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	active	Toma cobicistat. Toma diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	stop	Toma cobicistat. Suspendió diltiazem.	False	cobicistat	diltiazem		True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	negation	Toma cobicistat. No toma diltiazem.	False	cobicistat	diltiazem		True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	negated-stop	Toma cobicistat. No se suspendió diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	restart	Toma cobicistat. Suspendió diltiazem; reinició diltiazem.	True	cobicistat;diltiazem	diltiazem		False	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	duplicate	Toma cobicistat. Toma diltiazem. diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	es	future	Toma cobicistat. Se plantea suspender diltiazem, que sigue tomando.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	active	Taking cobicistat. Taking diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	stop	Taking cobicistat. Stopped diltiazem.	False	cobicistat	diltiazem		True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	negation	Taking cobicistat. No diltiazem.	False	cobicistat	diltiazem		True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	negated-stop	Taking cobicistat. diltiazem was not discontinued.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	restart	Taking cobicistat. Stopped diltiazem; restarted diltiazem.	True	cobicistat;diltiazem	diltiazem		False	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	duplicate	Taking cobicistat. Taking diltiazem. diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	diltiazem	proposed	en	future	Taking cobicistat. Plans to stop diltiazem, still taking diltiazem.	True	cobicistat;diltiazem			True	True	False		True
+DDI030	cobicistat	nicardipine	proposed	es	active	Toma cobicistat. Toma nicardipino.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	stop	Toma cobicistat. Suspendió nicardipino.	False	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	negation	Toma cobicistat. No toma nicardipino.	False	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	negated-stop	Toma cobicistat. No se suspendió nicardipino.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	restart	Toma cobicistat. Suspendió nicardipino; reinició nicardipino.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	duplicate	Toma cobicistat. Toma nicardipino. nicardipino.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	es	future	Toma cobicistat. Se plantea suspender nicardipino, que sigue tomando.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	active	Taking cobicistat. Taking nicardipine.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	stop	Taking cobicistat. Stopped nicardipine.	False	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	negation	Taking cobicistat. No nicardipine.	False	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	negated-stop	Taking cobicistat. nicardipine was not discontinued.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	restart	Taking cobicistat. Stopped nicardipine; restarted nicardipine.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	duplicate	Taking cobicistat. Taking nicardipine. nicardipine.	True	cobicistat			False	True	False		False
+DDI030	cobicistat	nicardipine	proposed	en	future	Taking cobicistat. Plans to stop nicardipine, still taking nicardipine.	True	cobicistat			False	True	False		False
+DDI047	bictegravir	dofetilide	proposed	es	active	Toma bictegravir. Toma dofetilida.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	stop	Toma bictegravir. Suspendió dofetilida.	False	bictegravir	dofetilide		True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	negation	Toma bictegravir. No toma dofetilida.	False	bictegravir	dofetilide		True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	negated-stop	Toma bictegravir. No se suspendió dofetilida.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	restart	Toma bictegravir. Suspendió dofetilida; reinició dofetilida.	True	bictegravir;dofetilide	dofetilide		False	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	duplicate	Toma bictegravir. Toma dofetilida. dofetilida.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	es	future	Toma bictegravir. Se plantea suspender dofetilida, que sigue tomando.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	active	Taking bictegravir. Taking dofetilide.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	stop	Taking bictegravir. Stopped dofetilide.	False	bictegravir	dofetilide		True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	negation	Taking bictegravir. No dofetilide.	False	bictegravir	dofetilide		True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	negated-stop	Taking bictegravir. dofetilide was not discontinued.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	restart	Taking bictegravir. Stopped dofetilide; restarted dofetilide.	True	bictegravir;dofetilide	dofetilide		False	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	duplicate	Taking bictegravir. Taking dofetilide. dofetilide.	True	bictegravir;dofetilide			True	True	False		True
+DDI047	bictegravir	dofetilide	proposed	en	future	Taking bictegravir. Plans to stop dofetilide, still taking dofetilide.	True	bictegravir;dofetilide			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	active	Toma Cabenuva. Toma rifampicina.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	stop	Toma Cabenuva. Suspendió rifampicina.	False	cabotegravir;rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	negation	Toma Cabenuva. No toma rifampicina.	False	cabotegravir;rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	negated-stop	Toma Cabenuva. No se suspendió rifampicina.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	restart	Toma Cabenuva. Suspendió rifampicina; reinició rifampicina.	True	cabotegravir;rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	duplicate	Toma Cabenuva. Toma rifampicina. rifampicina.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	es	future	Toma Cabenuva. Se plantea suspender rifampicina, que sigue tomando.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	active	Taking Cabenuva. Taking rifampicin.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	stop	Taking Cabenuva. Stopped rifampicin.	False	cabotegravir;rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	negation	Taking Cabenuva. No rifampicin.	False	cabotegravir;rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	negated-stop	Taking Cabenuva. rifampicin was not discontinued.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	restart	Taking Cabenuva. Stopped rifampicin; restarted rifampicin.	True	cabotegravir;rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	duplicate	Taking Cabenuva. Taking rifampicin. rifampicin.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifampicin	product-context	en	future	Taking Cabenuva. Plans to stop rifampicin, still taking rifampicin.	True	cabotegravir;rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	active	Toma Cabenuva. Toma rifabutina.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	stop	Toma Cabenuva. Suspendió rifabutina.	False	cabotegravir;rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	negation	Toma Cabenuva. No toma rifabutina.	False	cabotegravir;rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	negated-stop	Toma Cabenuva. No se suspendió rifabutina.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	restart	Toma Cabenuva. Suspendió rifabutina; reinició rifabutina.	True	cabotegravir;rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	duplicate	Toma Cabenuva. Toma rifabutina. rifabutina.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	es	future	Toma Cabenuva. Se plantea suspender rifabutina, que sigue tomando.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	active	Taking Cabenuva. Taking rifabutin.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	stop	Taking Cabenuva. Stopped rifabutin.	False	cabotegravir;rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	negation	Taking Cabenuva. No rifabutin.	False	cabotegravir;rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	negated-stop	Taking Cabenuva. rifabutin was not discontinued.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	restart	Taking Cabenuva. Stopped rifabutin; restarted rifabutin.	True	cabotegravir;rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	duplicate	Taking Cabenuva. Taking rifabutin. rifabutin.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifabutin	product-context	en	future	Taking Cabenuva. Plans to stop rifabutin, still taking rifabutin.	True	cabotegravir;rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	active	Toma Cabenuva. Toma rifapentina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	stop	Toma Cabenuva. Suspendió rifapentina.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	negation	Toma Cabenuva. No toma rifapentina.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	negated-stop	Toma Cabenuva. No se suspendió rifapentina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	restart	Toma Cabenuva. Suspendió rifapentina; reinició rifapentina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	duplicate	Toma Cabenuva. Toma rifapentina. rifapentina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	es	future	Toma Cabenuva. Se plantea suspender rifapentina, que sigue tomando.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	active	Taking Cabenuva. Taking rifapentine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	stop	Taking Cabenuva. Stopped rifapentine.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	negation	Taking Cabenuva. No rifapentine.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	negated-stop	Taking Cabenuva. rifapentine was not discontinued.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	restart	Taking Cabenuva. Stopped rifapentine; restarted rifapentine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	duplicate	Taking Cabenuva. Taking rifapentine. rifapentine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	rifapentine	product-context	en	future	Taking Cabenuva. Plans to stop rifapentine, still taking rifapentine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	active	Toma Cabenuva. Toma carbamazepina.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	stop	Toma Cabenuva. Suspendió carbamazepina.	False	cabotegravir;rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	negation	Toma Cabenuva. No toma carbamazepina.	False	cabotegravir;rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	negated-stop	Toma Cabenuva. No se suspendió carbamazepina.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	restart	Toma Cabenuva. Suspendió carbamazepina; reinició carbamazepina.	True	cabotegravir;rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	duplicate	Toma Cabenuva. Toma carbamazepina. carbamazepina.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	es	future	Toma Cabenuva. Se plantea suspender carbamazepina, que sigue tomando.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	active	Taking Cabenuva. Taking carbamazepine.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	stop	Taking Cabenuva. Stopped carbamazepine.	False	cabotegravir;rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	negation	Taking Cabenuva. No carbamazepine.	False	cabotegravir;rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	negated-stop	Taking Cabenuva. carbamazepine was not discontinued.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	restart	Taking Cabenuva. Stopped carbamazepine; restarted carbamazepine.	True	cabotegravir;rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	duplicate	Taking Cabenuva. Taking carbamazepine. carbamazepine.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	carbamazepine	product-context	en	future	Taking Cabenuva. Plans to stop carbamazepine, still taking carbamazepine.	True	cabotegravir;rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	active	Toma Cabenuva. Toma oxcarbazepina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	stop	Toma Cabenuva. Suspendió oxcarbazepina.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	negation	Toma Cabenuva. No toma oxcarbazepina.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	negated-stop	Toma Cabenuva. No se suspendió oxcarbazepina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	restart	Toma Cabenuva. Suspendió oxcarbazepina; reinició oxcarbazepina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	duplicate	Toma Cabenuva. Toma oxcarbazepina. oxcarbazepina.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	es	future	Toma Cabenuva. Se plantea suspender oxcarbazepina, que sigue tomando.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	active	Taking Cabenuva. Taking oxcarbazepine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	stop	Taking Cabenuva. Stopped oxcarbazepine.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	negation	Taking Cabenuva. No oxcarbazepine.	False	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	negated-stop	Taking Cabenuva. oxcarbazepine was not discontinued.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	restart	Taking Cabenuva. Stopped oxcarbazepine; restarted oxcarbazepine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	duplicate	Taking Cabenuva. Taking oxcarbazepine. oxcarbazepine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	oxcarbazepine	product-context	en	future	Taking Cabenuva. Plans to stop oxcarbazepine, still taking oxcarbazepine.	True	cabotegravir;rilpivirine			False	True	False		False
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	active	Toma Cabenuva. Toma fenitoína.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	stop	Toma Cabenuva. Suspendió fenitoína.	False	cabotegravir;rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	negation	Toma Cabenuva. No toma fenitoína.	False	cabotegravir;rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	negated-stop	Toma Cabenuva. No se suspendió fenitoína.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	restart	Toma Cabenuva. Suspendió fenitoína; reinició fenitoína.	True	cabotegravir;rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	duplicate	Toma Cabenuva. Toma fenitoína. fenitoína.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	es	future	Toma Cabenuva. Se plantea suspender fenitoína, que sigue tomando.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	active	Taking Cabenuva. Taking phenytoin.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	stop	Taking Cabenuva. Stopped phenytoin.	False	cabotegravir;rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	negation	Taking Cabenuva. No phenytoin.	False	cabotegravir;rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	negated-stop	Taking Cabenuva. phenytoin was not discontinued.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	restart	Taking Cabenuva. Stopped phenytoin; restarted phenytoin.	True	cabotegravir;rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	duplicate	Taking Cabenuva. Taking phenytoin. phenytoin.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenytoin	product-context	en	future	Taking Cabenuva. Plans to stop phenytoin, still taking phenytoin.	True	cabotegravir;rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	active	Toma Cabenuva. Toma fenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	stop	Toma Cabenuva. Suspendió fenobarbital.	False	cabotegravir;rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	negation	Toma Cabenuva. No toma fenobarbital.	False	cabotegravir;rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	negated-stop	Toma Cabenuva. No se suspendió fenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	restart	Toma Cabenuva. Suspendió fenobarbital; reinició fenobarbital.	True	cabotegravir;rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	duplicate	Toma Cabenuva. Toma fenobarbital. fenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	es	future	Toma Cabenuva. Se plantea suspender fenobarbital, que sigue tomando.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	active	Taking Cabenuva. Taking phenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	stop	Taking Cabenuva. Stopped phenobarbital.	False	cabotegravir;rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	negation	Taking Cabenuva. No phenobarbital.	False	cabotegravir;rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	negated-stop	Taking Cabenuva. phenobarbital was not discontinued.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	restart	Taking Cabenuva. Stopped phenobarbital; restarted phenobarbital.	True	cabotegravir;rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	duplicate	Taking Cabenuva. Taking phenobarbital. phenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	phenobarbital	product-context	en	future	Taking Cabenuva. Plans to stop phenobarbital, still taking phenobarbital.	True	cabotegravir;rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	active	Toma Cabenuva. Toma dexametasona.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	stop	Toma Cabenuva. Suspendió dexametasona.	False	cabotegravir;rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	negation	Toma Cabenuva. No toma dexametasona.	False	cabotegravir;rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	negated-stop	Toma Cabenuva. No se suspendió dexametasona.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	restart	Toma Cabenuva. Suspendió dexametasona; reinició dexametasona.	True	cabotegravir;rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	duplicate	Toma Cabenuva. Toma dexametasona. dexametasona.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	es	future	Toma Cabenuva. Se plantea suspender dexametasona, que sigue tomando.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	active	Taking Cabenuva. Taking dexamethasone.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	stop	Taking Cabenuva. Stopped dexamethasone.	False	cabotegravir;rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	negation	Taking Cabenuva. No dexamethasone.	False	cabotegravir;rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	negated-stop	Taking Cabenuva. dexamethasone was not discontinued.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	restart	Taking Cabenuva. Stopped dexamethasone; restarted dexamethasone.	True	cabotegravir;rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	duplicate	Taking Cabenuva. Taking dexamethasone. dexamethasone.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Cabenuva	dexamethasone	product-context	en	future	Taking Cabenuva. Plans to stop dexamethasone, still taking dexamethasone.	True	cabotegravir;rilpivirine;dexamethasone			True	True	False		True
+DDI036	Cabenuva	hypericum	product-context	es	active	Toma Cabenuva. Toma hipérico.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	es	stop	Toma Cabenuva. Suspendió hipérico.	False	cabotegravir;rilpivirine	hypericum		True	True	False		True
+DDI036	Cabenuva	hypericum	product-context	es	negation	Toma Cabenuva. No toma hipérico.	False	cabotegravir;rilpivirine	hypericum		True	True	False		True
+DDI036	Cabenuva	hypericum	product-context	es	negated-stop	Toma Cabenuva. No se suspendió hipérico.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	es	restart	Toma Cabenuva. Suspendió hipérico; reinició hipérico.	True	cabotegravir;rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	es	duplicate	Toma Cabenuva. Toma hipérico. hipérico.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	es	future	Toma Cabenuva. Se plantea suspender hipérico, que sigue tomando.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	en	active	Taking Cabenuva. Taking hypericum.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	en	stop	Taking Cabenuva. Stopped hypericum.	False	cabotegravir;rilpivirine	hypericum		True	True	False		True
+DDI036	Cabenuva	hypericum	product-context	en	negation	Taking Cabenuva. No hypericum.	False	cabotegravir;rilpivirine	hypericum		True	True	False		True
+DDI036	Cabenuva	hypericum	product-context	en	negated-stop	Taking Cabenuva. hypericum was not discontinued.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	en	restart	Taking Cabenuva. Stopped hypericum; restarted hypericum.	True	cabotegravir;rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	en	duplicate	Taking Cabenuva. Taking hypericum. hypericum.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Cabenuva	hypericum	product-context	en	future	Taking Cabenuva. Plans to stop hypericum, still taking hypericum.	True	cabotegravir;rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	active	Toma Rekambys. Toma rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	stop	Toma Rekambys. Suspendió rifampicina.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	negation	Toma Rekambys. No toma rifampicina.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	negated-stop	Toma Rekambys. No se suspendió rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	restart	Toma Rekambys. Suspendió rifampicina; reinició rifampicina.	True	rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	duplicate	Toma Rekambys. Toma rifampicina. rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	es	future	Toma Rekambys. Se plantea suspender rifampicina, que sigue tomando.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	active	Taking Rekambys. Taking rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	stop	Taking Rekambys. Stopped rifampicin.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	negation	Taking Rekambys. No rifampicin.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	negated-stop	Taking Rekambys. rifampicin was not discontinued.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	restart	Taking Rekambys. Stopped rifampicin; restarted rifampicin.	True	rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	duplicate	Taking Rekambys. Taking rifampicin. rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifampicin	product-context	en	future	Taking Rekambys. Plans to stop rifampicin, still taking rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	active	Toma Rekambys. Toma rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	stop	Toma Rekambys. Suspendió rifabutina.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	negation	Toma Rekambys. No toma rifabutina.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	negated-stop	Toma Rekambys. No se suspendió rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	restart	Toma Rekambys. Suspendió rifabutina; reinició rifabutina.	True	rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	duplicate	Toma Rekambys. Toma rifabutina. rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	es	future	Toma Rekambys. Se plantea suspender rifabutina, que sigue tomando.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	active	Taking Rekambys. Taking rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	stop	Taking Rekambys. Stopped rifabutin.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	negation	Taking Rekambys. No rifabutin.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	negated-stop	Taking Rekambys. rifabutin was not discontinued.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	restart	Taking Rekambys. Stopped rifabutin; restarted rifabutin.	True	rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	duplicate	Taking Rekambys. Taking rifabutin. rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifabutin	product-context	en	future	Taking Rekambys. Plans to stop rifabutin, still taking rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Rekambys	rifapentine	product-context	es	active	Toma Rekambys. Toma rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	stop	Toma Rekambys. Suspendió rifapentina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	negation	Toma Rekambys. No toma rifapentina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	negated-stop	Toma Rekambys. No se suspendió rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	restart	Toma Rekambys. Suspendió rifapentina; reinició rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	duplicate	Toma Rekambys. Toma rifapentina. rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	es	future	Toma Rekambys. Se plantea suspender rifapentina, que sigue tomando.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	active	Taking Rekambys. Taking rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	stop	Taking Rekambys. Stopped rifapentine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	negation	Taking Rekambys. No rifapentine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	negated-stop	Taking Rekambys. rifapentine was not discontinued.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	restart	Taking Rekambys. Stopped rifapentine; restarted rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	duplicate	Taking Rekambys. Taking rifapentine. rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	rifapentine	product-context	en	future	Taking Rekambys. Plans to stop rifapentine, still taking rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	active	Toma Rekambys. Toma carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	stop	Toma Rekambys. Suspendió carbamazepina.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	negation	Toma Rekambys. No toma carbamazepina.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	negated-stop	Toma Rekambys. No se suspendió carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	restart	Toma Rekambys. Suspendió carbamazepina; reinició carbamazepina.	True	rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	duplicate	Toma Rekambys. Toma carbamazepina. carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	es	future	Toma Rekambys. Se plantea suspender carbamazepina, que sigue tomando.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	active	Taking Rekambys. Taking carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	stop	Taking Rekambys. Stopped carbamazepine.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	negation	Taking Rekambys. No carbamazepine.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	negated-stop	Taking Rekambys. carbamazepine was not discontinued.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	restart	Taking Rekambys. Stopped carbamazepine; restarted carbamazepine.	True	rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	duplicate	Taking Rekambys. Taking carbamazepine. carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	carbamazepine	product-context	en	future	Taking Rekambys. Plans to stop carbamazepine, still taking carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	active	Toma Rekambys. Toma oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	stop	Toma Rekambys. Suspendió oxcarbazepina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	negation	Toma Rekambys. No toma oxcarbazepina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	negated-stop	Toma Rekambys. No se suspendió oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	restart	Toma Rekambys. Suspendió oxcarbazepina; reinició oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	duplicate	Toma Rekambys. Toma oxcarbazepina. oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	es	future	Toma Rekambys. Se plantea suspender oxcarbazepina, que sigue tomando.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	active	Taking Rekambys. Taking oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	stop	Taking Rekambys. Stopped oxcarbazepine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	negation	Taking Rekambys. No oxcarbazepine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	negated-stop	Taking Rekambys. oxcarbazepine was not discontinued.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	restart	Taking Rekambys. Stopped oxcarbazepine; restarted oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	duplicate	Taking Rekambys. Taking oxcarbazepine. oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	oxcarbazepine	product-context	en	future	Taking Rekambys. Plans to stop oxcarbazepine, still taking oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Rekambys	phenytoin	product-context	es	active	Toma Rekambys. Toma fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	stop	Toma Rekambys. Suspendió fenitoína.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	negation	Toma Rekambys. No toma fenitoína.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	negated-stop	Toma Rekambys. No se suspendió fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	restart	Toma Rekambys. Suspendió fenitoína; reinició fenitoína.	True	rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	duplicate	Toma Rekambys. Toma fenitoína. fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	es	future	Toma Rekambys. Se plantea suspender fenitoína, que sigue tomando.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	active	Taking Rekambys. Taking phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	stop	Taking Rekambys. Stopped phenytoin.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	negation	Taking Rekambys. No phenytoin.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	negated-stop	Taking Rekambys. phenytoin was not discontinued.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	restart	Taking Rekambys. Stopped phenytoin; restarted phenytoin.	True	rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	duplicate	Taking Rekambys. Taking phenytoin. phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenytoin	product-context	en	future	Taking Rekambys. Plans to stop phenytoin, still taking phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	active	Toma Rekambys. Toma fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	stop	Toma Rekambys. Suspendió fenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	negation	Toma Rekambys. No toma fenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	negated-stop	Toma Rekambys. No se suspendió fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	restart	Toma Rekambys. Suspendió fenobarbital; reinició fenobarbital.	True	rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	duplicate	Toma Rekambys. Toma fenobarbital. fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	es	future	Toma Rekambys. Se plantea suspender fenobarbital, que sigue tomando.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	active	Taking Rekambys. Taking phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	stop	Taking Rekambys. Stopped phenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	negation	Taking Rekambys. No phenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	negated-stop	Taking Rekambys. phenobarbital was not discontinued.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	restart	Taking Rekambys. Stopped phenobarbital; restarted phenobarbital.	True	rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	duplicate	Taking Rekambys. Taking phenobarbital. phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	phenobarbital	product-context	en	future	Taking Rekambys. Plans to stop phenobarbital, still taking phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	active	Toma Rekambys. Toma dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	stop	Toma Rekambys. Suspendió dexametasona.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	negation	Toma Rekambys. No toma dexametasona.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	negated-stop	Toma Rekambys. No se suspendió dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	restart	Toma Rekambys. Suspendió dexametasona; reinició dexametasona.	True	rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	duplicate	Toma Rekambys. Toma dexametasona. dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	es	future	Toma Rekambys. Se plantea suspender dexametasona, que sigue tomando.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	active	Taking Rekambys. Taking dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	stop	Taking Rekambys. Stopped dexamethasone.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	negation	Taking Rekambys. No dexamethasone.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	negated-stop	Taking Rekambys. dexamethasone was not discontinued.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	restart	Taking Rekambys. Stopped dexamethasone; restarted dexamethasone.	True	rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	duplicate	Taking Rekambys. Taking dexamethasone. dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Rekambys	dexamethasone	product-context	en	future	Taking Rekambys. Plans to stop dexamethasone, still taking dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+DDI036	Rekambys	hypericum	product-context	es	active	Toma Rekambys. Toma hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	es	stop	Toma Rekambys. Suspendió hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Rekambys	hypericum	product-context	es	negation	Toma Rekambys. No toma hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Rekambys	hypericum	product-context	es	negated-stop	Toma Rekambys. No se suspendió hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	es	restart	Toma Rekambys. Suspendió hipérico; reinició hipérico.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	es	duplicate	Toma Rekambys. Toma hipérico. hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	es	future	Toma Rekambys. Se plantea suspender hipérico, que sigue tomando.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	en	active	Taking Rekambys. Taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	en	stop	Taking Rekambys. Stopped hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Rekambys	hypericum	product-context	en	negation	Taking Rekambys. No hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Rekambys	hypericum	product-context	en	negated-stop	Taking Rekambys. hypericum was not discontinued.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	en	restart	Taking Rekambys. Stopped hypericum; restarted hypericum.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	en	duplicate	Taking Rekambys. Taking hypericum. hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Rekambys	hypericum	product-context	en	future	Taking Rekambys. Plans to stop hypericum, still taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+UNASSIGNED	Edurant	rifampicin	product-context	es	active	Toma Edurant. Toma rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	stop	Toma Edurant. Suspendió rifampicina.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	negation	Toma Edurant. No toma rifampicina.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	negated-stop	Toma Edurant. No se suspendió rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	restart	Toma Edurant. Suspendió rifampicina; reinició rifampicina.	True	rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	duplicate	Toma Edurant. Toma rifampicina. rifampicina.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	es	future	Toma Edurant. Se plantea suspender rifampicina, que sigue tomando.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	active	Taking Edurant. Taking rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	stop	Taking Edurant. Stopped rifampicin.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	negation	Taking Edurant. No rifampicin.	False	rilpivirine	rifampicin		True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	negated-stop	Taking Edurant. rifampicin was not discontinued.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	restart	Taking Edurant. Stopped rifampicin; restarted rifampicin.	True	rilpivirine;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	duplicate	Taking Edurant. Taking rifampicin. rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifampicin	product-context	en	future	Taking Edurant. Plans to stop rifampicin, still taking rifampicin.	True	rilpivirine;rifampicin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	active	Toma Edurant. Toma rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	stop	Toma Edurant. Suspendió rifabutina.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	negation	Toma Edurant. No toma rifabutina.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	negated-stop	Toma Edurant. No se suspendió rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	restart	Toma Edurant. Suspendió rifabutina; reinició rifabutina.	True	rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	duplicate	Toma Edurant. Toma rifabutina. rifabutina.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	es	future	Toma Edurant. Se plantea suspender rifabutina, que sigue tomando.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	active	Taking Edurant. Taking rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	stop	Taking Edurant. Stopped rifabutin.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	negation	Taking Edurant. No rifabutin.	False	rilpivirine	rifabutin		True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	negated-stop	Taking Edurant. rifabutin was not discontinued.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	restart	Taking Edurant. Stopped rifabutin; restarted rifabutin.	True	rilpivirine;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	duplicate	Taking Edurant. Taking rifabutin. rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifabutin	product-context	en	future	Taking Edurant. Plans to stop rifabutin, still taking rifabutin.	True	rilpivirine;rifabutin			True	True	False		True
+UNASSIGNED	Edurant	rifapentine	product-context	es	active	Toma Edurant. Toma rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	stop	Toma Edurant. Suspendió rifapentina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	negation	Toma Edurant. No toma rifapentina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	negated-stop	Toma Edurant. No se suspendió rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	restart	Toma Edurant. Suspendió rifapentina; reinició rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	duplicate	Toma Edurant. Toma rifapentina. rifapentina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	es	future	Toma Edurant. Se plantea suspender rifapentina, que sigue tomando.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	active	Taking Edurant. Taking rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	stop	Taking Edurant. Stopped rifapentine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	negation	Taking Edurant. No rifapentine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	negated-stop	Taking Edurant. rifapentine was not discontinued.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	restart	Taking Edurant. Stopped rifapentine; restarted rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	duplicate	Taking Edurant. Taking rifapentine. rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	rifapentine	product-context	en	future	Taking Edurant. Plans to stop rifapentine, still taking rifapentine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	carbamazepine	product-context	es	active	Toma Edurant. Toma carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	stop	Toma Edurant. Suspendió carbamazepina.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	negation	Toma Edurant. No toma carbamazepina.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	negated-stop	Toma Edurant. No se suspendió carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	restart	Toma Edurant. Suspendió carbamazepina; reinició carbamazepina.	True	rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	duplicate	Toma Edurant. Toma carbamazepina. carbamazepina.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	es	future	Toma Edurant. Se plantea suspender carbamazepina, que sigue tomando.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	active	Taking Edurant. Taking carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	stop	Taking Edurant. Stopped carbamazepine.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	negation	Taking Edurant. No carbamazepine.	False	rilpivirine	carbamazepine		True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	negated-stop	Taking Edurant. carbamazepine was not discontinued.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	restart	Taking Edurant. Stopped carbamazepine; restarted carbamazepine.	True	rilpivirine;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	duplicate	Taking Edurant. Taking carbamazepine. carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	carbamazepine	product-context	en	future	Taking Edurant. Plans to stop carbamazepine, still taking carbamazepine.	True	rilpivirine;carbamazepine			True	True	False		True
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	active	Toma Edurant. Toma oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	stop	Toma Edurant. Suspendió oxcarbazepina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	negation	Toma Edurant. No toma oxcarbazepina.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	negated-stop	Toma Edurant. No se suspendió oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	restart	Toma Edurant. Suspendió oxcarbazepina; reinició oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	duplicate	Toma Edurant. Toma oxcarbazepina. oxcarbazepina.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	es	future	Toma Edurant. Se plantea suspender oxcarbazepina, que sigue tomando.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	active	Taking Edurant. Taking oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	stop	Taking Edurant. Stopped oxcarbazepine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	negation	Taking Edurant. No oxcarbazepine.	False	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	negated-stop	Taking Edurant. oxcarbazepine was not discontinued.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	restart	Taking Edurant. Stopped oxcarbazepine; restarted oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	duplicate	Taking Edurant. Taking oxcarbazepine. oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	oxcarbazepine	product-context	en	future	Taking Edurant. Plans to stop oxcarbazepine, still taking oxcarbazepine.	True	rilpivirine			False	True	False		False
+UNASSIGNED	Edurant	phenytoin	product-context	es	active	Toma Edurant. Toma fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	stop	Toma Edurant. Suspendió fenitoína.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	negation	Toma Edurant. No toma fenitoína.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	negated-stop	Toma Edurant. No se suspendió fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	restart	Toma Edurant. Suspendió fenitoína; reinició fenitoína.	True	rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	duplicate	Toma Edurant. Toma fenitoína. fenitoína.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	es	future	Toma Edurant. Se plantea suspender fenitoína, que sigue tomando.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	active	Taking Edurant. Taking phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	stop	Taking Edurant. Stopped phenytoin.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	negation	Taking Edurant. No phenytoin.	False	rilpivirine	phenytoin		True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	negated-stop	Taking Edurant. phenytoin was not discontinued.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	restart	Taking Edurant. Stopped phenytoin; restarted phenytoin.	True	rilpivirine;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	duplicate	Taking Edurant. Taking phenytoin. phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenytoin	product-context	en	future	Taking Edurant. Plans to stop phenytoin, still taking phenytoin.	True	rilpivirine;phenytoin			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	active	Toma Edurant. Toma fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	stop	Toma Edurant. Suspendió fenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	negation	Toma Edurant. No toma fenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	negated-stop	Toma Edurant. No se suspendió fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	restart	Toma Edurant. Suspendió fenobarbital; reinició fenobarbital.	True	rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	duplicate	Toma Edurant. Toma fenobarbital. fenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	es	future	Toma Edurant. Se plantea suspender fenobarbital, que sigue tomando.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	active	Taking Edurant. Taking phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	stop	Taking Edurant. Stopped phenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	negation	Taking Edurant. No phenobarbital.	False	rilpivirine	phenobarbital		True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	negated-stop	Taking Edurant. phenobarbital was not discontinued.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	restart	Taking Edurant. Stopped phenobarbital; restarted phenobarbital.	True	rilpivirine;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	duplicate	Taking Edurant. Taking phenobarbital. phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	phenobarbital	product-context	en	future	Taking Edurant. Plans to stop phenobarbital, still taking phenobarbital.	True	rilpivirine;phenobarbital			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	active	Toma Edurant. Toma dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	stop	Toma Edurant. Suspendió dexametasona.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	negation	Toma Edurant. No toma dexametasona.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	negated-stop	Toma Edurant. No se suspendió dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	restart	Toma Edurant. Suspendió dexametasona; reinició dexametasona.	True	rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	duplicate	Toma Edurant. Toma dexametasona. dexametasona.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	es	future	Toma Edurant. Se plantea suspender dexametasona, que sigue tomando.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	active	Taking Edurant. Taking dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	stop	Taking Edurant. Stopped dexamethasone.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	negation	Taking Edurant. No dexamethasone.	False	rilpivirine	dexamethasone		True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	negated-stop	Taking Edurant. dexamethasone was not discontinued.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	restart	Taking Edurant. Stopped dexamethasone; restarted dexamethasone.	True	rilpivirine;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	duplicate	Taking Edurant. Taking dexamethasone. dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+UNASSIGNED	Edurant	dexamethasone	product-context	en	future	Taking Edurant. Plans to stop dexamethasone, still taking dexamethasone.	True	rilpivirine;dexamethasone			True	True	False		True
+DDI036	Edurant	hypericum	product-context	es	active	Toma Edurant. Toma hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	es	stop	Toma Edurant. Suspendió hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Edurant	hypericum	product-context	es	negation	Toma Edurant. No toma hipérico.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Edurant	hypericum	product-context	es	negated-stop	Toma Edurant. No se suspendió hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	es	restart	Toma Edurant. Suspendió hipérico; reinició hipérico.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	es	duplicate	Toma Edurant. Toma hipérico. hipérico.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	es	future	Toma Edurant. Se plantea suspender hipérico, que sigue tomando.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	en	active	Taking Edurant. Taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	en	stop	Taking Edurant. Stopped hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Edurant	hypericum	product-context	en	negation	Taking Edurant. No hypericum.	False	rilpivirine	hypericum		True	True	False		True
+DDI036	Edurant	hypericum	product-context	en	negated-stop	Taking Edurant. hypericum was not discontinued.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	en	restart	Taking Edurant. Stopped hypericum; restarted hypericum.	True	rilpivirine;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	en	duplicate	Taking Edurant. Taking hypericum. hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Edurant	hypericum	product-context	en	future	Taking Edurant. Plans to stop hypericum, still taking hypericum.	True	rilpivirine;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	active	Toma Vocabria. Toma rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	stop	Toma Vocabria. Suspendió rifampicina.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	negation	Toma Vocabria. No toma rifampicina.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	negated-stop	Toma Vocabria. No se suspendió rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	restart	Toma Vocabria. Suspendió rifampicina; reinició rifampicina.	True	cabotegravir;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	duplicate	Toma Vocabria. Toma rifampicina. rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	es	future	Toma Vocabria. Se plantea suspender rifampicina, que sigue tomando.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	active	Taking Vocabria. Taking rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	stop	Taking Vocabria. Stopped rifampicin.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	negation	Taking Vocabria. No rifampicin.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	negated-stop	Taking Vocabria. rifampicin was not discontinued.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	restart	Taking Vocabria. Stopped rifampicin; restarted rifampicin.	True	cabotegravir;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	duplicate	Taking Vocabria. Taking rifampicin. rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifampicin	product-context	en	future	Taking Vocabria. Plans to stop rifampicin, still taking rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	active	Toma Vocabria. Toma rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	stop	Toma Vocabria. Suspendió rifabutina.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	negation	Toma Vocabria. No toma rifabutina.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	negated-stop	Toma Vocabria. No se suspendió rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	restart	Toma Vocabria. Suspendió rifabutina; reinició rifabutina.	True	cabotegravir;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	duplicate	Toma Vocabria. Toma rifabutina. rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	es	future	Toma Vocabria. Se plantea suspender rifabutina, que sigue tomando.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	active	Taking Vocabria. Taking rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	stop	Taking Vocabria. Stopped rifabutin.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	negation	Taking Vocabria. No rifabutin.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	negated-stop	Taking Vocabria. rifabutin was not discontinued.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	restart	Taking Vocabria. Stopped rifabutin; restarted rifabutin.	True	cabotegravir;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	duplicate	Taking Vocabria. Taking rifabutin. rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifabutin	product-context	en	future	Taking Vocabria. Plans to stop rifabutin, still taking rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Vocabria	rifapentine	product-context	es	active	Toma Vocabria. Toma rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	stop	Toma Vocabria. Suspendió rifapentina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	negation	Toma Vocabria. No toma rifapentina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	negated-stop	Toma Vocabria. No se suspendió rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	restart	Toma Vocabria. Suspendió rifapentina; reinició rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	duplicate	Toma Vocabria. Toma rifapentina. rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	es	future	Toma Vocabria. Se plantea suspender rifapentina, que sigue tomando.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	active	Taking Vocabria. Taking rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	stop	Taking Vocabria. Stopped rifapentine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	negation	Taking Vocabria. No rifapentine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	negated-stop	Taking Vocabria. rifapentine was not discontinued.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	restart	Taking Vocabria. Stopped rifapentine; restarted rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	duplicate	Taking Vocabria. Taking rifapentine. rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	rifapentine	product-context	en	future	Taking Vocabria. Plans to stop rifapentine, still taking rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	active	Toma Vocabria. Toma carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	stop	Toma Vocabria. Suspendió carbamazepina.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	negation	Toma Vocabria. No toma carbamazepina.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	negated-stop	Toma Vocabria. No se suspendió carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	restart	Toma Vocabria. Suspendió carbamazepina; reinició carbamazepina.	True	cabotegravir;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	duplicate	Toma Vocabria. Toma carbamazepina. carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	es	future	Toma Vocabria. Se plantea suspender carbamazepina, que sigue tomando.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	active	Taking Vocabria. Taking carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	stop	Taking Vocabria. Stopped carbamazepine.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	negation	Taking Vocabria. No carbamazepine.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	negated-stop	Taking Vocabria. carbamazepine was not discontinued.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	restart	Taking Vocabria. Stopped carbamazepine; restarted carbamazepine.	True	cabotegravir;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	duplicate	Taking Vocabria. Taking carbamazepine. carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	carbamazepine	product-context	en	future	Taking Vocabria. Plans to stop carbamazepine, still taking carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	active	Toma Vocabria. Toma oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	stop	Toma Vocabria. Suspendió oxcarbazepina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	negation	Toma Vocabria. No toma oxcarbazepina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	negated-stop	Toma Vocabria. No se suspendió oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	restart	Toma Vocabria. Suspendió oxcarbazepina; reinició oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	duplicate	Toma Vocabria. Toma oxcarbazepina. oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	es	future	Toma Vocabria. Se plantea suspender oxcarbazepina, que sigue tomando.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	active	Taking Vocabria. Taking oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	stop	Taking Vocabria. Stopped oxcarbazepine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	negation	Taking Vocabria. No oxcarbazepine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	negated-stop	Taking Vocabria. oxcarbazepine was not discontinued.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	restart	Taking Vocabria. Stopped oxcarbazepine; restarted oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	duplicate	Taking Vocabria. Taking oxcarbazepine. oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	oxcarbazepine	product-context	en	future	Taking Vocabria. Plans to stop oxcarbazepine, still taking oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Vocabria	phenytoin	product-context	es	active	Toma Vocabria. Toma fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	stop	Toma Vocabria. Suspendió fenitoína.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	negation	Toma Vocabria. No toma fenitoína.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	negated-stop	Toma Vocabria. No se suspendió fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	restart	Toma Vocabria. Suspendió fenitoína; reinició fenitoína.	True	cabotegravir;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	duplicate	Toma Vocabria. Toma fenitoína. fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	es	future	Toma Vocabria. Se plantea suspender fenitoína, que sigue tomando.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	active	Taking Vocabria. Taking phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	stop	Taking Vocabria. Stopped phenytoin.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	negation	Taking Vocabria. No phenytoin.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	negated-stop	Taking Vocabria. phenytoin was not discontinued.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	restart	Taking Vocabria. Stopped phenytoin; restarted phenytoin.	True	cabotegravir;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	duplicate	Taking Vocabria. Taking phenytoin. phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenytoin	product-context	en	future	Taking Vocabria. Plans to stop phenytoin, still taking phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	active	Toma Vocabria. Toma fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	stop	Toma Vocabria. Suspendió fenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	negation	Toma Vocabria. No toma fenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	negated-stop	Toma Vocabria. No se suspendió fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	restart	Toma Vocabria. Suspendió fenobarbital; reinició fenobarbital.	True	cabotegravir;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	duplicate	Toma Vocabria. Toma fenobarbital. fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	es	future	Toma Vocabria. Se plantea suspender fenobarbital, que sigue tomando.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	active	Taking Vocabria. Taking phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	stop	Taking Vocabria. Stopped phenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	negation	Taking Vocabria. No phenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	negated-stop	Taking Vocabria. phenobarbital was not discontinued.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	restart	Taking Vocabria. Stopped phenobarbital; restarted phenobarbital.	True	cabotegravir;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	duplicate	Taking Vocabria. Taking phenobarbital. phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	phenobarbital	product-context	en	future	Taking Vocabria. Plans to stop phenobarbital, still taking phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	active	Toma Vocabria. Toma dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	stop	Toma Vocabria. Suspendió dexametasona.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	negation	Toma Vocabria. No toma dexametasona.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	negated-stop	Toma Vocabria. No se suspendió dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	restart	Toma Vocabria. Suspendió dexametasona; reinició dexametasona.	True	cabotegravir;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	duplicate	Toma Vocabria. Toma dexametasona. dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	es	future	Toma Vocabria. Se plantea suspender dexametasona, que sigue tomando.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	active	Taking Vocabria. Taking dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	stop	Taking Vocabria. Stopped dexamethasone.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	negation	Taking Vocabria. No dexamethasone.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	negated-stop	Taking Vocabria. dexamethasone was not discontinued.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	restart	Taking Vocabria. Stopped dexamethasone; restarted dexamethasone.	True	cabotegravir;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	duplicate	Taking Vocabria. Taking dexamethasone. dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Vocabria	dexamethasone	product-context	en	future	Taking Vocabria. Plans to stop dexamethasone, still taking dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+DDI036	Vocabria	hypericum	product-context	es	active	Toma Vocabria. Toma hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	es	stop	Toma Vocabria. Suspendió hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Vocabria	hypericum	product-context	es	negation	Toma Vocabria. No toma hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Vocabria	hypericum	product-context	es	negated-stop	Toma Vocabria. No se suspendió hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	es	restart	Toma Vocabria. Suspendió hipérico; reinició hipérico.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	es	duplicate	Toma Vocabria. Toma hipérico. hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	es	future	Toma Vocabria. Se plantea suspender hipérico, que sigue tomando.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	en	active	Taking Vocabria. Taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	en	stop	Taking Vocabria. Stopped hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Vocabria	hypericum	product-context	en	negation	Taking Vocabria. No hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Vocabria	hypericum	product-context	en	negated-stop	Taking Vocabria. hypericum was not discontinued.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	en	restart	Taking Vocabria. Stopped hypericum; restarted hypericum.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	en	duplicate	Taking Vocabria. Taking hypericum. hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Vocabria	hypericum	product-context	en	future	Taking Vocabria. Plans to stop hypericum, still taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+UNASSIGNED	Apretude	rifampicin	product-context	es	active	Toma Apretude. Toma rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	stop	Toma Apretude. Suspendió rifampicina.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	negation	Toma Apretude. No toma rifampicina.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	negated-stop	Toma Apretude. No se suspendió rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	restart	Toma Apretude. Suspendió rifampicina; reinició rifampicina.	True	cabotegravir;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	duplicate	Toma Apretude. Toma rifampicina. rifampicina.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	es	future	Toma Apretude. Se plantea suspender rifampicina, que sigue tomando.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	active	Taking Apretude. Taking rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	stop	Taking Apretude. Stopped rifampicin.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	negation	Taking Apretude. No rifampicin.	False	cabotegravir	rifampicin		True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	negated-stop	Taking Apretude. rifampicin was not discontinued.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	restart	Taking Apretude. Stopped rifampicin; restarted rifampicin.	True	cabotegravir;rifampicin	rifampicin		False	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	duplicate	Taking Apretude. Taking rifampicin. rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifampicin	product-context	en	future	Taking Apretude. Plans to stop rifampicin, still taking rifampicin.	True	cabotegravir;rifampicin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	active	Toma Apretude. Toma rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	stop	Toma Apretude. Suspendió rifabutina.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	negation	Toma Apretude. No toma rifabutina.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	negated-stop	Toma Apretude. No se suspendió rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	restart	Toma Apretude. Suspendió rifabutina; reinició rifabutina.	True	cabotegravir;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	duplicate	Toma Apretude. Toma rifabutina. rifabutina.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	es	future	Toma Apretude. Se plantea suspender rifabutina, que sigue tomando.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	active	Taking Apretude. Taking rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	stop	Taking Apretude. Stopped rifabutin.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	negation	Taking Apretude. No rifabutin.	False	cabotegravir	rifabutin		True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	negated-stop	Taking Apretude. rifabutin was not discontinued.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	restart	Taking Apretude. Stopped rifabutin; restarted rifabutin.	True	cabotegravir;rifabutin	rifabutin		False	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	duplicate	Taking Apretude. Taking rifabutin. rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifabutin	product-context	en	future	Taking Apretude. Plans to stop rifabutin, still taking rifabutin.	True	cabotegravir;rifabutin			True	True	False		True
+UNASSIGNED	Apretude	rifapentine	product-context	es	active	Toma Apretude. Toma rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	stop	Toma Apretude. Suspendió rifapentina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	negation	Toma Apretude. No toma rifapentina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	negated-stop	Toma Apretude. No se suspendió rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	restart	Toma Apretude. Suspendió rifapentina; reinició rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	duplicate	Toma Apretude. Toma rifapentina. rifapentina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	es	future	Toma Apretude. Se plantea suspender rifapentina, que sigue tomando.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	active	Taking Apretude. Taking rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	stop	Taking Apretude. Stopped rifapentine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	negation	Taking Apretude. No rifapentine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	negated-stop	Taking Apretude. rifapentine was not discontinued.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	restart	Taking Apretude. Stopped rifapentine; restarted rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	duplicate	Taking Apretude. Taking rifapentine. rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	rifapentine	product-context	en	future	Taking Apretude. Plans to stop rifapentine, still taking rifapentine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	carbamazepine	product-context	es	active	Toma Apretude. Toma carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	stop	Toma Apretude. Suspendió carbamazepina.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	negation	Toma Apretude. No toma carbamazepina.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	negated-stop	Toma Apretude. No se suspendió carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	restart	Toma Apretude. Suspendió carbamazepina; reinició carbamazepina.	True	cabotegravir;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	duplicate	Toma Apretude. Toma carbamazepina. carbamazepina.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	es	future	Toma Apretude. Se plantea suspender carbamazepina, que sigue tomando.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	active	Taking Apretude. Taking carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	stop	Taking Apretude. Stopped carbamazepine.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	negation	Taking Apretude. No carbamazepine.	False	cabotegravir	carbamazepine		True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	negated-stop	Taking Apretude. carbamazepine was not discontinued.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	restart	Taking Apretude. Stopped carbamazepine; restarted carbamazepine.	True	cabotegravir;carbamazepine	carbamazepine		False	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	duplicate	Taking Apretude. Taking carbamazepine. carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	carbamazepine	product-context	en	future	Taking Apretude. Plans to stop carbamazepine, still taking carbamazepine.	True	cabotegravir;carbamazepine			True	True	False		True
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	active	Toma Apretude. Toma oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	stop	Toma Apretude. Suspendió oxcarbazepina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	negation	Toma Apretude. No toma oxcarbazepina.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	negated-stop	Toma Apretude. No se suspendió oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	restart	Toma Apretude. Suspendió oxcarbazepina; reinició oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	duplicate	Toma Apretude. Toma oxcarbazepina. oxcarbazepina.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	es	future	Toma Apretude. Se plantea suspender oxcarbazepina, que sigue tomando.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	active	Taking Apretude. Taking oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	stop	Taking Apretude. Stopped oxcarbazepine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	negation	Taking Apretude. No oxcarbazepine.	False	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	negated-stop	Taking Apretude. oxcarbazepine was not discontinued.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	restart	Taking Apretude. Stopped oxcarbazepine; restarted oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	duplicate	Taking Apretude. Taking oxcarbazepine. oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	oxcarbazepine	product-context	en	future	Taking Apretude. Plans to stop oxcarbazepine, still taking oxcarbazepine.	True	cabotegravir			False	True	False		False
+UNASSIGNED	Apretude	phenytoin	product-context	es	active	Toma Apretude. Toma fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	stop	Toma Apretude. Suspendió fenitoína.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	negation	Toma Apretude. No toma fenitoína.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	negated-stop	Toma Apretude. No se suspendió fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	restart	Toma Apretude. Suspendió fenitoína; reinició fenitoína.	True	cabotegravir;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	duplicate	Toma Apretude. Toma fenitoína. fenitoína.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	es	future	Toma Apretude. Se plantea suspender fenitoína, que sigue tomando.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	active	Taking Apretude. Taking phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	stop	Taking Apretude. Stopped phenytoin.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	negation	Taking Apretude. No phenytoin.	False	cabotegravir	phenytoin		True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	negated-stop	Taking Apretude. phenytoin was not discontinued.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	restart	Taking Apretude. Stopped phenytoin; restarted phenytoin.	True	cabotegravir;phenytoin	phenytoin		False	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	duplicate	Taking Apretude. Taking phenytoin. phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenytoin	product-context	en	future	Taking Apretude. Plans to stop phenytoin, still taking phenytoin.	True	cabotegravir;phenytoin			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	active	Toma Apretude. Toma fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	stop	Toma Apretude. Suspendió fenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	negation	Toma Apretude. No toma fenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	negated-stop	Toma Apretude. No se suspendió fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	restart	Toma Apretude. Suspendió fenobarbital; reinició fenobarbital.	True	cabotegravir;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	duplicate	Toma Apretude. Toma fenobarbital. fenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	es	future	Toma Apretude. Se plantea suspender fenobarbital, que sigue tomando.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	active	Taking Apretude. Taking phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	stop	Taking Apretude. Stopped phenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	negation	Taking Apretude. No phenobarbital.	False	cabotegravir	phenobarbital		True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	negated-stop	Taking Apretude. phenobarbital was not discontinued.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	restart	Taking Apretude. Stopped phenobarbital; restarted phenobarbital.	True	cabotegravir;phenobarbital	phenobarbital		False	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	duplicate	Taking Apretude. Taking phenobarbital. phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	phenobarbital	product-context	en	future	Taking Apretude. Plans to stop phenobarbital, still taking phenobarbital.	True	cabotegravir;phenobarbital			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	active	Toma Apretude. Toma dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	stop	Toma Apretude. Suspendió dexametasona.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	negation	Toma Apretude. No toma dexametasona.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	negated-stop	Toma Apretude. No se suspendió dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	restart	Toma Apretude. Suspendió dexametasona; reinició dexametasona.	True	cabotegravir;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	duplicate	Toma Apretude. Toma dexametasona. dexametasona.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	es	future	Toma Apretude. Se plantea suspender dexametasona, que sigue tomando.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	active	Taking Apretude. Taking dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	stop	Taking Apretude. Stopped dexamethasone.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	negation	Taking Apretude. No dexamethasone.	False	cabotegravir	dexamethasone		True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	negated-stop	Taking Apretude. dexamethasone was not discontinued.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	restart	Taking Apretude. Stopped dexamethasone; restarted dexamethasone.	True	cabotegravir;dexamethasone	dexamethasone		False	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	duplicate	Taking Apretude. Taking dexamethasone. dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+UNASSIGNED	Apretude	dexamethasone	product-context	en	future	Taking Apretude. Plans to stop dexamethasone, still taking dexamethasone.	True	cabotegravir;dexamethasone			True	True	False		True
+DDI036	Apretude	hypericum	product-context	es	active	Toma Apretude. Toma hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	es	stop	Toma Apretude. Suspendió hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Apretude	hypericum	product-context	es	negation	Toma Apretude. No toma hipérico.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Apretude	hypericum	product-context	es	negated-stop	Toma Apretude. No se suspendió hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	es	restart	Toma Apretude. Suspendió hipérico; reinició hipérico.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	es	duplicate	Toma Apretude. Toma hipérico. hipérico.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	es	future	Toma Apretude. Se plantea suspender hipérico, que sigue tomando.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	en	active	Taking Apretude. Taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	en	stop	Taking Apretude. Stopped hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Apretude	hypericum	product-context	en	negation	Taking Apretude. No hypericum.	False	cabotegravir	hypericum		True	True	False		True
+DDI036	Apretude	hypericum	product-context	en	negated-stop	Taking Apretude. hypericum was not discontinued.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	en	restart	Taking Apretude. Stopped hypericum; restarted hypericum.	True	cabotegravir;hypericum	hypericum	DDI036	False	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	en	duplicate	Taking Apretude. Taking hypericum. hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
+DDI036	Apretude	hypericum	product-context	en	future	Taking Apretude. Plans to stop hypericum, still taking hypericum.	True	cabotegravir;hypericum		DDI036	True	True	True	CONTRAINDICATED	True
