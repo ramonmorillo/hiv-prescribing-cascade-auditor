@@ -65,7 +65,7 @@ Actual: MODERATE, 2 pares, monitorización genérica; Norvir 4.4/4.5 distingue i
 ## Alcance no aprobado y evidencia
 - Cobicistat–metformina es otra brecha, confirmada por Tybost/Symtuza 4.5 (inhibición MATE1); evaluar separadamente junto a BIC–metformina ya diferida en bloque 4, sin extrapolar DDI003 a todos los INSTI/potenciadores ni cambiar el total de reglas aquí.
 - TSV baseline: 462 casos = 28 existentes × 14 (392/392 alertas, estados y unicidad esperados), 4 ampliaciones × 14 (56/56 estados y unicidad; 40 ausencias de alertas en escenario activo, 16 ausencias correctas de alerta por suspensión/negación) y 1 candidato diferido × 14 (14/14 estados y unicidad; 10 ausencias en activos, 4 correctas por suspensión/negación). El ID DDI003 del candidato diferido es referencia comparativa, no asignación propuesta. 7 escenarios (activo, suspensión, negación, negación de suspensión, reinicio, repetición, intención futura) en ES/EN. No prueba eficacia clínica ni ausencia universal de falsos negativos.
-- Auditoría estricta: 654/654, 59 reglas, 314 pares. CI del PR86 completada con success.
+- Auditoría estricta: 654/654, 59 reglas, 314 pares. npm test: 34 suites, 15 068 comprobaciones, 0 fallos; ALL TEST SUITES PASSED. CI del PR86 completada con success.
 - Casos adicionales ejecutados: Norvir + midazolam IV y oral ambos CI con route null; Norvir + diazepam MODERATE y Tybost + diazepam MODERATE; Norvir + buprenorfina sublingual MAJOR; Symtuza + buprenorfina MAJOR; RTV + oxicodona y Symtuza + tramadol reconocidos sin alerta; COBI + metformina reconocidos sin alerta. Las alertas ausentes para exposiciones suspendidas no verifican ausencia de riesgo residual.
 
 ## Puerta de aprobación y regresión
