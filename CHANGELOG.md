@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — DDI bloque 6 (v1.11.0, 2026-12-28)
+
+- Ocho reglas (DDI004/012/015/018/031/039/041/044) aprobadas tras PR89; 59 activas, 320 pares (+4, −2). Corrección de anticoagulación, hormonas, rifampicina, vía RPV y potenciación ATV. Cabenuva coenvase CAB/RPV IM reconocido; falta cobertura de determinados inductores con CAB/RPV, pendiente de aprobación específica, no apto para declarar validación clínica. Sin ajuste ni sustitución automáticos; revisión independiente pendiente. Véase docs/validation/ddi-block6-implementation-2026-12-28.md.
+
 ## Unreleased — DDI bloque 5 (v1.10.0, 2026-12-28)
 
 - Ocho reglas (DDI005/021/029/032/035/037/051/060) aprobadas tras PR87; 59 activas, 318 pares (+oxicodona y tramadol con RTV/COBI). Midazolam: prioridad máxima condicionada a vía; triazolam y RTV/diazepam CI formal. Salmeterol no recomendado; orientación específica para opioides, corticosteroides y digoxina, sin ajuste ni sustitución automáticos. BIC/COBI-metformina y riesgo residual pendientes. Validación independiente pendiente. Véase docs/validation/ddi-block5-implementation-2026-12-28.md.
