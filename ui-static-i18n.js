@@ -5,6 +5,15 @@
  * persistent chrome. Keeping it DOM-free makes coverage testable in Node. */
 const STATIC_UI_STRINGS = {
   es: {
+    publication_title: "Fundamento científico",
+    publication_date: "Publicado en línea el 1 de diciembre de 2026",
+    publication_findings: "Tras el cribado de 246 artículos, se incluyeron cinco en la revisión (metodología JBI y PRISMA-ScR). La evidencia disponible es limitada y señala especialmente cascadas relacionadas con efectos adversos, toxicidades superpuestas e interacciones farmacológicas.",
+    publication_connection: "Esta revisión constituye uno de los fundamentos científicos de HIV Prescribing Cascade Auditor: justifica un enfoque específico para VIH, trazable y orientado a facilitar la revisión por profesionales.",
+    publication_limit: "La revisión no valida clínicamente el software ni cada regla de la base de conocimiento. Las señales requieren revisión profesional y fuentes farmacológicas específicas.",
+    publication_link: "Leer el artículo original (acceso abierto)",
+    publication_kb: "Fundamento conceptual de la herramienta: revisión de alcance publicada en British Journal of Clinical Pharmacology (2026). No sustituye las fuentes específicas de cada regla.",
+    publication_kb_link: "Consultar la publicación · DOI: 10.1002/bcp.70934",
+
     brand_home_label: 'Inicio — HIV Prescribing Cascade Auditor',
     app_nav_label: 'Secciones de la herramienta',
     nav_home: 'Inicio',
@@ -81,7 +90,7 @@ const STATIC_UI_STRINGS = {
     legal_title: 'Autoría, fundamento científico y aspectos legales',
     legal_content: '<p><strong>Coautores y cotitulares:</strong> Ramón Morillo Verdugo y Cecilia Solís Martín, al 50% cada uno.</p>' +
       '<p><strong>Registro de propiedad intelectual:</strong> 04/2026/2614.</p>' +
-      '<p><strong>Fundamento investigador:</strong> tesis doctoral «Utilidad de la herramienta SANPAT para la prevención de cascadas de prescripción en pacientes VIH mayores».</p>' +
+      '<p><strong>Fundamento investigador:</strong> revisión de alcance publicada (DOI: 10.1002/bcp.70934) y tesis doctoral «Utilidad de la herramienta SANPAT para la prevención de cascadas de prescripción en pacientes VIH mayores».</p>' +
       '<p><strong>Código de aprobación del comité de ética:</strong> SICEIA-2025-002829.</p>' +
       '<p>La herramienta ofrece apoyo a la decisión clínica y no sustituye el juicio del profesional sanitario. Su cualificación y clasificación regulatoria están pendientes de evaluación formal; no dispone de marcado CE.</p>' +
       '<p>El código, diseño, estructura, base de conocimiento y contenidos están protegidos por la normativa de propiedad intelectual. La reutilización o explotación requiere autorización de los titulares.</p>' +
@@ -109,6 +118,15 @@ const STATIC_UI_STRINGS = {
     app_init_error_detail: 'Consulte la consola del navegador para obtener más información.'
   },
   en: {
+    publication_title: "Scientific foundation",
+    publication_date: "Published online 1 December 2026",
+    publication_findings: "After screening 246 articles, five were included in the review (JBI methodology and PRISMA-ScR). The limited evidence particularly highlights cascades related to adverse drug reactions, overlapping toxicities and drug interactions.",
+    publication_connection: "This review is a scientific foundation of HIV Prescribing Cascade Auditor: it supports an HIV-specific, traceable approach designed to facilitate professional medication review.",
+    publication_limit: "The review does not clinically validate the software or individual knowledge-base rules. Signals require professional review and specific pharmacological sources.",
+    publication_link: "Read the original article (open access)",
+    publication_kb: "Conceptual foundation of the tool: a scoping review published in British Journal of Clinical Pharmacology (2026). It does not replace the specific sources for each rule.",
+    publication_kb_link: "Read the publication · DOI: 10.1002/bcp.70934",
+
     brand_home_label: 'Home — HIV Prescribing Cascade Auditor',
     app_nav_label: 'Tool sections',
     nav_home: 'Home',
@@ -185,7 +203,7 @@ const STATIC_UI_STRINGS = {
     legal_title: 'Authorship, scientific basis and legal aspects',
     legal_content: '<p><strong>Coauthors and co-owners:</strong> Ramón Morillo Verdugo and Cecilia Solís Martín, 50% each.</p>' +
       '<p><strong>Intellectual-property registration:</strong> 04/2026/2614.</p>' +
-      '<p><strong>Research basis:</strong> doctoral thesis “Usefulness of the SANPAT tool for preventing prescribing cascades in older people living with HIV”.</p>' +
+      '<p><strong>Research basis:</strong> published scoping review (DOI: 10.1002/bcp.70934) and doctoral thesis “Usefulness of the SANPAT tool for preventing prescribing cascades in older people living with HIV”.</p>' +
       '<p><strong>Research ethics committee approval code:</strong> SICEIA-2025-002829.</p>' +
       '<p>The tool provides clinical decision support and does not replace professional judgement. Regulatory qualification and classification remain subject to formal assessment; the tool does not bear CE marking.</p>' +
       '<p>The code, design, structure, knowledge base and content are protected by intellectual-property law. Reuse or commercial exploitation requires permission from the owners.</p>' +
