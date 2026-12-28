@@ -137,7 +137,7 @@ const UI_STRINGS = {
 
     /* Step 2 */
     drugs_section_label:           'Medicamentos detectados',
-    inactive_drugs_label:          'Medicamentos mencionados pero no activos',
+    inactive_drugs_label:          'Menciones no activas, negadas o históricas',
     no_drugs_title:                'Sin medicamentos identificados.',
     no_drugs_detail:               'La nota puede usar nombres comerciales, abreviaturas o f&aacute;rmacos no incluidos en la KB actual.',
     drugs_detected:                function (n) { return '<strong>' + n + ' medicamento' + (n === 1 ? '' : 's') + ' detectado' + (n === 1 ? '' : 's') + '</strong> en la nota cl&iacute;nica.'; },
@@ -632,7 +632,7 @@ const UI_STRINGS = {
 
     /* Step 2 */
     drugs_section_label:           'Detected medications',
-    inactive_drugs_label:          'Medications mentioned but not active',
+    inactive_drugs_label:          'Inactive, negated or historical mentions',
     no_drugs_title:                'No medications identified.',
     no_drugs_detail:               'The note may use brand names, abbreviations or drugs not included in the current KB.',
     drugs_detected:                function (n) { return '<strong>' + n + ' medication' + (n === 1 ? '' : 's') + ' detected</strong> in the clinical note.'; },
@@ -2054,9 +2054,17 @@ const STEP_CONTENT = {
       if (inactiveRows.length) {
         drugSection += '<details class="disclosure"><summary>' +
           escHtml(tUI('inactive_drugs_label')) + ' (' + inactiveRows.length + ')</summary><ul>' +
-          inactiveRows.map(function (m) { return '<li><strong>' + escHtml(m.normalized_name) + '</strong> — ' +
-            escHtml(m.current_status === 'superseded' ? (currentLanguage === 'en' ? 'superseded by explicit transition' : 'sustituida por transición explícita') : m.status) + (m.condition ? ' (' + escHtml(m.condition) + ')' : '') +
-            ': “' + escHtml(m.evidence_span) + '”</li>'; }).join('') + '</ul></details>';
+          inactiveRows.map(function (m) {
+            var current = (medicationModel.activeMedications || []).some(function (a) {
+              return a.normalized_name === m.normalized_name;
+            });
+            var historical = current && m.temporality === 'historical'
+              ? (currentLanguage === 'en' ? ' — historical mention; ingredient currently active per another mention' : ' — mención histórica; principio activo actual según otra mención')
+              : '';
+            return '<li><strong>' + escHtml(m.normalized_name) + '</strong> — ' +
+              escHtml(m.current_status === 'superseded' ? (currentLanguage === 'en' ? 'superseded by explicit transition' : 'sustituida por transición explícita') : m.status) + escHtml(historical) + (m.condition ? ' (' + escHtml(m.condition) + ')' : '') +
+              ': “' + escHtml(m.evidence_span) + '”</li>';
+          }).join('') + '</ul></details>';
       }
 
       /* ── Combination-brand traceability ──────────────────────────────────
