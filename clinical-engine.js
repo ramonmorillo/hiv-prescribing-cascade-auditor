@@ -2388,6 +2388,10 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
       result.applicability_note_es += ' Considerar exposición reciente y posible persistencia del efecto; no se calcula el periodo residual.';
       result.applicability_note_en += ' Consider recent exposure and possible persistence; the residual period is not calculated.';
     }
+    if (['DDI008', 'DDI028'].indexOf(rule.id) !== -1 && rule.review_proposal) {
+      result.applicability_note_es += ' ' + rule.applicability_note_es;
+      result.applicability_note_en += ' ' + rule.applicability_note_en;
+    }
     if (rule.id === 'DDI061' && rule.review_proposal) {
       result.applicability_note_es += ' ' + rule.applicability_note_es;
       result.applicability_note_en += ' ' + rule.applicability_note_en;
@@ -2435,6 +2439,35 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
           result['severity_label_' + lang] = rule.id === 'DDI045'
             ? (lang === 'es' ? 'Posible contraindicación — verificar producto' : 'Possible contraindication — verify product')
             : (lang === 'es' ? 'Contraindicación condicionada — verificar contexto' : 'Conditional contraindication — verify context');
+        }
+      });
+    }
+    // Block 4: actual pair severity and clinical review priority are separate.
+    // Sildenafil indication and booster regimen are not inferred from free text.
+    if (['DDI002', 'DDI008', 'DDI013'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+      result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
+      var pairRanks = { MAXIMUM: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
+      if (result.active_pair_guidance.length) {
+        result.severity = result.active_pair_guidance.reduce(function (max, g) {
+          return !max || DDI_SEVERITY_RANK[g.severity] > DDI_SEVERITY_RANK[max] ? g.severity : max;
+        }, null);
+        result.alert_priority = result.active_pair_guidance.reduce(function (max, g) {
+          return !max || pairRanks[g.alert_priority] > pairRanks[max] ? g.alert_priority : max;
+        }, null);
+      }
+      result.regulatory_statuses = uniqueStrings(result.active_pair_guidance.map(function (g) { return g.regulatory_status; }));
+      ['es', 'en'].forEach(function (lang) {
+        result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
+          return g.a + ' + ' + g.b.join(', ') + ': ' + g[lang];
+        }).join(' ');
+        if (result.alert_priority === 'MAXIMUM' && result.severity !== 'CONTRAINDICATED') {
+          if (rule.id === 'DDI002') {
+            result['severity_label_' + lang] = lang === 'es' ? 'Contraindicación condicionada a indicación' : 'Contraindication depends on indication';
+            result['applicability_note_' + lang] += lang === 'es' ? ' No equivale a una contraindicación confirmada: verificar indicación y producto.' : ' Not a confirmed contraindication: verify indication and product.';
+          } else if (rule.id === 'DDI013') {
+            result['severity_label_' + lang] = lang === 'es' ? 'Interacción mayor — revisión prioritaria' : 'Major interaction — priority review';
+            result['applicability_note_' + lang] += lang === 'es' ? ' Prioridad máxima por margen terapéutico estrecho, no contraindicación universal.' : ' Maximum priority due to narrow therapeutic index, not a universal contraindication.';
+          }
         }
       });
     }
