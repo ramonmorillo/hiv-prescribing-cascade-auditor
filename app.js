@@ -3344,11 +3344,12 @@ function renderInteractionsSection(views) {
     return '<p class="text-muted">' + tUI('no_interactions') + '</p>' + scopeHtml;
   }
   var contraindicated = views.filter(function (v) { return v.severity === 'CONTRAINDICATED'; }).length;
+  var maximum = views.filter(function (v) { return v.alert_priority === 'MAXIMUM' && v.severity !== 'CONTRAINDICATED'; }).length;
   var row = function (label, value) {
     return value ? '<div class="ddi-card__row"><dt>' + tUI(label) + '</dt><dd>' + escHtml(value) + '</dd></div>' : '';
   };
   var cards = views.map(function (v) {
-    var severityClass = 'ddi-card--' + String(v.severity || 'unknown').toLowerCase();
+    var severityClass = 'ddi-card--' + (v.alert_priority === 'MAXIMUM' ? 'maximum' : String(v.severity || 'unknown').toLowerCase());
     return (
       '<article class="ddi-card ' + severityClass + '" aria-label="' + escHtml(v.severity_label + ': ' + v.drugs_involved.join(' + ')) + '">' +
         '<header class="ddi-card__head">' +
@@ -3365,7 +3366,7 @@ function renderInteractionsSection(views) {
       '</article>'
     );
   }).join('');
-  return '<p class="ddi-summary"><strong>' + tUI('interactions_count', views.length, contraindicated) + '</strong></p>' + cards + scopeHtml;
+  return '<p class="ddi-summary"><strong>' + tUI('interactions_count', views.length, contraindicated) + (maximum ? ' · ' + maximum + (currentLanguage === 'en' ? ' maximum priority (verification required)' : ' de prioridad máxima (requieren verificación)') : '') + '</strong></p>' + cards + scopeHtml;
 }
 
 /* Coverage warning for prescription-like text no medicine resolved

@@ -1,7 +1,7 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Drug-drug interaction watchlist relevant to prescribing cascades in PLHIV",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-28",
   "severity_levels": {
     "CONTRAINDICATED": "Do not use together; risk of severe/fatal adverse event",
     "MAJOR": "Potentially life-threatening or requiring major management change",
@@ -647,8 +647,8 @@
       "mechanism_en": "CYP3A4 inhibition → massive antipsychotic accumulation → risk of cardiac (QT) and neurological toxicity",
       "consequence_es": "Prolongación QT, torsades de pointes, sedación profunda, efectos extrapiramidales graves",
       "consequence_en": "QT prolongation, torsades de pointes, deep sedation, severe extrapyramidal effects",
-      "management_es": "Pimozida/lurasidona contraindicadas. Quetiapina: iniciar a dosis muy bajas (12.5-25mg) con monitorización ECG estricta.",
-      "management_en": "Pimozide/lurasidone contraindicated. Quetiapine: start at very low doses (12.5-25mg) with strict ECG monitoring.",
+      "management_es": "Combinación contraindicada con inhibidores potentes del CYP3A según las fichas técnicas aplicables. Riesgo de toxicidad antipsicótica grave. Revisión farmacéutica y del equipo prescriptor; no iniciar ni ajustar automáticamente.",
+      "management_en": "Combination contraindicated with strong CYP3A inhibitors according to applicable product information. Risk of serious antipsychotic toxicity. Pharmacist and prescribing-team review; do not initiate or adjust automatically.",
       "cascade_relevance_es": "Cascada: ISRS → depresión refractaria → antipsicótico añadido. Riesgo grave con IP/r concomitante.",
       "cascade_relevance_en": "Cascade: SSRI → refractory depression → antipsychotic added. Serious risk with concomitant PI/r.",
       "participants_a": [
@@ -659,6 +659,14 @@
         "quetiapine",
         "pimozide",
         "lurasidone"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/63054/FichaTecnica_63054.html",
+        "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+        "https://cima.aemps.es/cima/dochtml/ft/114913002/FT_114913002.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html"
       ]
     },
     {
@@ -716,13 +724,13 @@
       "drug_a_class": "NNRTI (CYP3A4 inducer)",
       "drug_b": "Voriconazole",
       "drug_b_class": "Azole antifungal (CYP3A4/CYP2C19 substrate and inhibitor)",
-      "severity": "CONTRAINDICATED",
-      "mechanism_es": "EFV induce CYP3A4/CYP2C19 → reducción de niveles de voriconazol hasta un 77%; a su vez voriconazol aumenta EFV",
-      "mechanism_en": "EFV induces CYP3A4/CYP2C19 → voriconazole levels reduced by up to 77%; voriconazole also increases EFV",
-      "consequence_es": "Fallo antifúngico (niveles subóptimos de voriconazol) y toxicidad por EFV (niveles elevados)",
-      "consequence_en": "Antifungal failure (subtherapeutic voriconazole) and EFV toxicity (elevated levels)",
-      "management_es": "Contraindicado con dosis estándar. Si necesario: doblar dosis de voriconazol (200→400mg/12h) y monitorizar EFV.",
-      "management_en": "Contraindicated at standard doses. If necessary: double voriconazole dose (200→400mg/12h) and monitor EFV.",
+      "severity": "MAJOR",
+      "mechanism_es": "Interacción dependiente del NNRTI: ver orientación por par activo.",
+      "mechanism_en": "NNRTI-dependent interaction: see guidance for the active pair.",
+      "consequence_es": "Riesgo de exposición antifúngica insuficiente; ver orientación por par activo.",
+      "consequence_en": "Risk of inadequate antifungal exposure; see guidance for the active pair.",
+      "management_es": "Verificar la pauta completa con el equipo especialista; no ajustar automáticamente.",
+      "management_en": "Verify the full regimen with the specialist team; do not adjust automatically.",
       "cascade_relevance_es": "Micosis invasiva en PVVIH: la interacción EFV-voriconazol puede llevar a fracaso antifúngico.",
       "cascade_relevance_en": "Invasive fungal infection in PLHIV: EFV-voriconazole interaction may lead to antifungal failure.",
       "participants_a": [
@@ -731,6 +739,50 @@
       ],
       "participants_b": [
         "voriconazole"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/90690/FT_90690.html",
+        "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html",
+        "https://www.ema.europa.eu/es/documents/product-information/viramune-epar-product-information_es.pdf"
+      ],
+      "pair_guidance": [
+        {
+          "a": "efavirenz",
+          "b": [
+            "voriconazole"
+          ],
+          "consequence_es": "Posible fracaso antifúngico y toxicidad por efavirenz.",
+          "consequence_en": "Potential antifungal failure and efavirenz toxicity.",
+          "mechanism_es": "Inducción del metabolismo de voriconazol por EFV e inhibición del metabolismo de EFV por voriconazol.",
+          "mechanism_en": "EFV induces voriconazole metabolism and voriconazole inhibits EFV metabolism.",
+          "es": "Contraindicación dependiente de pauta y dosis. La excepción de ficha técnica requiere ajuste coordinado de ambos medicamentos y supervisión especializada. EFV puede reducir la exposición a voriconazol y este aumentar EFV.",
+          "en": "Contraindication depends on regimen and dose. The product-label exception requires coordinated adjustment of both drugs and specialist oversight. EFV may reduce voriconazole exposure and voriconazole increase EFV.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/90690/FT_90690.html"
+          ],
+          "alert_priority": "MAXIMUM",
+          "regulatory_status": "conditional_contraindication"
+        },
+        {
+          "a": "nevirapine",
+          "b": [
+            "voriconazole"
+          ],
+          "consequence_es": "Posible pérdida de eficacia antifúngica; relevancia clínica no establecida.",
+          "consequence_en": "Potential loss of antifungal efficacy; clinical significance not established.",
+          "mechanism_es": "Posible inducción del metabolismo de voriconazol por nevirapina.",
+          "mechanism_en": "Possible induction of voriconazole metabolism by nevirapine.",
+          "es": "Posible reducción de la exposición a voriconazol por inducción; interacción clínica no caracterizada. Revisar eficacia antifúngica, toxicidad y necesidad de monitorización farmacocinética con el equipo especialista. No se ha establecido contraindicación formal en las fuentes revisadas.",
+          "en": "Possible reduction in voriconazole exposure through induction; clinical interaction not characterized. Review antifungal efficacy, toxicity and need for therapeutic drug monitoring with the specialist team. A formal contraindication has not been established in the reviewed sources.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html",
+            "https://www.ema.europa.eu/es/documents/product-information/viramune-epar-product-information_es.pdf"
+          ],
+          "alert_priority": "MAJOR",
+          "regulatory_status": "not_characterized"
+        }
       ]
     },
     {
@@ -1164,12 +1216,12 @@
       "drug_b": "Ibrutinib",
       "drug_b_class": "BTK inhibitor (CYP3A4 substrate)",
       "severity": "MAJOR",
-      "mechanism_es": "Inhibición de CYP3A4 → aumento de ibrutinib (×10 con COBI) → toxicidad grave",
-      "mechanism_en": "CYP3A4 inhibition → ibrutinib increase (×10 with COBI) → severe toxicity",
+      "mechanism_es": "Inhibición de CYP3A4 por ritonavir o cobicistat: aumento potencial de la exposición a ibrutinib y de su toxicidad.",
+      "mechanism_en": "CYP3A4 inhibition by ritonavir or cobicistat: potential increase in ibrutinib exposure and toxicity.",
       "consequence_es": "Hemorragia grave, fibrilación auricular, toxicidad hematológica",
       "consequence_en": "Severe bleeding, atrial fibrillation, hematological toxicity",
-      "management_es": "Reducir dosis de ibrutinib a 140mg/día con inhibidores moderados de CYP3A4. Contraindicado con inhibidores potentes (RTV/COBI).",
-      "management_en": "Reduce ibrutinib dose to 140mg/day with moderate CYP3A4 inhibitors. Contraindicated with potent inhibitors (RTV/COBI).",
+      "management_es": "Evitar la asociación con inhibidores potentes de CYP3A. Si resulta imprescindible, el especialista en hematología debe valorar la modificación o interrupción temporal conforme a la ficha técnica y a la situación clínica.",
+      "management_en": "Avoid coadministration with strong CYP3A inhibitors. If unavoidable, the hematology specialist must assess dose modification or temporary interruption according to product information and clinical context.",
       "cascade_relevance_es": "Linfoma-VIH: ibrutinib es común en LLC/MCL; la interacción con IP/r puede ser grave.",
       "cascade_relevance_en": "Lymphoma-HIV: ibrutinib common in CLL/MCL; interaction with PI/r can be serious.",
       "participants_a": [
@@ -1178,6 +1230,11 @@
       ],
       "participants_b": [
         "ibrutinib"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/114945010/FT_114945010.html"
       ]
     },
     {
@@ -1278,13 +1335,13 @@
       "drug_a_class": "CYP3A4 inhibitor",
       "drug_b": "Dabigatran",
       "drug_b_class": "Direct thrombin inhibitor (P-gp substrate)",
-      "severity": "MODERATE",
-      "mechanism_es": "RTV/COBI inhiben P-gp → aumento de dabigatrán → mayor riesgo hemorrágico",
-      "mechanism_en": "RTV/COBI inhibit P-gp → increased dabigatran → increased bleeding risk",
+      "severity": "MAJOR",
+      "mechanism_es": "Interacción con P-gp dependiente del potenciador y del régimen; puede aumentar la exposición a dabigatrán.",
+      "mechanism_en": "P-gp interaction depends on the booster and regimen; dabigatran exposure may increase.",
       "consequence_es": "Hemorragia mayor (GI, intracraneal)",
       "consequence_en": "Major bleeding (GI, intracranial)",
-      "management_es": "Monitorizar función renal (dabigatrán es principalmente renal). Considerar reducción de dosis. Valorar rivaroxabán/apixabán con precaución.",
-      "management_en": "Monitor renal function (dabigatran primarily renal). Consider dose reduction. Consider rivaroxaban/apixaban with caution.",
+      "management_es": "Riesgo hemorrágico grave. Verificar producto antirretroviral exacto, ficha técnica vigente, indicación, función renal y pauta anticoagulante con el equipo prescriptor. No sustituir ni ajustar automáticamente.",
+      "management_en": "Serious bleeding risk. Verify the exact antiretroviral product, current product information, indication, renal function and anticoagulant regimen with the prescribing team. Do not automatically substitute or adjust therapy.",
       "cascade_relevance_es": "Cascada: FA/TEV → anticoagulación con ACOD → riesgo hemorrágico amplificado por inhibidores P-gp.",
       "cascade_relevance_en": "Cascade: AF/VTE → DOAC anticoagulation → bleeding risk amplified by P-gp inhibitors.",
       "participants_a": [
@@ -1293,6 +1350,69 @@
       ],
       "participants_b": [
         "dabigatran"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/81",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/114967001/FT_114967001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+        "https://www.ema.europa.eu/es/documents/product-information/rezolsta-epar-product-information_es.pdf#page=12",
+        "https://www.ema.europa.eu/es/documents/product-information/symtuza-epar-product-information_es.pdf#page=11",
+        "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+        "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48",
+        "https://www.ema.europa.eu/es/documents/product-information/tybost-epar-product-information_es.pdf#page=13",
+        "https://www.ema.europa.eu/es/documents/product-information/evotaz-epar-product-information_es.pdf#page=4",
+        "https://www.ema.europa.eu/es/documents/product-information/genvoya-epar-product-information_es.pdf#page=19",
+        "https://www.ema.europa.eu/en/documents/product-information/stribild-epar-product-information_en.pdf#page=18"
+      ],
+      "pair_guidance": [
+        {
+          "a": "ritonavir",
+          "b": [
+            "dabigatran"
+          ],
+          "es": "Pradaxa no recomienda el uso concomitante con inhibidores de proteasa como ritonavir; verificar producto y ficha específica, incluido darunavir/ritonavir.",
+          "en": "Pradaxa does not recommend concomitant use with protease inhibitors such as ritonavir; verify the specific product and label, including darunavir/ritonavir.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+            "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+            "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48"
+          ],
+          "alert_priority": "MAJOR",
+          "regulatory_status": "not_recommended"
+        },
+        {
+          "a": "cobicistat",
+          "b": [
+            "dabigatran"
+          ],
+          "es": "Posible contraindicación: verificar el producto activo. Tybost, Evotaz, Genvoya y Stribild: contraindicación en sus fichas. Symtuza: manejo condicionado por especialista. Rezolsta: discrepancia EMA/CIMA; revisión farmacéutica prioritaria de la ficha vigente. No interpretar la alerta como autorización de coadministración. El motor no confirma identidad comercial ni contexto.",
+          "en": "Possible contraindication: verify the active product. Tybost, Evotaz, Genvoya and Stribild: contraindication in their product information. Symtuza: specialist-directed conditional management. Rezolsta: EMA/CIMA discrepancy; priority pharmacist review of current product information. Do not interpret this alert as authorization for coadministration. The engine does not confirm product identity or context.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/1151025001/FT_1151025001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/113830001/FT_113830001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/114967001/FT_114967001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/1171225001/FT_1171225001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/08442011/FT_08442011.html",
+            "https://www.ema.europa.eu/es/documents/product-information/rezolsta-epar-product-information_es.pdf#page=12",
+            "https://www.ema.europa.eu/es/documents/product-information/symtuza-epar-product-information_es.pdf#page=11",
+            "https://www.ema.europa.eu/en/documents/procedural-steps-after/rezolsta-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf#page=5",
+            "https://www.ema.europa.eu/es/documents/product-information/pradaxa-epar-product-information_es.pdf#page=48",
+            "https://www.ema.europa.eu/es/documents/product-information/tybost-epar-product-information_es.pdf#page=13",
+            "https://www.ema.europa.eu/es/documents/product-information/evotaz-epar-product-information_es.pdf#page=4",
+            "https://www.ema.europa.eu/es/documents/product-information/genvoya-epar-product-information_es.pdf#page=19",
+            "https://www.ema.europa.eu/en/documents/product-information/stribild-epar-product-information_en.pdf#page=18"
+          ],
+          "alert_priority": "MAXIMUM",
+          "regulatory_status": "product_dependent_or_source_conflict"
+        }
       ]
     },
     {
@@ -1306,10 +1426,10 @@
       "mechanism_en": "CYP3A4 and P-gp inhibition → increased rivaroxaban/apixaban → increased bleeding risk",
       "consequence_es": "Hemorragia mayor: GI, intracraneal, retroperitoneal",
       "consequence_en": "Major bleeding: GI, intracranial, retroperitoneal",
-      "management_es": "Contraindicado rivaroxabán con IP/r. Apixabán: usar con precaución extrema o contraindicado según ficha técnica. Preferir warfarina o cambiar ARV.",
-      "management_en": "Rivaroxaban contraindicated with PI/r. Apixaban: use with extreme caution or contraindicated per label. Prefer warfarin or switch ARV.",
+      "management_es": "Coadministración no recomendada con inhibidores potentes de CYP3A4/P-gp por riesgo hemorrágico. Revisión individualizada de indicación, función renal, riesgo hemorrágico y opciones terapéuticas junto con el equipo prescriptor; sin sustitución ni ajuste automático.",
+      "management_en": "Coadministration with strong CYP3A4/P-gp inhibitors is not recommended due to bleeding risk. Individually review indication, renal function, bleeding risk and therapeutic options with the prescribing team; no automatic substitution or dose adjustment.",
       "cascade_relevance_es": "Cascada: FA/ETV → ACOD → riesgo hemorrágico crítico con inhibidores potentes de CYP3A4/P-gp.",
-      "cascade_relevance_en": "Cascade: AF/stroke → DOAC → critical bleeding risk with potent CYP3A4/P-gp inhibitors.",
+      "cascade_relevance_en": "Cascade: AF/VTE → DOAC → critical bleeding risk with strong CYP3A4/P-gp inhibitors.",
       "participants_a": [
         "ritonavir",
         "cobicistat"
@@ -1317,6 +1437,13 @@
       "participants_b": [
         "rivaroxaban",
         "apixaban"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/08472007/FT_08472007.html",
+        "https://cima.aemps.es/cima/dochtml/ft/111691014/",
+        "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
       ]
     },
     {
@@ -1375,8 +1502,8 @@
       "mechanism_en": "CYP3A4 inhibition → ergot alkaloid accumulation → extreme peripheral vasoconstriction",
       "consequence_es": "Ergotismo: isquemia de extremidades, gangrena, convulsiones",
       "consequence_en": "Ergotism: limb ischemia, gangrene, seizures",
-      "management_es": "Contraindicado. Usar triptanes (con precaución) para la migraña en lugar de ergóticos.",
-      "management_en": "Contraindicated. Use triptans (with caution) for migraine instead of ergot derivatives.",
+      "management_es": "Combinación contraindicada por riesgo de ergotismo e isquemia grave. Revisar el tratamiento de la migraña con el equipo prescriptor y verificar las interacciones de cada alternativa específica.",
+      "management_en": "Combination contraindicated due to risk of ergotism and severe ischemia. Review migraine therapy with the prescribing team and verify interactions for each specific alternative.",
       "cascade_relevance_es": "Cascada: migraña → ergótico prescrito → ergotismo con IP/r.",
       "cascade_relevance_en": "Cascade: migraine → ergot prescribed → ergotism with PI/r.",
       "participants_a": [
@@ -1386,6 +1513,13 @@
       "participants_b": [
         "ergotamine",
         "dihydroergotamine"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+        "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+        "https://cima.aemps.es/cima/pdfs/es/ft/83611/83611_ft.pdf"
       ]
     },
     {
@@ -1463,15 +1597,15 @@
       "id": "DDI053",
       "drug_a": "Tenofovir alafenamide (TAF)",
       "drug_a_class": "NRTI (prodrug, P-gp/BCRP substrate)",
-      "drug_b": "P-gp inducers: Rifampicin / Carbamazepine / St. John's Wort",
+      "drug_b": "P-gp inducers: Rifampicin / Carbamazepine / St. John's Wort / Rifabutin / Phenobarbital / Phenytoin",
       "drug_b_class": "P-gp/CYP3A4 inducer",
       "severity": "MAJOR",
       "mechanism_es": "Los inductores de P-gp reducen la absorción/biodisponibilidad de TAF → niveles intracelulares de TFV-DP subóptimos",
       "mechanism_en": "P-gp inducers reduce TAF absorption/bioavailability → suboptimal intracellular TFV-DP levels",
-      "consequence_es": "Fracaso virológico potencial; efecto menor que con TDF, pero la interacción existe",
-      "consequence_en": "Potential virological failure; lesser effect than with TDF, but interaction exists",
-      "management_es": "Evitar inductores potentes de P-gp con TAF. Si rifampicina requerida, cambiar TDF a TDF (paradójicamente mejor opción) o TAF+DTG con dosis ajustada.",
-      "management_en": "Avoid potent P-gp inducers with TAF. If rifampicin required, switch to TDF (paradoxically better) or TAF+DTG with adjusted dose.",
+      "consequence_es": "Posible pérdida de eficacia antiviral.",
+      "consequence_en": "Potential loss of antiviral efficacy.",
+      "management_es": "Evitar la coadministración de TAF con los inductores identificados por riesgo de reducción de exposición y pérdida de eficacia antiviral. Revisar régimen completo, indicación y alternativas con el equipo especialista; no cambiar el régimen automáticamente.",
+      "management_en": "Avoid coadministration of TAF with the identified inducers due to reduced exposure and potential loss of antiviral efficacy. Review the full regimen, indication and alternatives with the specialist team; do not automatically change the regimen.",
       "cascade_relevance_es": "TAF, aunque tiene menor nefrotoxicidad que TDF, también tiene interacciones farmacocinéticas relevantes.",
       "cascade_relevance_en": "TAF, though less nephrotoxic than TDF, also has relevant pharmacokinetic interactions.",
       "participants_a": [
@@ -1480,7 +1614,17 @@
       "participants_b": [
         "rifampicin",
         "carbamazepine",
-        "hypericum"
+        "hypericum",
+        "rifabutin",
+        "phenobarbital",
+        "phenytoin"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/1161099001/FT_1161099001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1161154001/FT_1161154001.html"
       ]
     },
     {
@@ -1539,13 +1683,13 @@
       "drug_a_class": "CYP3A4 inhibitor",
       "drug_b": "Venetoclax",
       "drug_b_class": "BCL-2 inhibitor (CYP3A4 substrate)",
-      "severity": "CONTRAINDICATED",
-      "mechanism_es": "Inhibición de CYP3A4 → aumento masivo de venetoclax (×6) → síndrome de lisis tumoral severo",
-      "mechanism_en": "CYP3A4 inhibition → massive venetoclax increase (×6) → severe tumor lysis syndrome",
+      "severity": "MAJOR",
+      "mechanism_es": "Inhibición de CYP3A4: aumento de exposición a venetoclax y riesgo de toxicidad grave.",
+      "mechanism_en": "CYP3A4 inhibition: increased venetoclax exposure and risk of severe toxicity.",
       "consequence_es": "Síndrome de lisis tumoral, insuficiencia renal aguda, hipercaliemia, muerte",
       "consequence_en": "Tumor lysis syndrome, acute renal failure, hyperkalemia, death",
-      "management_es": "Contraindicado durante la fase de inicio de venetoclax. Si necesario, cambiar TAR a régimen sin IP/r/COBI.",
-      "management_en": "Contraindicated during venetoclax ramp-up phase. If necessary, switch ART to non-PI/r/COBI regimen.",
+      "management_es": "Riesgo de toxicidad grave y síndrome de lisis tumoral. Contraindicado con inhibidores potentes durante inicio/escalado de LLC. En otros contextos la ficha contempla manejo específico por hematología. Verificar indicación, fase y pauta; no ajustar automáticamente.",
+      "management_en": "Risk of serious toxicity and tumor lysis syndrome. Contraindicated with strong inhibitors during CLL initiation/ramp-up. Other contexts have hematology-directed management in the product information. Verify indication, phase and regimen; do not adjust automatically.",
       "cascade_relevance_es": "VIH-oncología: LLC tratada con venetoclax y TAR con IP/r es una combinación de alto riesgo.",
       "cascade_relevance_en": "HIV-oncology: CLL treated with venetoclax and PI/r-based ART is a high-risk combination.",
       "participants_a": [
@@ -1554,6 +1698,39 @@
       ],
       "participants_b": [
         "venetoclax"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/80",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+      ],
+      "pair_guidance": [
+        {
+          "a": "ritonavir",
+          "b": [
+            "venetoclax"
+          ],
+          "es": "Contraindicación condicionada a indicación/fase. El motor no confirma LLC/LMA ni inicio/escalado/mantenimiento.",
+          "en": "Contraindication depends on indication/phase. The engine does not confirm CLL/AML or initiation/ramp-up/maintenance.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+          ],
+          "alert_priority": "MAXIMUM",
+          "regulatory_status": "conditional_contraindication"
+        },
+        {
+          "a": "cobicistat",
+          "b": [
+            "venetoclax"
+          ],
+          "es": "Contraindicación condicionada a indicación/fase. El motor no confirma LLC/LMA ni inicio/escalado/mantenimiento.",
+          "en": "Contraindication depends on indication/phase. The engine does not confirm CLL/AML or initiation/ramp-up/maintenance.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/161138002/FT_161138002.html"
+          ],
+          "alert_priority": "MAXIMUM",
+          "regulatory_status": "conditional_contraindication"
+        }
       ]
     },
     {

@@ -2399,9 +2399,40 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
           : 'MAJOR severity: review priority, not a contraindication for all pairs. Conditional guidance; patient context has not been verified. Independent clinical validation is pending.';
       });
     }
+    // Block 2: severity and triage priority are distinct. Do not infer a
+    // verified product, indication, dose or treatment phase from free text or
+    // from an ingredient-level reviewed medication list. Keep the highest
+    // priority when the formal contraindication depends on missing context.
+    if (['DDI022', 'DDI045', 'DDI056'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+      result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
+      result.alert_priority = (!result.active_pair_guidance.length || result.active_pair_guidance.some(function (g) { return g.alert_priority === 'MAXIMUM'; })) ? 'MAXIMUM' : 'MAJOR';
+      result.regulatory_statuses = uniqueStrings(result.active_pair_guidance.map(function (g) { return g.regulatory_status; }));
+      ['es', 'en'].forEach(function (lang) {
+        result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
+          return g.a + ' + ' + g.b.join(', ') + ': ' + g[lang];
+        }).join(' ');
+        if (rule.id === 'DDI022') {
+          ['mechanism', 'consequence'].forEach(function (field) {
+            var key = field + '_' + lang;
+            result[key] = result.active_pair_guidance.map(function (g) {
+              return g.a + ' + ' + g.b.join(', ') + ': ' + g[key];
+            }).join(' ') || rule[key];
+          });
+        }
+        if (result.alert_priority === 'MAXIMUM') {
+          result['applicability_note_' + lang] = lang === 'es'
+            ? 'Prioridad máxima: estatus regulatorio dependiente del contexto o de la ficha. No equivale a una contraindicación confirmada para este paciente. Revisión farmacéutica imprescindible; validación clínica independiente pendiente.'
+            : 'Maximum priority: regulatory status depends on context or product information. This is not a confirmed contraindication for this patient. Pharmacist review required; independent clinical validation pending.';
+          result['severity_label_' + lang] = rule.id === 'DDI045'
+            ? (lang === 'es' ? 'Posible contraindicación — verificar producto' : 'Possible contraindication — verify product')
+            : (lang === 'es' ? 'Contraindicación condicionada — verificar contexto' : 'Conditional contraindication — verify context');
+        }
+      });
+    }
     return result;
   }).sort(function (x, y) {
-    return (DDI_SEVERITY_RANK[y.severity] || 0) - (DDI_SEVERITY_RANK[x.severity] || 0);
+    var rank = function (r) { return r.alert_priority === 'MAXIMUM' ? 4 : (DDI_SEVERITY_RANK[r.severity] || 0); };
+    return rank(y) - rank(x);
   });
 }
 
