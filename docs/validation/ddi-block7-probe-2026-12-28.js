@@ -1,0 +1,26 @@
+const {CE,loadKB}=require('../../tests/helpers');
+const kb=loadKB(), selected=['DDI024','DDI027','DDI030','DDI033','DDI036','DDI038','DDI042','DDI047'];
+const es={nevirapine:'nevirapina',rifampicin:'rifampicina',methadone:'metadona',clarithromycin:'claritromicina',amlodipine:'amlodipino',felodipine:'felodipino',nifedipine:'nifedipino',lamotrigine:'lamotrigina',hypericum:'hipérico',rilpivirine:'rilpivirina',etravirine:'etravirina',irinotecan:'irinotecán',itraconazole:'itraconazol',ketoconazole:'ketoconazol',voriconazole:'voriconazol',dofetilide:'dofetilida',diltiazem:'diltiazem',verapamil:'verapamilo',nicardipine:'nicardipino',rifabutin:'rifabutina',rifapentine:'rifapentina',carbamazepine:'carbamazepina',oxcarbazepine:'oxcarbazepina',phenytoin:'fenitoína',phenobarbital:'fenobarbital',dexamethasone:'dexametasona'};
+const pairs=kb.ddiWatchlist.interactions.filter(r=>selected.includes(r.id)).flatMap(r=>r.participants_a.flatMap(a=>r.participants_b.filter(b=>!(r.excluded_pairs||[]).some(([p,q])=>a===p&&b===q)).map(b=>[r.id,a,b,'existing'])));
+for(const a of ['ritonavir','cobicistat'])for(const b of ['verapamil','diltiazem','nicardipine'])pairs.push(['DDI030',a,b,'proposed']);
+pairs.push(['DDI047','bictegravir','dofetilide','proposed']);
+const bool=x=>x?'True':'False';let counts={};let fail=[];
+console.log('id\ta\tb\tscope\tlang\tscenario\tnote\texpected_if_covered\tactive\tinactive\tids\tstrict_disjoint\tunique\tactual_alert\tactual_severity\tcurrent_state_correct');
+for(const [id,a,b,scope] of pairs)for(const l of ['es','en']){
+ const A=l==='es'?(es[a]||a):a,B=l==='es'?(es[b]||b):b;
+ const scenarios=l==='es'?[['active',`Toma ${A}. Toma ${B}.`,true],['stop',`Toma ${A}. Suspendió ${B}.`,false],['negation',`Toma ${A}. No toma ${B}.`,false],['negated-stop',`Toma ${A}. No se suspendió ${B}.`,true],['restart',`Toma ${A}. Suspendió ${B}; reinició ${B}.`,true],['duplicate',`Toma ${A}. Toma ${B}. ${B}.`,true],['future',`Toma ${A}. Se plantea suspender ${B}, que sigue tomando.`,true]]:[['active',`Taking ${A}. Taking ${B}.`,true],['stop',`Taking ${A}. Stopped ${B}.`,false],['negation',`Taking ${A}. No ${B}.`,false],['negated-stop',`Taking ${A}. ${B} was not discontinued.`,true],['restart',`Taking ${A}. Stopped ${B}; restarted ${B}.`,true],['duplicate',`Taking ${A}. Taking ${B}. ${B}.`,true],['future',`Taking ${A}. Plans to stop ${B}, still taking ${B}.`,true]];
+ for(const [s,n,on] of scenarios){let m=CE.buildCaseModel(n,kb,{lang:l}),ac=m.activeMedications.map(x=>x.normalized_name),ina=m.inactiveOrNegatedMedications.map(x=>x.normalized_name),ids=m.currentInteractions.map(x=>x.id),got=ids.includes(id),rec=ac.includes(a)&&(on?ac.includes(b)&&!ina.includes(b):ina.includes(b)&&!ac.includes(b)),uni=new Set(ids).size===ids.length&&new Set(ac).size===ac.length;
+ const state=ac.includes(a)&&(on?ac.includes(b):ina.includes(b)&&!ac.includes(b));
+ console.log([id,a,b,scope,l,s,n,bool(on),ac.join(';'),ina.join(';'),ids.join(';'),bool(rec),bool(uni),bool(got),m.currentInteractions.find(x=>x.id===id)?.severity||'',bool(state)].join('\t'));
+ let k=scope;counts[k]??={n:0,rec:0,unique:0,correct:0,currentState:0};let c=counts[k];c.n++;c.rec+=rec;c.currentState+=state;c.unique+=uni;c.correct+=got===on;if(!state||!uni||(scope==='existing'&&got!==on))fail.push([id,l,s,n,ac,ina,ids]);
+ }
+}
+console.error(JSON.stringify({counts,fail},null,2));
+
+for(const product of ['Cabenuva','Rekambys','Edurant','Vocabria','Apretude'])for(const b of ['rifampicin','rifabutin','rifapentine','carbamazepine','oxcarbazepine','phenytoin','phenobarbital','dexamethasone','hypericum'])for(const l of ['es','en']){
+ const B=l==='es'?(es[b]||b):b;
+ const scenarios=l==='es'?[['active',`Toma ${product}. Toma ${B}.`,true],['stop',`Toma ${product}. Suspendió ${B}.`,false],['negation',`Toma ${product}. No toma ${B}.`,false],['negated-stop',`Toma ${product}. No se suspendió ${B}.`,true],['restart',`Toma ${product}. Suspendió ${B}; reinició ${B}.`,true],['duplicate',`Toma ${product}. Toma ${B}. ${B}.`,true],['future',`Toma ${product}. Se plantea suspender ${B}, que sigue tomando.`,true]]:[['active',`Taking ${product}. Taking ${B}.`,true],['stop',`Taking ${product}. Stopped ${B}.`,false],['negation',`Taking ${product}. No ${B}.`,false],['negated-stop',`Taking ${product}. ${B} was not discontinued.`,true],['restart',`Taking ${product}. Stopped ${B}; restarted ${B}.`,true],['duplicate',`Taking ${product}. Taking ${B}. ${B}.`,true],['future',`Taking ${product}. Plans to stop ${B}, still taking ${B}.`,true]];
+ for(const [s,n,on] of scenarios){const m=CE.buildCaseModel(n,kb,{lang:l}),ac=m.activeMedications.map(x=>x.normalized_name),ina=m.inactiveOrNegatedMedications.map(x=>x.normalized_name),ids=m.currentInteractions.map(x=>x.id),arvs=product==='Cabenuva'?['cabotegravir','rilpivirine']:['Rekambys','Edurant'].includes(product)?['rilpivirine']:['cabotegravir'],state=arvs.every(x=>ac.includes(x))&&(on?ac.includes(b):ina.includes(b)&&!ac.includes(b)),rec=state&&(!on||!ina.includes(b)),uni=new Set(ids).size===ids.length&&new Set(ac).size===ac.length;
+ console.log([b==='hypericum'?'DDI036':'UNASSIGNED',product,b,'product-context',l,s,n,bool(on),ac.join(';'),ina.join(';'),ids.join(';'),bool(rec),bool(uni),bool(ids.length>0),m.currentInteractions.map(x=>x.severity).join(';'),bool(state)].join('\t'));
+ }
+}
