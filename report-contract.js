@@ -64,6 +64,7 @@
     if (Array.isArray(rule.active_pair_guidance)) view.active_pair_guidance = rule.active_pair_guidance.map(function (g) {
       var pair = { a: g.a, b: list(g.b), guidance: en ? g.en : g.es, sources: list(g.sources) };
       if (g.alert_priority) pair.alert_priority = g.alert_priority;
+      if (g.severity) pair.severity = g.severity;
       if (g.regulatory_status) pair.regulatory_status = g.regulatory_status;
       if (g.mechanism_es) pair.mechanism = en ? g.mechanism_en : g.mechanism_es;
       if (g.consequence_es) pair.consequence = en ? g.consequence_en : g.consequence_es;
