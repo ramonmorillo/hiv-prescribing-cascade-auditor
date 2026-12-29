@@ -2521,6 +2521,2431 @@ var TEXT_OVERRIDES = {
   }
 };
 
+// Phase 9A: approved conservative review of existing pairs only.
+Object.assign(TEXT_OVERRIDES, {
+  "DDI024": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+      "https://cima.aemps.es/cima/dochtml/ft/78456/FT_78456.html",
+      "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "methadone"
+        ],
+        "es": "Revisar síntomas de abstinencia, pauta y cambios de inducción; al retirar el inductor puede aumentar la exposición. No ajustar automáticamente. La ficha de EFV contraindica coadministrar metadona por riesgo QT; revisión máxima. Confirmar ficha del producto exacto.",
+        "en": "Review withdrawal symptoms, regimen and induction changes; exposure may increase after inducer withdrawal. Do not automatically adjust. EFV labeling contraindicates methadone coadministration because of QT risk; maximum-priority review. Verify exact product information.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/78456/FT_78456.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción metabólica puede reducir exposición a metadona. Riesgo QT concomitante.",
+        "mechanism_en": "Metabolic induction may reduce methadone exposure. Concomitant QT risk.",
+        "consequence_es": "Abstinencia; exposición puede aumentar tras retirada. Riesgo arrítmico.",
+        "consequence_en": "Withdrawal; exposure may increase after withdrawal of inducer. Arrhythmia risk."
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "methadone"
+        ],
+        "es": "Revisar síntomas de abstinencia, pauta y cambios de inducción; al retirar el inductor puede aumentar la exposición. No ajustar automáticamente.",
+        "en": "Review withdrawal symptoms, regimen and induction changes; exposure may increase after inducer withdrawal. Do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html",
+          "https://cima.aemps.es/cima/dochtml/ft/78456/FT_78456.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción metabólica puede reducir exposición a metadona.",
+        "mechanism_en": "Metabolic induction may reduce methadone exposure.",
+        "consequence_es": "Abstinencia; exposición puede aumentar tras retirada.",
+        "consequence_en": "Withdrawal; exposure may increase after withdrawal of inducer."
+      },
+      {
+        "a": "rifampicin",
+        "b": [
+          "methadone"
+        ],
+        "es": "Revisar síntomas de abstinencia, pauta y cambios de inducción; al retirar el inductor puede aumentar la exposición. No ajustar automáticamente.",
+        "en": "Review withdrawal symptoms, regimen and induction changes; exposure may increase after inducer withdrawal. Do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/78456/FT_78456.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción metabólica puede reducir exposición a metadona.",
+        "mechanism_en": "Metabolic induction may reduce methadone exposure.",
+        "consequence_es": "Abstinencia; exposición puede aumentar tras retirada.",
+        "consequence_en": "Withdrawal; exposure may increase after withdrawal of inducer."
+      }
+    ],
+    "drug_a": "Efavirenz / Nevirapine / Rifampicin"
+  },
+  "DDI027": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "clarithromycin"
+        ],
+        "es": "Revisar aclaramiento de creatinina, dosis, QT y antirretroviral asociado; valorar alternativas con prescriptor.",
+        "en": "Review creatinine clearance, dose, QT and associated antiretroviral; discuss alternatives with prescriber.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Aumento de AUC de claritromicina del 77% documentado con RTV.",
+        "mechanism_en": "Clarithromycin AUC increased by 77% with RTV.",
+        "consequence_es": "Posible toxicidad por claritromicina, incluido riesgo QT.",
+        "consequence_en": "Possible clarithromycin toxicity, including QT risk."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "clarithromycin"
+        ],
+        "es": "Revisar aclaramiento de creatinina, dosis, QT y antirretroviral asociado; valorar alternativas con prescriptor.",
+        "en": "Review creatinine clearance, dose, QT and associated antiretroviral; discuss alternatives with prescriber.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible aumento de exposición de claritromicina con COBI; interacción prevista.",
+        "mechanism_en": "Predicted increase in clarithromycin exposure with COBI.",
+        "consequence_es": "Posible toxicidad por claritromicina, incluido riesgo QT.",
+        "consequence_en": "Possible clarithromycin toxicity, including QT risk."
+      }
+    ]
+  },
+  "DDI030": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "amlodipine",
+          "felodipine",
+          "nifedipine"
+        ],
+        "es": "Confirmar vía y pauta; revisar tensión arterial, edema y tolerabilidad.",
+        "en": "Verify route and regimen; review blood pressure, edema and tolerability.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Inhibición de CYP3A: posible aumento de exposición al antagonista del calcio.",
+        "mechanism_en": "CYP3A inhibition may increase calcium-channel blocker exposure.",
+        "consequence_es": "Hipotensión, edema o mareos.",
+        "consequence_en": "Hypotension, edema or dizziness."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "amlodipine",
+          "felodipine",
+          "nifedipine"
+        ],
+        "es": "Confirmar vía y pauta; revisar tensión arterial, edema y tolerabilidad.",
+        "en": "Verify route and regimen; review blood pressure, edema and tolerability.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Inhibición de CYP3A: posible aumento de exposición al antagonista del calcio.",
+        "mechanism_en": "CYP3A inhibition may increase calcium-channel blocker exposure.",
+        "consequence_es": "Hipotensión, edema o mareos.",
+        "consequence_en": "Hypotension, edema or dizziness."
+      }
+    ]
+  },
+  "DDI033": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+    ],
+    "pair_guidance": [
+      {
+        "a": "lopinavir",
+        "b": [
+          "lamotrigine"
+        ],
+        "es": "Revisar niveles y respuesta clínica antes y durante cambios de pauta (ficha Kaletra: dos semanas tras inicio o retirada); no ajustar automáticamente.",
+        "en": "Review levels and clinical response before and during regimen changes (Kaletra labeling: two weeks after initiation or withdrawal); do not automatically adjust.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "LPV/r induce glucuronidación de lamotrigina; AUC disminuye aproximadamente 50%.",
+        "mechanism_en": "LPV/r induces lamotrigine glucuronidation; AUC decreases approximately 50%.",
+        "consequence_es": "Posible pérdida de eficacia al iniciar LPV/r; exposición puede aumentar tras retirarlo.",
+        "consequence_en": "Possible reduced efficacy at LPV/r initiation; exposure may increase after withdrawal."
+      }
+    ],
+    "drug_a_class": "Boosted protease inhibitor (UGT induction)"
+  },
+  "DDI036": {
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
+      "https://www.ema.europa.eu/en/documents/product-information/reyataz-epar-product-information_en.pdf",
+      "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+      "https://clinicalinfo.hiv.gov/sites/clinicalinfo/files/guidelines/archive/adult-adolescent-arv-drug-drug-interactions-2024-09-12.pdf#page=87",
+      "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+      "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181332001/FT_1181332001.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7"
+    ],
+    "pair_guidance": [
+      {
+        "a": "darunavir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "atazanavir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/reyataz-epar-product-information_en.pdf"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "dolutegravir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Tivicay contempla ajuste de pauta según contexto y resistencias; NIH aconseja evitar. Verificar régimen y revisar con especialista, sin ajuste automático.",
+        "en": "Tivicay labeling allows regimen adjustment depending on context and resistance; NIH advises avoidance. Verify regimen and review with specialist; do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+          "https://clinicalinfo.hiv.gov/sites/clinicalinfo/files/guidelines/archive/adult-adolescent-arv-drug-drug-interactions-2024-09-12.pdf#page=87"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción de UGT1A1/CYP3A puede reducir exposición.",
+        "mechanism_en": "UGT1A1/CYP3A induction may reduce exposure.",
+        "consequence_es": "Riesgo de pérdida de eficacia; no CI universal.",
+        "consequence_en": "Risk of reduced efficacy; not universally contraindicated."
+      },
+      {
+        "a": "raltegravir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Las fichas Isentress 400 y 600 mg permiten dosis habitual con hipérico; no es contraindicación. Revisar resto del régimen y confirmar producto. Alerta contextual conservada provisionalmente.",
+        "en": "Isentress 400 and 600 mg labeling allows usual dosing with St John’s wort; not contraindicated. Review remaining regimen and verify product. Contextual alert provisionally retained.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/07436001/FT_07436001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/107436006/FT_107436006.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "No se ha establecido reducción clínicamente relevante de raltegravir en estas fichas.",
+        "mechanism_en": "Clinically relevant raltegravir reduction is not established by these labels.",
+        "consequence_es": "Revisión contextual; no inferir fracaso ni seguridad del régimen completo.",
+        "consequence_en": "Contextual review; do not infer failure or safety of the full regimen."
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "elvitegravir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1151061001/FT_1151061001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "cabotegravir",
+        "b": [
+          "hypericum"
+        ],
+        "es": "NIH aconseja no coadministrar CAB e hipérico; no atribuir contraindicación formal AEMPS a CAB aislado. Si RPV activa, su pareja sí es CI. Verificar producto e indicación.",
+        "en": "NIH advises against CAB with St John’s wort; do not attribute an AEMPS formal contraindication to CAB alone. If RPV is active its pair is contraindicated. Verify product and indication.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+          "https://clinicalinfo.hiv.gov/sites/clinicalinfo/files/guidelines/archive/adult-adolescent-arv-drug-drug-interactions-2024-09-12.pdf#page=87",
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Posible inducción y reducción de exposición a CAB.",
+        "mechanism_en": "Possible induction and reduced CAB exposure.",
+        "consequence_es": "Posible pérdida de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "rilpivirine",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "doravirine",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Contraindicación según ficha del producto. Verificar régimen completo y persistencia de inducción tras retirada; no suspender TAR automáticamente.",
+        "en": "Contraindicated per product information. Verify full regimen and persistent induction after withdrawal; do not automatically stop ART.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181332001/FT_1181332001.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción puede reducir exposición al antirretroviral.",
+        "mechanism_en": "Induction may reduce antiretroviral exposure.",
+        "consequence_es": "Riesgo de fracaso virológico y resistencias.",
+        "consequence_en": "Virological failure and resistance risk."
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "hypericum"
+        ],
+        "es": "Evidencia específica pendiente de adjudicación; revisión prioritaria, no asumir contraindicación formal ni ausencia de riesgo.",
+        "en": "Specific evidence pending adjudication; priority review, do not assume formal contraindication or absence of risk.",
+        "sources": [
+          "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7",
+          "https://clinicalinfo.hiv.gov/sites/clinicalinfo/files/guidelines/archive/adult-adolescent-arv-drug-drug-interactions-2024-09-12.pdf#page=87"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción metabólica plausible; magnitud incierta.",
+        "mechanism_en": "Plausible metabolic induction; magnitude uncertain.",
+        "consequence_es": "Posible pérdida de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      }
+    ],
+    "drug_a": "Selected antiretrovirals (pair-specific; verify full regimen)"
+  },
+  "DDI038": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/03267006/FT_03267006.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "atazanavir",
+        "b": [
+          "irinotecan"
+        ],
+        "es": "Revisión prioritaria conjunta VIH-oncología y vigilancia estrecha si se coadministra según Reyataz; confirmar formulación y ficha del irinotecán.",
+        "en": "Priority joint HIV-oncology review and close monitoring if coadministered per Reyataz; verify irinotecan formulation and labeling.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/03267006/FT_03267006.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición UGT puede reducir metabolismo del SN-38.",
+        "mechanism_en": "UGT inhibition may reduce SN-38 metabolism.",
+        "consequence_es": "Posible incremento de toxicidad hematológica y gastrointestinal.",
+        "consequence_en": "Possible increased hematologic and gastrointestinal toxicity."
+      }
+    ]
+  },
+  "DDI042": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+      "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf",
+      "https://cima.aemps.es/cima/dochtml/ft/113835027/FT_113835027.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "itraconazole"
+        ],
+        "es": "Confirmar vía, dosis, indicación y ficha del producto exacto; revisar restricciones de dosis de azol sistémico. No asumir contraindicación universal ni sustituir automáticamente.",
+        "en": "Verify route, dose, indication and exact product information; review systemic azole dose restrictions. Do not assume universal contraindication or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición CYP3A puede aumentar exposición al azol.",
+        "mechanism_en": "CYP3A inhibition may increase azole exposure.",
+        "consequence_es": "Posible toxicidad, especialmente si exposición sistémica elevada.",
+        "consequence_en": "Possible toxicity, especially with high systemic exposure."
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "ketoconazole"
+        ],
+        "es": "Confirmar vía, dosis, indicación y ficha del producto exacto; revisar restricciones de dosis de azol sistémico. No asumir contraindicación universal ni sustituir automáticamente.",
+        "en": "Verify route, dose, indication and exact product information; review systemic azole dose restrictions. Do not assume universal contraindication or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición CYP3A puede aumentar exposición al azol.",
+        "mechanism_en": "CYP3A inhibition may increase azole exposure.",
+        "consequence_es": "Posible toxicidad, especialmente si exposición sistémica elevada.",
+        "consequence_en": "Possible toxicity, especially with high systemic exposure."
+      },
+      {
+        "a": "ritonavir",
+        "b": [
+          "voriconazole"
+        ],
+        "es": "Evitar con RTV potenciador salvo evaluación especializada beneficio/riesgo; dosis altas de RTV contraindicadas según Norvir. Verificar dosis, no inferirla.",
+        "en": "Avoid with booster-dose RTV unless specialist benefit-risk assessment justifies it; high-dose RTV is contraindicated per Norvir. Verify dose; do not infer it.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113835027/FT_113835027.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Con RTV disminuye exposición a voriconazol.",
+        "mechanism_en": "RTV decreases voriconazole exposure.",
+        "consequence_es": "Riesgo de pérdida de eficacia antifúngica.",
+        "consequence_en": "Risk of reduced antifungal efficacy."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "itraconazole"
+        ],
+        "es": "Confirmar vía, dosis, indicación y ficha del producto exacto; revisar restricciones de dosis de azol sistémico. No asumir contraindicación universal ni sustituir automáticamente.",
+        "en": "Verify route, dose, indication and exact product information; review systemic azole dose restrictions. Do not assume universal contraindication or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición CYP3A puede aumentar exposición al azol.",
+        "mechanism_en": "CYP3A inhibition may increase azole exposure.",
+        "consequence_es": "Posible toxicidad, especialmente si exposición sistémica elevada.",
+        "consequence_en": "Possible toxicity, especially with high systemic exposure."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "ketoconazole"
+        ],
+        "es": "Confirmar vía, dosis, indicación y ficha del producto exacto; revisar restricciones de dosis de azol sistémico. No asumir contraindicación universal ni sustituir automáticamente.",
+        "en": "Verify route, dose, indication and exact product information; review systemic azole dose restrictions. Do not assume universal contraindication or automatically switch.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición CYP3A puede aumentar exposición al azol.",
+        "mechanism_en": "CYP3A inhibition may increase azole exposure.",
+        "consequence_es": "Posible toxicidad, especialmente si exposición sistémica elevada.",
+        "consequence_en": "Possible toxicity, especially with high systemic exposure."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "voriconazole"
+        ],
+        "es": "Evitar salvo beneficio/riesgo justificado por especialista; revisar exposición y pauta.",
+        "en": "Avoid unless specialist benefit-risk assessment justifies use; review exposure and regimen.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Efecto impredecible sobre concentración de voriconazol con COBI.",
+        "mechanism_en": "Unpredictable effect on voriconazole concentration with COBI.",
+        "consequence_es": "Riesgo de toxicidad o pérdida de eficacia.",
+        "consequence_en": "Risk of toxicity or reduced efficacy."
+      }
+    ],
+    "drug_b_class": "Azole antifungal (pair-specific PK effects)"
+  },
+  "DDI047": {
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
+    "review_sources": [
+      "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204790s033lbl.pdf",
+      "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "dolutegravir",
+        "b": [
+          "dofetilide"
+        ],
+        "es": "Contraindicación según ficha FDA; verificar disponibilidad y ficha local, revisar prioritariamente con prescriptor.",
+        "en": "Contraindicated per FDA labeling; verify local availability and labeling, prioritize review with prescriber.",
+        "sources": [
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204790s033lbl.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inhibición del transporte renal por DTG puede aumentar exposición a dofetilida.",
+        "mechanism_en": "Renal transporter inhibition by DTG may increase dofetilide exposure.",
+        "consequence_es": "Riesgo de arritmia grave.",
+        "consequence_en": "Risk of severe arrhythmia."
+      }
+    ]
+  },
+  "DDI009": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+      "https://cima.aemps.es/cima/dochtml/ft/75639/FichaTecnica_75639.html",
+      "https://cima.aemps.es/cima/dochtml/ft/39690/FT_39690.html",
+      "https://cima.aemps.es/cima/dochtml/ft/65616/FichaTecnica_65616.html",
+      "https://cima.aemps.es/cima/dochtml/ft/74700/FT_74700.html",
+      "https://cima.aemps.es/cima/dochtml/ft/78683/FT_78683.html",
+      "https://cima.aemps.es/cima/dochtml/ft/67554/FichaTecnica_67554.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/67741/67741_ft.pdf#page=11",
+      "https://cima.aemps.es/cima/dochtml/ft/63159/FT_63159.html",
+      "https://cima.aemps.es/cima/dochtml/ft/68049/FichaTecnica_68049.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/77459/FT_77459.pdf#page=9",
+      "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf#page=12",
+      "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/84701/84701_ft.pdf#page=11",
+      "https://cima.aemps.es/cima/dochtml/ft/58343/FichaTecnica_58343.html",
+      "https://cima.aemps.es/cima/dochtml/ft/68835/FT_68835.html",
+      "https://cima.aemps.es/cima/dochtml/ft/66583/FT_66583.html",
+      "https://cima.aemps.es/cima/dochtml/ft/79981/FT_79981.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/78167/78167_ft.pdf#page=3",
+      "https://cima.aemps.es/cima/pdfs/es/ft/23661/FichaTecnica_23661.html.pdf#page=4",
+      "https://cima.aemps.es/cima/dochtml/ft/82058/FT_82058.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1241795003/FT_1241795003.html",
+      "https://cima.aemps.es/cima/dochtml/ft/88020/FT_88020.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/55013/FT_55013.pdf#page=7",
+      "https://cima.aemps.es/cima/pdfs/es/ft/48463/FT_48463.html.pdf#page=6",
+      "https://cima.aemps.es/cima/pdfs/es/ft/31004/FT_31004.pdf#page=4",
+      "https://cima.aemps.es/cima/pdfs/es/ft/44656/FT_44656.html.pdf#page=4",
+      "https://cima.aemps.es/cima/pdfs/es/ft/75814/75814_ft.pdf#page=7",
+      "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf"
+    ],
+    "pair_guidance": [
+      {
+        "a": "saquinavir",
+        "b": [
+          "clarithromycin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/75639/FichaTecnica_75639.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "erythromycin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/39690/FT_39690.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "azithromycin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/65616/FichaTecnica_65616.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "levofloxacin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/74700/FT_74700.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "moxifloxacin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/78683/FT_78683.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "ciprofloxacin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/67554/FichaTecnica_67554.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "ofloxacin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/67741/67741_ft.pdf#page=11"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "norfloxacin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/63159/FT_63159.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "fluconazole"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/68049/FichaTecnica_68049.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "itraconazole"
+        ],
+        "es": "Invirase retirado en UE en 2023; verificar exposición activa y riesgo específico, sin inferir CI por clase. Priorizar revisión PK, no afirmar prolongación QT aditiva demostrada. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Invirase EU authorization withdrawn in 2023; verify current exposure and specific risk, without assuming class-wide contraindication. Prioritize PK review; do not assert established additive QT prolongation. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/77459/FT_77459.pdf#page=9"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Posible interacción farmacocinética; QT directo aditivo no demostrado de forma equivalente.",
+        "mechanism_en": "Potential pharmacokinetic interaction; direct additive QT effect not equivalently established.",
+        "consequence_es": "Posible cambio de exposición; riesgo clínico dependiente del contexto.",
+        "consequence_en": "Possible altered exposure; clinical risk is context-dependent."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "ketoconazole"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Ketoconazol sistémico con SQV/r tiene CI específica; tópico no equivale a sistémico. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Systemic ketoconazole with SQV/r is specifically contraindicated; topical is not equivalent to systemic. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf#page=12"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "voriconazole"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "posaconazole"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/84701/84701_ft.pdf#page=11"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "haloperidol"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/58343/FichaTecnica_58343.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "olanzapine"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/68835/FT_68835.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "risperidone"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/66583/FT_66583.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "aripiprazole"
+        ],
+        "es": "Invirase retirado en UE en 2023; verificar exposición activa y riesgo específico, sin inferir CI por clase. Priorizar revisión PK, no afirmar prolongación QT aditiva demostrada. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Invirase EU authorization withdrawn in 2023; verify current exposure and specific risk, without assuming class-wide contraindication. Prioritize PK review; do not assert established additive QT prolongation. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/79981/FT_79981.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Posible interacción farmacocinética; QT directo aditivo no demostrado de forma equivalente.",
+        "mechanism_en": "Potential pharmacokinetic interaction; direct additive QT effect not equivalently established.",
+        "consequence_es": "Posible cambio de exposición; riesgo clínico dependiente del contexto.",
+        "consequence_en": "Possible altered exposure; clinical risk is context-dependent."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "ziprasidone"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/78167/78167_ft.pdf#page=3"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "chlorpromazine"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/23661/FichaTecnica_23661.html.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "amisulpride"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/82058/FT_82058.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "paliperidone"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/1241795003/FT_1241795003.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "clozapine"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/dochtml/ft/88020/FT_88020.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "amitriptyline"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/55013/FT_55013.pdf#page=7"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "nortriptyline"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/48463/FT_48463.html.pdf#page=6"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "imipramine"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/31004/FT_31004.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "clomipramine"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/44656/FT_44656.html.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "saquinavir",
+        "b": [
+          "doxepin"
+        ],
+        "es": "Última ficha histórica Invirase/r: CI con fármacos que prolonguen QT/PR; autorización retirada en UE en 2023. Confirmar régimen activo y fármaco. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Historical Invirase/r labeling: contraindicated with QT/PR prolonging drugs; EU authorization withdrawn in 2023. Verify current regimen and medicine. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/invirase-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/invirase",
+          "https://cima.aemps.es/cima/pdfs/es/ft/75814/75814_ft.pdf#page=7"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "clarithromycin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/75639/FichaTecnica_75639.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "erythromycin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/39690/FT_39690.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "azithromycin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/65616/FichaTecnica_65616.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "levofloxacin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/74700/FT_74700.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "moxifloxacin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/78683/FT_78683.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "ciprofloxacin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/67554/FichaTecnica_67554.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "ofloxacin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/67741/67741_ft.pdf#page=11"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "norfloxacin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/63159/FT_63159.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "fluconazole"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/68049/FichaTecnica_68049.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "itraconazole"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Priorizar revisión PK, no afirmar prolongación QT aditiva demostrada. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Prioritize PK review; do not assert established additive QT prolongation. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/77459/FT_77459.pdf#page=9"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Posible interacción farmacocinética; QT directo aditivo no demostrado de forma equivalente.",
+        "mechanism_en": "Potential pharmacokinetic interaction; direct additive QT effect not equivalently established.",
+        "consequence_es": "Posible cambio de exposición; riesgo clínico dependiente del contexto.",
+        "consequence_en": "Possible altered exposure; clinical risk is context-dependent."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "ketoconazole"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Ketoconazol sistémico con SQV/r tiene CI específica; tópico no equivale a sistémico. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Systemic ketoconazole with SQV/r is specifically contraindicated; topical is not equivalent to systemic. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://www.ema.europa.eu/en/documents/product-information/ketoconazole-esteve-epar-product-information_en.pdf#page=12"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "voriconazole"
+        ],
+        "es": "Kaletra desaconseja voriconazol salvo evaluación beneficio/riesgo; con RTV puede reducirse exposición. Confirmar pauta, vía y revisar DDI042.",
+        "en": "Kaletra advises against voriconazole unless benefit-risk assessment justifies it; RTV may decrease exposure. Verify regimen, route and review DDI042.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/81100/FT_81100.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Con LPV/r puede disminuir exposición a voriconazol; QT dependiente de contexto.",
+        "mechanism_en": "LPV/r may decrease voriconazole exposure; QT risk is context-dependent.",
+        "consequence_es": "Posible pérdida de eficacia antifúngica y riesgo arrítmico según contexto.",
+        "consequence_en": "Possible reduced antifungal efficacy and context-dependent arrhythmia risk."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "posaconazole"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/84701/84701_ft.pdf#page=11"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "haloperidol"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/58343/FichaTecnica_58343.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "olanzapine"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/68835/FT_68835.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "risperidone"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/66583/FT_66583.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "aripiprazole"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Priorizar revisión PK, no afirmar prolongación QT aditiva demostrada. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Prioritize PK review; do not assert established additive QT prolongation. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/79981/FT_79981.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Posible interacción farmacocinética; QT directo aditivo no demostrado de forma equivalente.",
+        "mechanism_en": "Potential pharmacokinetic interaction; direct additive QT effect not equivalently established.",
+        "consequence_es": "Posible cambio de exposición; riesgo clínico dependiente del contexto.",
+        "consequence_en": "Possible altered exposure; clinical risk is context-dependent."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "ziprasidone"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Revisar restricciones de ficha del concomitante con otros prolongadores; prioridad máxima. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Review concomitant product restrictions with other QT-prolonging medicines; maximum priority. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/78167/78167_ft.pdf#page=3"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "chlorpromazine"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/23661/FichaTecnica_23661.html.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "amisulpride"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/82058/FT_82058.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "paliperidone"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/1241795003/FT_1241795003.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "clozapine"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/dochtml/ft/88020/FT_88020.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "amitriptyline"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/55013/FT_55013.pdf#page=7"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "nortriptyline"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/48463/FT_48463.html.pdf#page=6"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "imipramine"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/31004/FT_31004.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "clomipramine"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/44656/FT_44656.html.pdf#page=4"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      },
+      {
+        "a": "lopinavir",
+        "b": [
+          "doxepin"
+        ],
+        "es": "Kaletra: revisar riesgo QT y farmacocinética específicos, sin extrapolar CI de saquinavir. Confirmar vía, ECG, electrolitos y comedicación.",
+        "en": "Kaletra: review specific QT and pharmacokinetic risk; do not extrapolate saquinavir contraindications. Verify route, ECG, electrolytes and concomitant medication.",
+        "sources": [
+          "https://www.ema.europa.eu/en/documents/product-information/kaletra-epar-product-information_en.pdf",
+          "https://cima.aemps.es/cima/pdfs/es/ft/75814/75814_ft.pdf#page=7"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Riesgo QT/PR o alteración de exposición dependientes de fármaco, régimen y vía.",
+        "mechanism_en": "QT/PR risk or altered exposure depends on medicine, regimen and route.",
+        "consequence_es": "Posible arritmia; riesgo variable según exposición y factores clínicos.",
+        "consequence_en": "Possible arrhythmia; risk varies by exposure and clinical factors."
+      }
+    ],
+    "drug_a": "Saquinavir (historical EU labeling) / Lopinavir",
+    "drug_b": "Selected QT/PK-relevant medicines",
+    "drug_b_class": "Medicines with QT or pharmacokinetic considerations"
+  },
+  "DDI048": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/64713/64713_ft.pdf#page=12",
+      "https://cima.aemps.es/cima/dochtml/ft/89739/FT_89739.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "etoposide"
+        ],
+        "es": "Interacción plausible; dirección y magnitud inciertas. Revisar pauta antineoplásica, respuesta y toxicidad con equipo VIH-oncología.",
+        "en": "Potential interaction; direction and magnitude uncertain. Review antineoplastic regimen, response and toxicity with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/64713/64713_ft.pdf#page=12"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Metabolismo parcial CYP3A4; inducción plausible, no datos directos con EFV.",
+        "mechanism_en": "Partial CYP3A4 metabolism; plausible induction, no direct EFV data.",
+        "consequence_es": "Posible variación de eficacia/toxicidad; no demostrada para este par.",
+        "consequence_en": "Possible altered efficacy/toxicity; not established for this pair."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "cyclophosphamide"
+        ],
+        "es": "Interacción plausible; dirección y magnitud inciertas. Revisar pauta antineoplásica, respuesta y toxicidad con equipo VIH-oncología.",
+        "en": "Potential interaction; direction and magnitude uncertain. Review antineoplastic regimen, response and toxicity with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/89739/FT_89739.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Ciclofosfamida: profármaco con múltiples CYP; no establecer efecto neto por EFV.",
+        "mechanism_en": "Cyclophosphamide: prodrug with multiple CYP pathways; net EFV effect not established.",
+        "consequence_es": "Posible variación de eficacia/toxicidad; no demostrada para este par.",
+        "consequence_en": "Possible altered efficacy/toxicity; not established for this pair."
+      }
+    ]
+  },
+  "DDI050": {
+    "severity": "CONTRAINDICATED",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+      "https://cima.aemps.es/cima/dochtml/ft/66278/FT_66278.html",
+      "https://cima.aemps.es/cima/dochtml/ft/78520/FT_78520.html",
+      "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "sertraline"
+        ],
+        "es": "Revisar respuesta y tolerabilidad; no ajustar automáticamente.",
+        "en": "Review response and tolerability; do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "EFV reduce AUC de sertralina aproximadamente 39%.",
+        "mechanism_en": "EFV reduces sertraline AUC approximately 39%.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "citalopram"
+        ],
+        "es": "Contraindicación según fichas consultadas por riesgo QT; revisión prioritaria especializada.",
+        "en": "Contraindicated per reviewed product information because of QT risk; priority specialist review.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/66278/FT_66278.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo de prolongación QT; no reducir a inducción metabólica.",
+        "mechanism_en": "QT prolongation risk; not merely metabolic induction.",
+        "consequence_es": "Riesgo de arritmia grave.",
+        "consequence_en": "Risk of severe arrhythmia."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "escitalopram"
+        ],
+        "es": "Contraindicación según fichas consultadas por riesgo QT; revisión prioritaria especializada.",
+        "en": "Contraindicated per reviewed product information because of QT risk; priority specialist review.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/78520/FT_78520.html"
+        ],
+        "severity": "CONTRAINDICATED",
+        "regulatory_status": "contraindicated",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Riesgo de prolongación QT; no reducir a inducción metabólica.",
+        "mechanism_en": "QT prolongation risk; not merely metabolic induction.",
+        "consequence_es": "Riesgo de arritmia grave.",
+        "consequence_en": "Risk of severe arrhythmia."
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "sertraline"
+        ],
+        "es": "Interacción metabólica posible, evidencia clínica directa limitada; revisar respuesta y otros factores.",
+        "en": "Possible metabolic interaction, limited direct clinical evidence; review response and other factors.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Inducción plausible; magnitud específica no establecida.",
+        "mechanism_en": "Plausible induction; specific magnitude not established.",
+        "consequence_es": "Posible alteración de respuesta, no demostrada.",
+        "consequence_en": "Possible altered response, not established."
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "citalopram"
+        ],
+        "es": "Interacción metabólica posible, evidencia clínica directa limitada; revisar respuesta y otros factores.",
+        "en": "Possible metabolic interaction, limited direct clinical evidence; review response and other factors.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Inducción plausible; magnitud específica no establecida.",
+        "mechanism_en": "Plausible induction; specific magnitude not established.",
+        "consequence_es": "Posible alteración de respuesta, no demostrada.",
+        "consequence_en": "Possible altered response, not established."
+      },
+      {
+        "a": "nevirapine",
+        "b": [
+          "escitalopram"
+        ],
+        "es": "Interacción metabólica posible, evidencia clínica directa limitada; revisar respuesta y otros factores.",
+        "en": "Possible metabolic interaction, limited direct clinical evidence; review response and other factors.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/97055006/FT_97055006.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Inducción plausible; magnitud específica no establecida.",
+        "mechanism_en": "Plausible induction; specific magnitude not established.",
+        "consequence_es": "Posible alteración de respuesta, no demostrada.",
+        "consequence_en": "Possible altered response, not established."
+      }
+    ]
+  },
+  "DDI055": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/78243/FT_78243.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/75160/75160_ft.pdf#page=7",
+      "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "dolutegravir",
+        "b": [
+          "riluzole"
+        ],
+        "es": "No se ha confirmado interacción específica; revisar monitorización hepática de riluzol según su ficha y contexto clínico. No atribuir acumulación a DTG ni ajustar automáticamente. Alerta provisional.",
+        "en": "Specific interaction is unconfirmed; review riluzole hepatic monitoring according to its label and clinical context. Do not attribute accumulation to DTG or automatically adjust. Provisional alert.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/78243/FT_78243.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/75160/75160_ft.pdf#page=7",
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Riluzol se metaboliza principalmente por CYP1A2; mecanismo OCT/MATE no corroborado.",
+        "mechanism_en": "Riluzole is metabolized mainly by CYP1A2; OCT/MATE mechanism uncorroborated.",
+        "consequence_es": "Riesgo hepático basal de riluzol; interacción con DTG no demostrada.",
+        "consequence_en": "Baseline riluzole hepatic risk; DTG interaction not established."
+      }
+    ],
+    "drug_b_class": "Riluzole (primarily CYP1A2 metabolism)"
+  },
+  "DDI057": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+      "https://cima.aemps.es/cima/dochtml/ft/01198010/FT_01198010.html",
+      "https://cima.aemps.es/cima/dochtml/ft/85231/FT_85231.html",
+      "https://cima.aemps.es/cima/dochtml/ft/91425/FT_91425.html",
+      "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7"
+    ],
+    "pair_guidance": [
+      {
+        "a": "efavirenz",
+        "b": [
+          "imatinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/01198010/FT_01198010.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "dasatinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/85231/FT_85231.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "efavirenz",
+        "b": [
+          "nilotinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología. Revisar riesgo QT y restricciones de ficha con prioridad máxima.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team. Review QT risk and labeling restrictions with maximum priority.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+          "https://cima.aemps.es/cima/dochtml/ft/91425/FT_91425.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "conditional_contraindication",
+        "alert_priority": "MAXIMUM",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina. Riesgo QT adicional.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude. Additional QT risk.",
+        "consequence_es": "Posible reducción de eficacia. Riesgo arrítmico.",
+        "consequence_en": "Possible reduced efficacy. Arrhythmia risk."
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "imatinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7",
+          "https://cima.aemps.es/cima/dochtml/ft/01198010/FT_01198010.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "dasatinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7",
+          "https://cima.aemps.es/cima/dochtml/ft/85231/FT_85231.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      },
+      {
+        "a": "etravirine",
+        "b": [
+          "nilotinib"
+        ],
+        "es": "Puede reducir exposición; magnitud específica no establecida. Revisar pauta, respuesta, toxicidad y alternativas con equipo VIH-oncología.",
+        "en": "Exposure may decrease; specific magnitude not established. Review regimen, response, toxicity and alternatives with HIV-oncology team.",
+        "sources": [
+          "https://cima.aemps.es/cima/pdfs/es/ft/08468002/08468002_ft.pdf#page=7",
+          "https://cima.aemps.es/cima/dochtml/ft/91425/FT_91425.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "monitor",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inducción CYP3A plausible; no extrapolar magnitud de rifampicina.",
+        "mechanism_en": "Plausible CYP3A induction; do not extrapolate rifampicin magnitude.",
+        "consequence_es": "Posible reducción de eficacia.",
+        "consequence_en": "Possible reduced efficacy."
+      }
+    ]
+  },
+  "DDI058": {
+    "severity": "MAJOR",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113901001/ft_113901001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
+      "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "ritonavir",
+        "b": [
+          "bedaquiline"
+        ],
+        "es": "Evaluar exposición sistémica prolongada y beneficio-riesgo; revisar ECG más frecuente, electrolitos y transaminasas con equipo VIH/TB. No ajustar automáticamente.",
+        "en": "Evaluate prolonged systemic exposure and benefit-risk; review more frequent ECG, electrolytes and transaminases with HIV/TB team. Do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113901001/ft_113901001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Exposición aumentada con LPV/r (estudio dosis única AUC +22%; efecto mayor con uso prolongado).",
+        "mechanism_en": "Exposure increased with LPV/r (single-dose study AUC +22%; greater effect with prolonged use).",
+        "consequence_es": "Posible toxicidad por bedaquilina, incluido riesgo QT/hepático.",
+        "consequence_en": "Possible bedaquiline toxicity, including QT/hepatic risk."
+      },
+      {
+        "a": "cobicistat",
+        "b": [
+          "bedaquiline"
+        ],
+        "es": "Evaluar exposición sistémica prolongada y beneficio-riesgo; revisar ECG más frecuente, electrolitos y transaminasas con equipo VIH/TB. No ajustar automáticamente.",
+        "en": "Evaluate prolonged systemic exposure and benefit-risk; review more frequent ECG, electrolytes and transaminases with HIV/TB team. Do not automatically adjust.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113901001/ft_113901001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+        ],
+        "severity": "MAJOR",
+        "regulatory_status": "not_recommended",
+        "alert_priority": "MAJOR",
+        "mechanism_es": "Inhibición CYP3A por COBI puede aumentar exposición; magnitud no cuantificada.",
+        "mechanism_en": "CYP3A inhibition by COBI may increase exposure; magnitude not quantified.",
+        "consequence_es": "Posible toxicidad por bedaquilina, incluido riesgo QT/hepático.",
+        "consequence_en": "Possible bedaquiline toxicity, including QT/hepatic risk."
+      }
+    ]
+  },
+  "DDI059": {
+    "severity": "MODERATE",
+    "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+    "mechanism_en": "Pair-specific mechanism; see active guidance.",
+    "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+    "consequence_en": "Potential risk depends on pair and context.",
+    "management_es": "Verificar exposición y contexto con el equipo prescriptor; no ajustar ni sustituir automáticamente.",
+    "management_en": "Verify exposure and context with the prescribing team; do not automatically adjust or substitute.",
+    "cascade_relevance_es": "Señal de revisión farmacoterapéutica: no demuestra causalidad, fracaso terapéutico ni cascada.",
+    "cascade_relevance_en": "Pharmacotherapy review signal: does not establish causality, treatment failure or a prescribing cascade.",
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/93",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+      "https://cima.aemps.es/cima/dochtml/ft/09521003/FT",
+      "https://cima.aemps.es/cima/pdfs/ft/73125/FT_73125.pdf#page=3",
+      "https://cima.aemps.es/cima/pdfs/es/ft/68434/FichaTecnica_68434.html.pdf#page=3",
+      "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+    ],
+    "pair_guidance": [
+      {
+        "a": "dolutegravir",
+        "b": [
+          "sevelamer"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+          "https://cima.aemps.es/cima/dochtml/ft/09521003/FT"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible unión a polímero no absorbido; sevelámero no es catión polivalente.",
+        "mechanism_en": "Possible binding to unabsorbed polymer; sevelamer is not a polyvalent cation.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      },
+      {
+        "a": "dolutegravir",
+        "b": [
+          "calcium acetate"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+          "https://cima.aemps.es/cima/pdfs/ft/73125/FT_73125.pdf#page=3"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible complejación; no extrapolar cuantía de otros productos cálcicos o antiácidos.",
+        "mechanism_en": "Possible complexation; do not extrapolate magnitude from other calcium products or antacids.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      },
+      {
+        "a": "dolutegravir",
+        "b": [
+          "lanthanum"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/113892003/FT_113892003.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/68434/FichaTecnica_68434.html.pdf#page=3"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible complejación; no extrapolar cuantía de otros productos cálcicos o antiácidos.",
+        "mechanism_en": "Possible complexation; do not extrapolate magnitude from other calcium products or antacids.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "sevelamer"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/09521003/FT"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible unión a polímero no absorbido; sevelámero no es catión polivalente.",
+        "mechanism_en": "Possible binding to unabsorbed polymer; sevelamer is not a polyvalent cation.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "calcium acetate"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+          "https://cima.aemps.es/cima/pdfs/ft/73125/FT_73125.pdf#page=3"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible complejación; no extrapolar cuantía de otros productos cálcicos o antiácidos.",
+        "mechanism_en": "Possible complexation; do not extrapolate magnitude from other calcium products or antacids.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      },
+      {
+        "a": "bictegravir",
+        "b": [
+          "lanthanum"
+        ],
+        "es": "Verificar producto, vía, pauta y horario con comidas, embarazo cuando proceda y fichas del TAR y fijador; no usar separación fija universal.",
+        "en": "Verify product, route, regimen, timing with meals, pregnancy when relevant and both product labels; do not use universal fixed separation.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html",
+          "https://cima.aemps.es/cima/pdfs/es/ft/68434/FichaTecnica_68434.html.pdf#page=3"
+        ],
+        "severity": "MODERATE",
+        "regulatory_status": "monitor",
+        "alert_priority": "MODERATE",
+        "mechanism_es": "Posible complejación; no extrapolar cuantía de otros productos cálcicos o antiácidos.",
+        "mechanism_en": "Possible complexation; do not extrapolate magnitude from other calcium products or antacids.",
+        "consequence_es": "Posible reducción de absorción; evidencia directa limitada.",
+        "consequence_en": "Possible reduced absorption; limited direct evidence."
+      }
+    ],
+    "drug_b_class": "Phosphate binder (binding or complexation)"
+  }
+});
+
 module.exports = { PARTICIPANTS: PARTICIPANTS, CLASS_EXPANSIONS: CLASS_EXPANSIONS, RETIRED: RETIRED, NEW_RULES: NEW_RULES };
 
 if (require.main === module) {
@@ -2552,8 +4977,8 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.11.0';
-    kb.last_updated = '2026-12-28';
+    kb.version = '1.12.0';
+    kb.last_updated = '2026-12-29';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
   });
