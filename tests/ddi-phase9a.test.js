@@ -21,12 +21,12 @@ function run(){
  reset();console.log('== ddi-phase9a.test.js ==');
  const kb=loadKB('prod');const rules=kb.ddiWatchlist.interactions.filter(r=>r.status!=='merged');
  assertEqual('DEV/PROD identical',loadKB('dev').ddiWatchlist,kb.ddiWatchlist);
- assertEqual('version',kb.ddiWatchlist.version,'1.12.0');assertEqual('active rules',rules.length,59);
+ assertEqual('version',kb.ddiWatchlist.version,'1.13.0');assertEqual('active rules',rules.length,60);
  const allPairs=rules.flatMap(r=>r.participants_a.flatMap(a=>r.participants_b.filter(b=>a!==b&&!(r.excluded_pairs||[]).some(([x,y])=>x===a&&y===b)).map(b=>[a,b].sort().join('|'))));
- assertEqual('pair count',allPairs.length,320);assertEqual('unique pairs',new Set(allPairs).size,320);
+ assertEqual('pair count',allPairs.length,333);assertEqual('unique pairs',new Set(allPairs).size,333);
  for(const id of IDS){
   const r=rules.find(x=>x.id===id);
-  assert(id+' source and status',r.review_sources.length>0&&r.review_status==='pending_independent_clinical_validation'&&/\/9[23]$/.test(r.review_proposal));
+  assert(id+' source and status',r.review_sources.length>0&&r.review_status==='pending_independent_clinical_validation'&&/\/9[235]$/.test(r.review_proposal));
   assertEqual(id+' all exact pairs',r.pair_guidance.flatMap(g=>g.b.map(b=>g.a+'|'+b)).sort(),r.participants_a.flatMap(a=>r.participants_b.map(b=>a+'|'+b)).sort());
   for(const g of r.pair_guidance){
    assert(id+' sourced bilingual guidance and mechanism',g.es&&g.en&&g.mechanism_es&&g.mechanism_en&&g.consequence_es&&g.consequence_en&&g.sources.length);
@@ -41,9 +41,17 @@ function run(){
   for(const line of lines){
    const [id,a,b,scope,l,scenario,n,on,active0,inactive0,ids0,strict,unique,actual,severity,state]=line.split('\t');rows++;
    const label=[block,id,a,b,l,scenario].join(':');const m=model(n,l),active=m.activeMedications.map(x=>x.normalized_name),inactive=m.inactiveOrNegatedMedications.map(x=>x.normalized_name),ids=m.currentInteractions.map(x=>x.id);
-   assertEqual(label+' exact active',active,active0.split(';').filter(Boolean));
-   assertEqual(label+' exact inactive/historical',inactive,inactive0.split(';').filter(Boolean));
-   assertEqual(label+' same alert set',ids.slice().sort(),ids0.split(';').filter(Boolean).sort());
+   const expectedActive=active0.split(';').filter(Boolean),expectedInactive=inactive0.split(';').filter(Boolean),expectedIds=ids0.split(';').filter(Boolean);
+   // The only permitted baseline deltas are the two new aliases and the 13 approved pairs.
+   if(scope==='product-context'&&['rifapentine','oxcarbazepine'].includes(b)){
+    if(on==='True')expectedActive.push(b);
+    if(on==='False'||scenario==='restart')expectedInactive.push(b);
+   }
+   if(on==='True'&&scope==='product-context'&&['rifampicin','rifapentine','carbamazepine','oxcarbazepine','phenytoin','phenobarbital'].includes(b))expectedIds.push('DDI062');
+   if(on==='True'&&scope==='proposed'&&a==='bictegravir'&&b==='dofetilide')expectedIds.push('DDI047');
+   assertEqual(label+' exact active',active.slice().sort(),expectedActive.sort());
+   assertEqual(label+' exact inactive/historical',inactive.slice().sort(),expectedInactive.sort());
+   assertEqual(label+' exact alert set including approved delta',ids.slice().sort(),expectedIds.sort());
    assertEqual(label+' unique alerts',new Set(ids).size,ids.length);
    assertEqual(label+' unique active ingredients',new Set(active).size,active.length);
    if(scope==='existing'){
@@ -78,7 +86,7 @@ function run(){
   r=find('Saquinavir. Moxifloxacin. Aripiprazole.','DDI009');assertEqual(l+' mixed QT/PK',[r.severity,r.alert_priority,r.active_pair_guidance.length],['MAJOR','MAXIMUM',2]);
   r=find('Efavirenz. Methadone.','DDI024');assertEqual(l+' EFV methadone maximum priority',[r.severity,r.alert_priority],['MAJOR','MAXIMUM']);
   assert(l+' no fixed methadone dose',!/30.50%/.test(r['management_'+l]));
-  assert(l+' no new CAB induction rule',!find('Cabenuva. Rifampicin.','DDI036')&&model('Cabenuva. Rifampicin.',l).currentInteractions.length===0);
+  assert(l+' new CAB induction only in approved rule',!find('Cabenuva. Rifampicin.','DDI036')&&model('Cabenuva. Rifampicin.',l).currentInteractions.map(x=>x.id).join(',')==='DDI062');
  }
  const result=summary();
  console.log('  -> '+result.pass+' passed, '+result.fail+' failed');

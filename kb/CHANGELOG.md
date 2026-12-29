@@ -1,5 +1,9 @@
 # Knowledge Base Changelog
 
+## Unreleased — DDI fase 9B.1 (v1.13.0, 2026-12-29)
+
+- Aprobación expresa tras PR95: DDI062 (12 parejas CAB/RPV con seis inductores) y una pareja BIC/dofetilida en DDI047 (FDA); 60 reglas activas, 333 parejas. Diccionario 1.5.0: rifapentina y oxcarbazepina ES/EN. Validación farmacéutica independiente pendiente; sin nuevas reglas para rifabutina, dexametasona ni otras propuestas.
+
 ## Unreleased — DDI fase 9A (v1.12.0, 2026-12-29)
 
 - Correcciones conservadoras aprobadas tras PR92/93 (15 reglas). 59 activas y 320 parejas sin altas ni bajas. Mecanismo, orientación y gravedad por par; hipérico, QT, azoles, riluzol, bedaquilina y fijadores de fosfato. Revisión farmacéutica individual y validación independiente pendientes; nuevas coberturas CAB/RPV y demás candidatas fuera de alcance. Véase docs/validation/ddi-phase9a-implementation-2026-12-29.md.

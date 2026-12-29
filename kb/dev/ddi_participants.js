@@ -118,7 +118,7 @@ var PARTICIPANTS = {
   DDI044: { a: ['cobicistat'], b: ['ethinylestradiol', 'norgestimate', 'drospirenone'] },
   DDI045: { a: BOOSTERS, b: ['dabigatran'] },
   DDI046: { a: BOOSTERS, b: ['rivaroxaban', 'apixaban'] },
-  DDI047: { a: ['dolutegravir'], b: ['dofetilide'] },
+  DDI047: { a: ['dolutegravir', 'bictegravir'], b: ['dofetilide'] },
   DDI048: { a: ['efavirenz'], b: ['etoposide', 'cyclophosphamide'] },
   DDI049: { a: BOOSTERS, b: ['ergotamine', 'dihydroergotamine'] },
   DDI050: { a: ['efavirenz', 'nevirapine'], b: ['sertraline', 'citalopram', 'escitalopram'] },
@@ -136,7 +136,8 @@ var PARTICIPANTS = {
   DDI057: { a: ['efavirenz', 'etravirine'], b: ['imatinib', 'dasatinib', 'nilotinib'] },
   DDI058: { a: BOOSTERS, b: ['bedaquiline'] },
   DDI059: { a: ['dolutegravir', 'bictegravir'], b: ['sevelamer', 'calcium acetate', 'lanthanum'] },
-  DDI060: { a: BOOSTERS, b: ['digoxin'] }
+  DDI060: { a: BOOSTERS, b: ['digoxin'] },
+  DDI062: { a: ['cabotegravir', 'rilpivirine'], b: ['rifampicin', 'rifapentine', 'carbamazepine', 'oxcarbazepine', 'phenytoin', 'phenobarbital'] }
 };
 
 /* Rules whose text names a class: the enumerated members need clinical validation. */
@@ -4946,6 +4947,115 @@ Object.assign(TEXT_OVERRIDES, {
   }
 });
 
+// Phase 9B.1, owner approved 2026-12-29; PR95 documentation, independent review pending.
+var PHASE9B1_RULE = {
+  "id": "DDI062",
+  "drug_a": "Cabotegravir / Rilpivirine",
+  "drug_a_class": "INSTI / NNRTI",
+  "drug_b": "Rifampicin / Rifapentine / Carbamazepine / Oxcarbazepine / Phenytoin / Phenobarbital",
+  "drug_b_class": "Named metabolic inducers",
+  "severity": "CONTRAINDICATED",
+  "mechanism_es": "Inducción metabólica de UGT/CYP3A según pareja.",
+  "mechanism_en": "Metabolic induction of UGT/CYP3A depending on pair.",
+  "consequence_es": "Posible pérdida de eficacia antirretroviral o preventiva y resistencias.",
+  "consequence_en": "Potential loss of treatment or prevention efficacy and resistance.",
+  "management_es": "Verificar medicación actual y el producto exacto; revisión farmacéutica prioritaria.",
+  "management_en": "Verify current medication and exact product; priority pharmacist review.",
+  "cascade_relevance_es": "Señal de revisión farmacoterapéutica; no demuestra fracaso ni cascada.",
+  "cascade_relevance_en": "Pharmacotherapy review signal; does not establish failure or cascade.",
+  "source": "AEMPS product information 4.3/4.5; FDA Cabenuva 4/7; see PR 95",
+  "review_status": "pending_independent_clinical_validation",
+  "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/95",
+  "review_sources": [
+    "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+    "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+    "https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html",
+    "https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html",
+    "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+    "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+  ],
+  "pair_guidance": [
+    {
+      "a": "cabotegravir",
+      "b": [
+        "rifampicin",
+        "rifapentine",
+        "carbamazepine",
+        "oxcarbazepine",
+        "phenytoin",
+        "phenobarbital"
+      ],
+      "es": "Contraindicación según fichas citadas. Confirmar producto, tratamiento actual e indicación; revisión prioritaria con equipo asistencial. No ajustar ni suspender automáticamente.",
+      "en": "Contraindicated per cited labels. Verify product, current treatment and indication; priority specialist review. Do not automatically adjust or discontinue.",
+      "sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html",
+        "https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+      ],
+      "severity": "CONTRAINDICATED",
+      "regulatory_status": "contraindicated",
+      "alert_priority": "MAXIMUM",
+      "mechanism_es": "Inducción de UGT: posible disminución de exposición a cabotegravir.",
+      "mechanism_en": "UGT induction may reduce cabotegravir exposure.",
+      "consequence_es": "Riesgo de pérdida de eficacia antirretroviral o preventiva y selección de resistencias.",
+      "consequence_en": "Risk of loss of treatment or prevention efficacy and resistance selection."
+    },
+    {
+      "a": "rilpivirine",
+      "b": [
+        "rifampicin",
+        "rifapentine",
+        "carbamazepine",
+        "oxcarbazepine",
+        "phenytoin",
+        "phenobarbital"
+      ],
+      "es": "Contraindicación según fichas citadas. Confirmar producto, tratamiento actual e indicación; revisión prioritaria con equipo asistencial. No ajustar ni suspender automáticamente.",
+      "en": "Contraindicated per cited labels. Verify product, current treatment and indication; priority specialist review. Do not automatically adjust or discontinue.",
+      "sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+        "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+      ],
+      "severity": "CONTRAINDICATED",
+      "regulatory_status": "contraindicated",
+      "alert_priority": "MAXIMUM",
+      "mechanism_es": "Inducción de CYP3A: posible disminución de exposición a rilpivirina.",
+      "mechanism_en": "CYP3A induction may reduce rilpivirine exposure.",
+      "consequence_es": "Riesgo de pérdida de eficacia antirretroviral o preventiva y selección de resistencias.",
+      "consequence_en": "Risk of loss of treatment or prevention efficacy and resistance selection."
+    }
+  ]
+};
+NEW_RULES.push(PHASE9B1_RULE);
+TEXT_OVERRIDES.DDI062 = PHASE9B1_RULE;
+var BIC_DOFETILIDE = {
+  "a": "bictegravir",
+  "b": [
+    "dofetilide"
+  ],
+  "es": "Contraindicación en ficha FDA de Biktarvy (4/7); la ficha AEMPS 4.3 no enumera dofetilida. Verificar jurisdicción, producto y disponibilidad; revisión prioritaria, no sustituir automáticamente.",
+  "en": "Contraindicated in FDA Biktarvy labeling (4/7); AEMPS section 4.3 does not list dofetilide. Verify jurisdiction, product and availability; priority review, no automatic substitution.",
+  "sources": [
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/210251s023lbl.pdf",
+    "https://cima.aemps.es/cima/dochtml/ft/1181289001/FT_1181289001.html"
+  ],
+  "severity": "CONTRAINDICATED",
+  "regulatory_status": "contraindicated",
+  "alert_priority": "MAXIMUM",
+  "mechanism_es": "Inhibición del transporte renal por bictegravir puede aumentar exposición a dofetilida.",
+  "mechanism_en": "Renal transporter inhibition by bictegravir may increase dofetilide exposure.",
+  "consequence_es": "Riesgo de arritmia grave.",
+  "consequence_en": "Risk of severe arrhythmia."
+};
+TEXT_OVERRIDES.DDI047.drug_a = 'Dolutegravir / Bictegravir';
+TEXT_OVERRIDES.DDI047.pair_guidance.push(BIC_DOFETILIDE);
+TEXT_OVERRIDES.DDI047.review_sources = TEXT_OVERRIDES.DDI047.review_sources.concat(BIC_DOFETILIDE.sources);
+TEXT_OVERRIDES.DDI047.review_proposal = 'https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/95';
+
 module.exports = { PARTICIPANTS: PARTICIPANTS, CLASS_EXPANSIONS: CLASS_EXPANSIONS, RETIRED: RETIRED, NEW_RULES: NEW_RULES };
 
 if (require.main === module) {
@@ -4977,7 +5087,7 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.12.0';
+    kb.version = '1.13.0';
     kb.last_updated = '2026-12-29';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');

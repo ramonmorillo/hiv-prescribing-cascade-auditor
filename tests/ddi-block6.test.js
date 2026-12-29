@@ -7,10 +7,10 @@ function run(){
  reset();console.log('== ddi-block6.test.js ==');
  const kb=loadKB('prod'), rules=kb.ddiWatchlist.interactions.filter(r=>r.status!=='merged');
  assertEqual('DEV/PROD identical',loadKB('dev').ddiWatchlist,kb.ddiWatchlist);
- assertEqual('KB version',kb.ddiWatchlist.version,'1.12.0');assertEqual('active IDs',rules.length,59);
+ assertEqual('KB version',kb.ddiWatchlist.version,'1.13.0');assertEqual('active IDs',rules.length,60);
  const ruleIds=['DDI004','DDI012','DDI015','DDI018','DDI031','DDI039','DDI041','DDI044'];
  const exclude=(r,a,b)=>(r.excluded_pairs||[]).some(([x,y])=>x===a&&y===b);
- assertEqual('all unique pairs',rules.reduce((n,r)=>n+r.participants_a.flatMap(a=>r.participants_b.filter(b=>!exclude(r,a,b)&&a!==b)).length,0),320);
+ assertEqual('all unique pairs',rules.reduce((n,r)=>n+r.participants_a.flatMap(a=>r.participants_b.filter(b=>!exclude(r,a,b)&&a!==b)).length,0),333);
  for(const id of ruleIds){
   const r=rules.find(x=>x.id===id);
   assert(id+' formal source and status',r.review_sources.length>0&&r.review_status==='pending_independent_clinical_validation'&&r.review_proposal.endsWith('/89'));
@@ -88,7 +88,8 @@ function run(){
   }
   const ctx=loadApp(l),app=ctx.__app;app.state.clinicalNote='Norvir. '+rif+'. Edurant. '+om+'.';
   const step4=app.steps[4].body(),report=app.buildReport(),step6=app.steps[6].body(),txt=ctx.ReportContract.toClinicalText(report,l),csv=ctx.ReportContract.toCsv(report,l);
-  assertEqual(l+' formal CI count',report.interaction_summary.contraindicated,1);
+  assertEqual(l+' formal CI count (adds approved DDI062)',report.interaction_summary.contraindicated,2);
+  assert(l+' DDI062 appears in clinical text and CSV',txt.includes('DDI062')&&csv.includes('DDI062'));
   assertEqual(l+' conditional maximum count',report.interaction_summary.maximum_priority_unconfirmed,1);
   assert(l+' both cards rendered',step4.includes('ddi-card--maximum')&&step4.includes('ddi-card--contraindicated')&&step6.includes('ddi-card--maximum')&&step6.includes('ddi-card--contraindicated'));
   assert(l+' both ids in export',txt.includes('DDI015')&&txt.includes('DDI018')&&csv.includes('conditional_contraindication')&&csv.includes('contraindicated'));
