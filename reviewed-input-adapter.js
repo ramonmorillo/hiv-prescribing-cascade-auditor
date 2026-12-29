@@ -257,7 +257,7 @@
     result.review_provenance = {
       review_item_id: item.id,
       source: item.source,
-      changed: changed || contextChanged,
+      changed: changed,
       matched_definition_id: definition ? definition.id : null,
       original_concept: item.original_concept || null,
       original_status: item.original_status || null,
