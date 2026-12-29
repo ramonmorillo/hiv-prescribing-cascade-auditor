@@ -88,7 +88,8 @@ function run(){
   }
   const ctx=loadApp(l),app=ctx.__app;app.state.clinicalNote='Norvir. '+rif+'. Edurant. '+om+'.';
   const step4=app.steps[4].body(),report=app.buildReport(),step6=app.steps[6].body(),txt=ctx.ReportContract.toClinicalText(report,l),csv=ctx.ReportContract.toCsv(report,l);
-  assertEqual(l+' formal CI count',report.interaction_summary.contraindicated,1);
+  assertEqual(l+' formal CI count (adds approved DDI062)',report.interaction_summary.contraindicated,2);
+  assert(l+' DDI062 appears in clinical text and CSV',txt.includes('DDI062')&&csv.includes('DDI062'));
   assertEqual(l+' conditional maximum count',report.interaction_summary.maximum_priority_unconfirmed,1);
   assert(l+' both cards rendered',step4.includes('ddi-card--maximum')&&step4.includes('ddi-card--contraindicated')&&step6.includes('ddi-card--maximum')&&step6.includes('ddi-card--contraindicated'));
   assert(l+' both ids in export',txt.includes('DDI015')&&txt.includes('DDI018')&&csv.includes('conditional_contraindication')&&csv.includes('contraindicated'));
