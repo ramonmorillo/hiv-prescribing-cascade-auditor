@@ -68,6 +68,7 @@
     var changed = item.source === 'manual' || !sourceMedication ||
       normalize(item.normalized_name) !== normalize(item.original_name) ||
       normalize(item.drug_class) !== normalize(item.original_class);
+    var contextChanged = false;
     var result = sourceMedication ? clone(sourceMedication) : {
       original_text: item.normalized_name,
       brand: null,
@@ -93,11 +94,26 @@
       result.brand = null;
       result.route = null; // Route evidence belongs to the original ingredient, not a professional rename.
     }
+    // Context is separate from route used by the legacy interaction engine.
+    // Never carry an episode across an identity/class correction.
+    if (changed) result.exposure_context = [];
+    else if (Array.isArray(result.exposure_context)) {
+      Object.keys(item.context_edits || {}).forEach(function (key) {
+        var parts = key.split(':'), episode = result.exposure_context[Number(parts[0])], field = parts[1];
+        if (!episode || !episode[field]) return;
+        var original = clone(episode[field]), value = item.context_edits[key];
+        if ((original.value == null ? '' : original.value) === value) return;
+        episode[field] = { value: value || null, source: 'professional_review', confidence: 'professional_review',
+          evidence: null, start: null, end: null, original: original };
+        if (field === 'last_administration') episode[field].precision = 'professional_text';
+        contextChanged = true;
+      });
+    }
     result.source = item.source === 'manual' ? 'professional_manual' : (changed ? 'professional_correction' : result.source);
     result.review_provenance = {
       review_item_id: item.id,
       source: item.source,
-      changed: changed,
+      changed: changed || contextChanged,
       original_name: item.original_name || null,
       original_class: item.original_class || null
     };

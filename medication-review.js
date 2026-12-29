@@ -28,8 +28,36 @@
 
   function sourceSignature(medications) {
     return (medications || []).map(function (medication) {
-      return normalizedKey(medication.normalized_name) + '|' + normalizedKey(medication.drug_class);
+      var base = normalizedKey(medication.normalized_name) + '|' + normalizedKey(medication.drug_class);
+      var ctx = medication.exposure_context || [];
+      return ctx.length ? base + '|' + contextSignature(ctx) : base;
     }).sort().join('||');
+  }
+
+  // Non-security fingerprint only for stale review detection (not authentication).
+  function contextSignature(ctx) {
+    var str = JSON.stringify(ctx), a = 2166136261, b = 5381;
+    for (var i = 0; i < str.length; i++) { a = Math.imul(a ^ str.charCodeAt(i), 16777619); b = (Math.imul(b,33) ^ str.charCodeAt(i)) | 0; }
+    return str.length + ':' + (a >>> 0).toString(16) + ':' + (b >>> 0).toString(16);
+  }
+  var CONTEXT_FIELDS = {
+    product: ['unknown','cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera'],
+    route: ['unknown','conflicting','oral','intramuscular','intravenous','topical','ophthalmic','other'],
+    indication: ['unknown','conflicting','TAR','PrEP'],
+    duration: ['unknown','conflicting','single','repeated'],
+    dose: null, frequency: null, last_administration: null
+  };
+  function cleanContextEdits(edits) {
+    var out = {};
+    if (!edits || typeof edits !== 'object') return out;
+    Object.keys(edits).slice(0,200).forEach(function (key) {
+      var m = /^(\d{1,3}):(product|route|indication|duration|dose|frequency|last_administration)$/.exec(key);
+      if (!m || typeof edits[key] !== 'string') return;
+      var v = cleanText(edits[key]), allowed = CONTEXT_FIELDS[m[2]];
+      if (allowed && allowed.indexOf(v) === -1) return;
+      out[key] = v;
+    });
+    return out;
   }
 
   function nextManualId(items) {
@@ -89,7 +117,8 @@
         original_class: source === 'extracted' ? cleanText(item.original_class) : '',
         normalized_name: cleanText(item.normalized_name),
         drug_class: cleanText(item.drug_class),
-        included: item.included !== false
+        included: item.included !== false,
+        context_edits: source === 'extracted' && cleanText(item.normalized_name) === cleanText(item.original_name) && cleanText(item.drug_class) === cleanText(item.original_class) ? cleanContextEdits(item.context_edits) : {}
       });
     });
     var confirmedAt = typeof review.confirmed_at === 'string' ? review.confirmed_at.slice(0, 40) : null;
@@ -117,6 +146,19 @@
     if (Object.prototype.hasOwnProperty.call(patch, 'normalized_name')) item.normalized_name = cleanText(patch.normalized_name);
     if (Object.prototype.hasOwnProperty.call(patch, 'drug_class')) item.drug_class = cleanText(patch.drug_class);
     if (Object.prototype.hasOwnProperty.call(patch, 'included')) item.included = patch.included === true;
+    if (item.source === 'extracted' && item.normalized_name === item.original_name && item.drug_class === item.original_class) {
+      var edits = Object.assign({}, item.context_edits || {});
+      var incoming = cleanContextEdits(patch.context_edits);
+      Object.keys(incoming).forEach(function (key) {
+        if (!/:product$/.test(key) || edits[key] === incoming[key]) return;
+        var prefix = key.split(':')[0] + ':';
+        Object.keys(CONTEXT_FIELDS).forEach(function (field) {
+          if (field !== 'product') edits[prefix + field] = CONTEXT_FIELDS[field] ? 'unknown' : '';
+        });
+      });
+      item.context_edits = cleanContextEdits(Object.assign(edits, incoming));
+    } else item.context_edits = {};
+
     return touchDraft(next, now);
   }
 
@@ -171,7 +213,7 @@
     if (!safe) return false;
     return safe.items.some(function (item) {
       return (item.source === 'manual' && item.included) ||
-        (item.source === 'extracted' && (!item.included || item.normalized_name !== item.original_name || item.drug_class !== item.original_class));
+        (item.source === 'extracted' && (!item.included || item.normalized_name !== item.original_name || item.drug_class !== item.original_class || Object.keys(item.context_edits || {}).length > 0));
     });
   }
 
@@ -185,6 +227,7 @@
 
   return {
     VERSION: VERSION,
+    CONTEXT_FIELDS: CONTEXT_FIELDS,
     create: create,
     sanitize: sanitize,
     ensureCurrent: ensureCurrent,

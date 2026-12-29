@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — DDI fase 9B.2a (2026-12-29)
+
+- Conciliación técnica del historial de administración CAB/RPV/dexametasona y extracción por episodio de contexto separado de las reglas. KB 1.13.0 intacta (60 reglas, 333 parejas). Revisión profesional de episodios activos, evidencia histórica y exportación aditiva; sin inferencia de exposición residual ni nuevas reglas. Validación farmacéutica independiente pendiente. Véase docs/validation/ddi-phase9b2a-implementation-2026-12-29.md.
+
 ## Unreleased — DDI fase 9B.1 (v1.13.0, 2026-12-29)
 
 - Aprobación expresa tras PR95: DDI062 (12 parejas CAB/RPV con seis inductores) y una pareja BIC/dofetilida en DDI047 (FDA); 60 reglas activas, 333 parejas. Diccionario 1.5.0: rifapentina y oxcarbazepina ES/EN. Validación farmacéutica independiente pendiente; sin nuevas reglas para rifabutina, dexametasona ni otras propuestas.

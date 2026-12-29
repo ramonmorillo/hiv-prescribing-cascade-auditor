@@ -1699,6 +1699,29 @@ function renderMedicationReview(medications) {
   var includedCount = MR.reviewedMedications(review).length;
   var statusKey = review.status === 'confirmed' ? 'med_review_status_confirmed' : 'med_review_status_draft';
   var statusClass = review.status === 'confirmed' ? 'is-confirmed' : 'is-draft';
+  var ctxLabels = currentLanguage === 'en'
+    ? { title:'Exposure context (review only)', product:'Product', route:'Route', indication:'Indication', duration:'Course', dose:'Dose', frequency:'Frequency', last_administration:'Last administration', unknown:'Unknown' }
+    : { title:'Contexto de exposición (solo revisión)', product:'Producto', route:'Vía', indication:'Indicación', duration:'Duración', dose:'Dosis', frequency:'Frecuencia', last_administration:'Última administración', unknown:'Desconocido' };
+  var ctxOptions = currentLanguage === 'en'
+    ? {unknown:'Unknown',conflicting:'Conflicting',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenous',topical:'Topical',ophthalmic:'Ophthalmic',other:'Other',single:'Single dose',repeated:'Repeated'}
+    : {unknown:'Desconocido',conflicting:'Contradictorio',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenosa',topical:'Tópica',ophthalmic:'Oftálmica',other:'Otra',single:'Dosis única',repeated:'Repetida'};
+  function renderContext(item) {
+    if (item.source !== 'extracted' || item.normalized_name !== item.original_name || item.drug_class !== item.original_class) return '';
+    var med = (medications || []).find(function (x) { return x.normalized_name === item.original_name && x.drug_class === item.original_class; });
+    var episodes = med && med.exposure_context || [];
+    if (!episodes.length) return '';
+    return '<details class="med-review-context"><summary>' + escHtml(ctxLabels.title) + '</summary>' + episodes.map(function (episode,i) {
+      return '<div class="med-review-fields"><p>' + escHtml(episode.product && episode.product.evidence || '') + '</p>' +
+        Object.keys(MR.CONTEXT_FIELDS).map(function (field) {
+          var key = i + ':' + field, options = MR.CONTEXT_FIELDS[field];
+          var value = Object.prototype.hasOwnProperty.call(item.context_edits || {},key) ? item.context_edits[key] : (episode[field] && episode[field].value || '');
+          var attrs = ' data-medication-field="context:' + key + '" data-medication-id="' + escHtml(item.id) + '"';
+          return '<label><span>' + escHtml(ctxLabels[field]) + '</span>' +
+            (options ? '<select' + attrs + '>' + options.map(function (v) { return '<option value="' + escHtml(v) + '"' + (value === v ? ' selected' : '') + '>' + escHtml(ctxOptions[v] || v) + '</option>'; }).join('') + '</select>' :
+              '<input type="text" maxlength="200" value="' + escHtml(value) + '"' + attrs + '>') + '</label>';
+        }).join('') + '</div>';
+    }).join('') + '</details>';
+  }
   var rows = review.items.map(function (item) {
     var inputId = 'med-review-name-' + item.id;
     var classId = 'med-review-class-' + item.id;
@@ -1724,7 +1747,7 @@ function renderMedicationReview(medications) {
           '<label for="' + classId + '"><span>' + tUI('med_review_class') + '</span>' +
             '<input id="' + classId + '" type="text" maxlength="200" autocomplete="off" data-medication-field="drug_class" data-medication-id="' + escHtml(item.id) + '" value="' + escHtml(item.drug_class) + '">' +
           '</label>' +
-        '</div>' +
+        '</div>' + renderContext(item) +
       '</div>'
     );
   }).join('');
@@ -2147,11 +2170,12 @@ const STEP_CONTENT = {
           var field = input.getAttribute('data-medication-field');
           var id = input.getAttribute('data-medication-id');
           var patch = {};
-          patch[field] = field === 'included' ? input.checked : input.value;
+          if (field.indexOf('context:') === 0) { patch.context_edits = {}; patch.context_edits[field.slice(8)] = input.value; }
+          else patch[field] = field === 'included' ? input.checked : input.value;
           state.medicationReview = MR.updateItem(state.medicationReview, id, patch);
           invalidateReviewedClinicalInput();
           saveState();
-          if (field === 'included') {
+          if (field === 'included' || field === 'normalized_name' || field === 'drug_class' || /^context:\d+:product$/.test(field)) {
             renderStepContent(2);
           } else {
             var status = container.querySelector('.med-review-status');
@@ -3505,6 +3529,7 @@ function buildReport() {
       reviewed_problems: ProblemReview.reviewedProblems(state.problemReview),
       audit_items: ProblemReview.sanitize(state.problemReview).items
     } : null,
+    medication_exposure_context: model.medications.filter(function (m) { return Array.isArray(m.exposure_context) && m.exposure_context.length; }).map(function (m) { return { medication: m.normalized_name, current: true, episodes: m.exposure_context }; }).concat((model.inactiveOrNegatedMedications || []).filter(function (m) { return !!m.exposure_context; }).map(function (m) { return { medication: m.normalized_name, current: false, episodes: [m.exposure_context] }; })),
     medication_mentions: model.allMedicationMentions,
     inactive_or_negated_medications: model.inactiveOrNegatedMedications,
     current_interactions: model.currentInteractions,
