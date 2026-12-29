@@ -1944,16 +1944,19 @@ function extractExposureContext(text, m, previous, next) {
   var fixed = ['cabenuva','rekambys'].indexOf(product) !== -1 ? 'intramuscular' :
     ['edurant','juluca','odefsey','eviplera','complera'].indexOf(product) !== -1 ? 'oral' : null;
   if (fixed && routes.indexOf(fixed) === -1) routes.push(fixed);
-  var uncertainRoute = /\b(?:or|o|unknown|desconocid[oa]|possible|posible|uncertain|no|not)\b/.test(after) || /\?/.test(seg.after);
+  var uncertainRoute = /\b(?:or|o|unknown|desconocid[oa]|possible|posible|uncertain|no|not)\b/.test(after) || /\b(?:no|not)\s+(?:oral|im|intramuscular|iv|intravenous|intravenosa?|topical|topic[oa])$/.test(before) || /\?/.test(seg.after);
   var route = uncertainRoute ? 'unknown' : routes.length > 1 ? 'conflicting' : routes[0] || 'unknown';
   var indication = /\b(?:para|for)\s+(?:prep|profilaxis preexposicion|pre.exposure prophylaxis)\b/.test(after) ? 'PrEP' :
     /\b(?:para|for)\s+(?:vih|hiv|tar|art)\b/.test(after) ? 'TAR' : 'unknown';
   if (/\b(?:prep|profilaxis preexposicion)\b/.test(after) && /\b(?:vih|hiv|tar|art)\b/.test(after)) indication = 'conflicting';
+  var negatedContext = /\b(?:no|not|never|nunca)\b/.test(after);
+  if (negatedContext || /\?/.test(seg.after)) indication = 'unknown';
   var single = /\b(?:dosis unica|single dose|one dose)\b/.test(after);
   var repeated = /\b(?:una vez al dia|once daily|twice daily|daily|cada\s+\d+\s*h|(?:durante|for)\s+(?:[2-9]|\d{2,})\s*(?:dias?|days?|semanas?|weeks?)|varios dias|several days)\b/.test(after);
   var ambiguousDuration = /\b(?:or|o|possible|posible|unknown|desconocid[oa])\b/.test(after) || /\?/.test(seg.after);
-  var course = ambiguousDuration || (single && repeated) ? 'conflicting' : single ? 'single' : repeated ? 'repeated' : 'unknown';
+  var course = negatedContext ? 'unknown' : ambiguousDuration || (single && repeated) ? 'conflicting' : single ? 'single' : repeated ? 'repeated' : 'unknown';
   var posology = extractDosePosology(text,index,length,[previous,next].filter(Boolean));
+  if (negatedContext || /\?/.test(seg.after)) { posology.dose = null; posology.frequency = null; }
   var date = null, precision = 'unknown';
   if (m.state_transition === 'historical_administration') {
     var rawDate = seg.after.match(/\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})\b/);
