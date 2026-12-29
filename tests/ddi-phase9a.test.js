@@ -80,6 +80,8 @@ function run(){
   assert(l+' no fixed methadone dose',!/30.50%/.test(r['management_'+l]));
   assert(l+' no new CAB induction rule',!find('Cabenuva. Rifampicin.','DDI036')&&model('Cabenuva. Rifampicin.',l).currentInteractions.length===0);
  }
- return summary();
+ const result=summary();
+ console.log('  -> '+result.pass+' passed, '+result.fail+' failed');
+ return result.fail===0;
 }
 module.exports={run};if(require.main===module)process.exit(run()?0:1);
