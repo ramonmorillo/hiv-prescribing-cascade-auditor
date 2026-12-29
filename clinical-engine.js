@@ -550,6 +550,23 @@ function classifyMedicationMention(noteText, mention, previousPosition) {
     /^(?:que\s+|pero\s+|but\s+)?(?:sigue tomando(?:la|lo)?|continua tomando(?:la|lo)?|se mantiene|still taking|which (?:is )?still (?:taken|taking)|continues taking)\b/.test(afterMentionSentence(text, index, mention));
   if (deniedWithdrawal || continuedDespiteProposal) {
     transition = 'confirmed_continuation';
+  } else if (isContextTracer(mention.canonical) &&
+      /^(?:(?:proxima|ultima)\s+inyeccion(?:\s+de)?|(?:next|last)\s+injection(?:\s+of)?)$/.test(clauseBefore) &&
+      (/^(?:proxima|next)\b/.test(clauseBefore) || /\b(?:prevista|programada|planned|scheduled|will)\b/.test(after))) {
+    assertion = 'hypothetical'; status = 'conditional_future'; temporality = 'future';
+  } else if (isContextTracer(mention.canonical) &&
+      /^(?:ultima\s+(?:inyeccion|administracion)(?:\s+de)?|last\s+(?:injection|administration)(?:\s+of)?)$/.test(clauseBefore)) {
+    // A retrospective heading is not a new current prescription. Questions or
+    // unconfirmed administration remain visible, but do not prove an episode.
+    var rawAdministration = text.slice(index + mentionLength(mention), sentenceBounds(text,index,mentionLength(mention)).end);
+    var uncertainAdministration = /\b(?:possible|posible|unknown|desconocid[oa]|uncertain|inciert[oa]|not|no)\b/.test(after) || /\?/.test(rawAdministration);
+    assertion = uncertainAdministration ? 'hypothetical' : 'affirmed';
+    status = uncertainAdministration ? 'historical_administration_uncertain' : 'historical_administration';
+    temporality = 'historical';
+    transition = status;
+  } else if (isContextTracer(mention.canonical) &&
+      /\b(?:plans?|planning|intends?|intending)\s+to\s+(?:start|initiate|begin|restart|resume)\s*$/.test(clauseBefore)) {
+    assertion = 'hypothetical'; status = 'conditional_future'; temporality = 'future';
   } else if (/(?:^|\b)(?:denies(?:\s+taking)?|denied\s+taking|not\s+taking|no\s+longer\s+taking|niega\s+(?:tomar|estar tomando)|no\s+toma)\s*$/.test(clauseBefore) || /^(?:currently\s+)?no$/.test(clauseBefore) || /\b(no|ni)\s+(toma|tomaba|recibe|recibia|usa|utiliza|esta tomando|est[aá] tomando)\b/.test(clauseBefore) ||
              /\bno\s+(?:toma|recibe|usa)[^.;]*\bni\b/.test(clauseBefore)) {
     assertion = 'negated'; status = 'not_taking'; temporality = 'current';
@@ -567,6 +584,7 @@ function classifyMedicationMention(noteText, mention, previousPosition) {
     /* "Sin amlodipino actualmente", "no longer taking X", "X: ya no lo toma" */
     assertion = 'negated'; status = 'not_taking'; temporality = 'current'; transition = 'explicit_absence';
   } else if (isGovernedDiscontinuation(clauseBefore, afterMentionClause(text, index, mention), afterMentionSentence(text, index, mention)) ||
+             (isContextTracer(mention.canonical) && /\b(?:stopped|discontinued)\s+(?:oral|intramuscular|im|injectable)\s*$/.test(clauseBefore)) ||
              /\b(tomo|tom[oó]|recibio|recibi[oó])\b/.test(clauseBefore) && /\bhasta\b/.test(sentence)) {
     assertion = 'affirmed'; status = 'discontinued'; temporality = 'historical';
     /* Past-only regimens or temporally qualified history are not evidence
@@ -645,6 +663,8 @@ function medicationExclusionReason(m) {
   if (m.superseded_by_transition) return 'superseded_by_explicit_medication_transition';
   if (m.status === 'never_started') return 'never_started';
   if (m.assertion === 'negated') return 'explicit_current_negation';
+  if (m.status === 'historical_administration') return 'historical_administration_not_current_intake';
+  if (m.status === 'historical_administration_uncertain') return 'historical_administration_unconfirmed';
   if (m.status === 'discontinued') return 'discontinued_or_historical_therapy';
   if (m.assertion === 'conditional' || m.assertion === 'hypothetical' || m.temporality === 'future') return 'future_conditional_or_hypothetical_mention';
   return 'not_currently_active';
@@ -1295,6 +1315,7 @@ function resolveClassifiedMentions(corrected, resolver) {
       m.assertion = st.assertion; m.status = st.status; m.temporality = st.temporality;
       m.state_transition = st.state_transition;
       m.route = documentedRilpivirineRoute(corrected, m, positions[i + 1]);
+      if (isContextTracer(m.canonical)) m.exposure_context = extractExposureContext(corrected, m, previous, next);
     });
   });
   /* Preserve every mention as evidence. Supersede earlier active mentions
@@ -1862,29 +1883,94 @@ function extractClinicalMeasurements(noteText) {
  * Returns null fields rather than guessing when nothing matches — a missing
  * dose/frequency must stay missing, never be invented.
  */
-function extractDosePosology(noteText, matchIndex, matchLength) {
-  /* Clinical notes in this tool's expected format list one drug per line
-     (bulleted). Confining the scan window to the current line prevents a
-     dose/frequency/PRN cue from a NEIGHBOURING drug's line from bleeding
-     into this one (e.g. "si precisa" on the previous line, or a dose on
-     the next line right after a drug with no explicit mg of its own). */
-  var lineEnd = noteText.indexOf('\n', matchIndex + matchLength);
-  if (lineEnd === -1) lineEnd = noteText.length;
-  var lineStart = noteText.lastIndexOf('\n', matchIndex);
-  lineStart = lineStart === -1 ? 0 : lineStart + 1;
+function isContextTracer(canonical) {
+  return ['cabotegravir', 'rilpivirine', 'dexamethasone'].indexOf(normalizeDrugText(canonical)) !== -1;
+}
 
-  var after = noteText.slice(matchIndex + matchLength, Math.min(lineEnd, matchIndex + matchLength + 70));
-  var around = noteText.slice(Math.max(lineStart, matchIndex - 20), Math.min(lineEnd, matchIndex + matchLength + 70));
+function medicationSegment(text, index, length, positions) {
+  var bounds = sentenceBounds(text, index, length);
+  var end = bounds.end, start = bounds.start;
+  var semi = text.lastIndexOf(';', index - 1);
+  if (semi >= start) start = semi + 1;
+  semi = text.indexOf(';', index + length);
+  if (semi !== -1 && semi < end) end = semi;
+  (positions || []).forEach(function (p) {
+    var pstart = p.index != null ? p.index : p.start;
+    var pend = p.end != null ? p.end : pstart + p.length;
+    if (pstart > index && pstart < end) end = pstart;
+    if (pstart < index && pend > start) start = pend;
+  });
+  // Only rightward qualifiers, and only before a competing clause/predicate.
+  var suffix = text.slice(index + length, end);
+  var cut = suffix.search(/\b(?:pero|but|however|although)\b|\b(?:y|and)\s+(?:toma|recibe|takes|taking|started|stopped|suspendio|suspendió|started|reinicio|reinició)\b/i);
+  if (cut >= 0) end = index + length + cut;
+  return { start: start, end: end, before: text.slice(start, index), after: text.slice(index + length, end) };
+}
 
-  var doseMatch = after.match(/\b(\d+(?:[.,]\d+)?)\s*(mg|mcg|microgramos|g|ui|comp(?:rimidos?)?|c[aá]psulas?|ml)\b/i);
-  var freqMatch = after.match(/\b(cada\s+\d+\s*(?:horas?|h)|c\/\d+\s*h|una?\s+vez\s+al\s+d[ií]a|al\s+d[ií]a|\d+\s*veces?\s+al\s+d[ií]a|\/24h|\/12h|\/8h)\b/i);
-  var prnMatch = /\b(si\s+precisa|si\s+necesario|a\s+demanda|prn|as\s+needed|when\s+needed)\b/i.test(around);
+function extractDosePosology(noteText, matchIndex, matchLength, positions) {
+  var seg = medicationSegment(noteText, matchIndex, matchLength, positions);
+  // A comma/conjunction before the following medication may introduce its route
+  // or qualifiers; never scan through the next recognised medication.
+  var after = seg.after;
+  var doseMatch = after.match(/^\s*[:(,\-]?\s*(\d+(?:[.,]\d+)?)\s*(mg|mcg|microgramos|g|ui|comp(?:rimidos?)?|c[aá]psulas?|ml)\b/i);
+  var freqMatch = after.match(/\b(cada\s+\d+\s*(?:horas?|h)|c\/\d+\s*h|una?\s+vez\s+al\s+d[ií]a|al\s+d[ií]a|\d+\s*veces?\s+al\s+d[ií]a|\/24h|\/12h|\/8h|once daily|twice daily|every\s+\d+\s+hours?|daily)\b/i);
+  var prnMatch = /\b(si\s+precisa|si\s+necesario|a\s+demanda|prn|as\s+needed|when\s+needed)\b/i.test(after);
+  return { dose: doseMatch ? doseMatch[1] + ' ' + doseMatch[2] : null,
+    frequency: freqMatch ? freqMatch[1] : null, prn: prnMatch };
+}
 
-  return {
-    dose: doseMatch ? (doseMatch[1] + ' ' + doseMatch[2]) : null,
-    frequency: freqMatch ? freqMatch[1] : null,
-    prn: prnMatch
-  };
+/* Additive evidence only: never consumed by evaluateCurrentInteractions.
+ * Offsets refer to normalized clinical text, not the uncorrected note. */
+function extractExposureContext(text, m, previous, next) {
+  var index = m.actual_start_index, length = mentionLength(m);
+  var seg = medicationSegment(text, index, length, [previous, next].filter(Boolean));
+  var evidence = text.slice(seg.start, seg.end);
+  var before = normalizeDrugText(seg.before), after = normalizeDrugText(seg.after);
+  var name = normalizeDrugText(m.original_mention || m.mention);
+  function field(value, origin) {
+    return { value: value, source: origin || 'clinical_note_normalized', evidence: evidence,
+      start: seg.start, end: seg.end, confidence: value === 'unknown' || value === 'conflicting' || value == null ? 'unresolved' : 'documented' };
+  }
+  var products = ['cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera'];
+  var product = products.indexOf(name) !== -1 ? name : 'unknown';
+  var routeTerms = { oral: '(?:oral|po|comprimidos?|tablets?)', intramuscular: '(?:intramuscular|im)',
+    intravenous: '(?:intravenosa?|intravenous|iv)', topical: '(?:topic[oa]|topical)', ophthalmic: '(?:gotas oculares|eye drops|ophthalmic|oftalmic[oa])' };
+  var routes = [];
+  var immediate = after.replace(/^\s*(?:\d+(?:[.,]\d+)?\s*mg\s+)?(?:via\s+)?/, '');
+  Object.keys(routeTerms).forEach(function (r) {
+    if (new RegExp('^' + routeTerms[r] + '\\b').test(immediate) ||
+        new RegExp('\\b' + routeTerms[r] + '$').test(before)) routes.push(r);
+  });
+  var fixed = ['cabenuva','rekambys'].indexOf(product) !== -1 ? 'intramuscular' :
+    ['edurant','juluca','odefsey','eviplera','complera'].indexOf(product) !== -1 ? 'oral' : null;
+  if (fixed && routes.indexOf(fixed) === -1) routes.push(fixed);
+  var uncertainRoute = /\b(?:or|o|unknown|desconocid[oa]|possible|posible|uncertain|no|not)\b/.test(after) || /\?/.test(seg.after);
+  var route = uncertainRoute ? 'unknown' : routes.length > 1 ? 'conflicting' : routes[0] || 'unknown';
+  var indication = /\b(?:para|for)\s+(?:prep|profilaxis preexposicion|pre.exposure prophylaxis)\b/.test(after) ? 'PrEP' :
+    /\b(?:para|for)\s+(?:vih|hiv|tar|art)\b/.test(after) ? 'TAR' : 'unknown';
+  if (/\b(?:prep|profilaxis preexposicion)\b/.test(after) && /\b(?:vih|hiv|tar|art)\b/.test(after)) indication = 'conflicting';
+  var single = /\b(?:dosis unica|single dose|one dose)\b/.test(after);
+  var repeated = /\b(?:una vez al dia|once daily|twice daily|daily|cada\s+\d+\s*h|(?:durante|for)\s+(?:[2-9]|\d{2,})\s*(?:dias?|days?|semanas?|weeks?)|varios dias|several days)\b/.test(after);
+  var ambiguousDuration = /\b(?:or|o|possible|posible|unknown|desconocid[oa])\b/.test(after) || /\?/.test(seg.after);
+  var course = ambiguousDuration || (single && repeated) ? 'conflicting' : single ? 'single' : repeated ? 'repeated' : 'unknown';
+  var posology = extractDosePosology(text,index,length,[previous,next].filter(Boolean));
+  var date = null, precision = 'unknown';
+  if (m.state_transition === 'historical_administration') {
+    var rawDate = seg.after.match(/\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})\b/);
+    var relative = seg.after.match(/\b(?:hace\s+\d+\s+(?:dias?|días?|semanas?|meses?|años?)|\d+\s+(?:days?|weeks?|months?|years?)\s+ago)\b/i);
+    if (rawDate) { date=rawDate[0]; precision='day_text'; }
+    else if (relative) { date=relative[0]; precision='relative_text'; }
+    else {
+      var partial = seg.after.match(/\b(?:\d{4}-\d{2}|\d{1,2}\/\d{4}|(?:en|in|el|on)\s+\d{4})\b/i);
+      if (partial) { date=partial[0]; precision='partial_text'; }
+    }
+  }
+  return { product: field(product), route: field(route, fixed && route === fixed && !uncertainRoute ? 'documented_product_or_explicit_route' : null),
+    indication: field(indication), dose: field(posology.dose), frequency: field(posology.frequency),
+    duration: field(course), last_administration: Object.assign(field(date), { precision: precision }),
+    historical_administration: m.state_transition === 'historical_administration',
+    // Clinical classifier keeps current status. No residual concentration inference.
+    status: m.status, temporality: m.temporality, mention_start: index, mention_end: index+length };
 }
 
 /* ============================================================
@@ -4154,7 +4240,7 @@ function buildCaseModel(noteText, kb, options) {
     var routes = uniqueStrings(exposures.map(function (x) { return x.route || 'unknown'; }));
     var route = routes.length === 1 && routes[0] !== 'unknown' ? routes[0] : null;
     var pos = positionByCanonical[canonical];
-    var posology = pos ? extractDosePosology(corrected, pos.index, pos.length) : { dose: null, frequency: null, prn: false };
+    var posology = pos ? extractDosePosology(corrected, pos.index, pos.length, medicationSpans) : { dose: null, frequency: null, prn: false };
     var startDate = pos ? extractMedicationStartDate(corrected, pos.index, pos.length) : null;
     var indication = indicationByCanonical[normalizeDrugText(canonical)];
     return {
@@ -4177,7 +4263,8 @@ function buildCaseModel(noteText, kb, options) {
       explicit_indication: indication && indication.found ? indication : null,
       source: m.match_type === 'combo_brand' ? 'inferred' : 'explicit',
       confidence: m.confidence || 'medium',
-      evidence_span: pos ? extractSentenceSnippet(corrected, pos.index, pos.length) : ''
+      evidence_span: pos ? extractSentenceSnippet(corrected, pos.index, pos.length) : '',
+      exposure_context: exposures.map(function (x) { return x.exposure_context; }).filter(Boolean)
     };
   });
 
@@ -4206,6 +4293,7 @@ function buildCaseModel(noteText, kb, options) {
         return condition ? condition[0].trim() : null;
       }()),
       route: m.route || null,
+      exposure_context: m.exposure_context || null,
       state_transition: m.state_transition || null,
       superseded_by_transition: m.superseded_by_transition || null,
       provenance: 'clinical_note'
