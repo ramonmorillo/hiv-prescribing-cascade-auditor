@@ -1,0 +1,54 @@
+'use strict';
+// Diagnostic snapshot, not an assertion of clinical correctness. No patient data.
+// Execute from repository root: node docs/validation/ddi-phase9b2-probe-2026-12-29.js > /tmp/9b2.jsonl
+const {CE,loadKB}=require('../../tests/helpers');
+const kb=loadKB('prod');
+const C='cabotegravir',R='rilpivirine',B='rifabutin',D='dexamethasone',F='rifampicin';
+const cases=[];
+const add=(id,es,en,active,route,context,goal)=>cases.push({id,es,en,active,route,context,goal});
+add('R01','Vocabria oral para VIH. Toma rifabutina.','Vocabria oral for HIV. Taking rifabutin.',[C,B],{[C]:'oral'},'TAR','documented oral CAB; verify complete regimen');
+add('R02','Vocabria intramuscular para VIH. Toma rifabutina.','Vocabria intramuscular for HIV. Taking rifabutin.',[C,B],{[C]:'intramuscular'},'TAR','documented IM CAB');
+add('R03','Apretude oral para PrEP. Toma rifabutina.','Apretude oral for PrEP. Taking rifabutin.',[C,B],{[C]:'oral'},'PrEP','documented oral CAB');
+add('R04','Apretude IM para PrEP. Toma rifabutina.','Apretude IM for PrEP. Taking rifabutin.',[C,B],{[C]:'intramuscular'},'PrEP','documented IM CAB');
+add('R05','Vocabria. Rifabutina.','Vocabria. Rifabutin.',[C,B],{[C]:null},'unknown','unknown route');
+add('R06','Apretude. Rifabutina.','Apretude. Rifabutin.',[C,B],{[C]:null},'unknown','unknown route');
+add('R07','Cabenuva. Rifabutina.','Cabenuva. Rifabutin.',[C,R,B],{[C]:'intramuscular',[R]:'intramuscular'},'TAR product','IM product label');
+add('R08','Rekambys. Rifabutina.','Rekambys. Rifabutin.',[R,B],{[R]:'intramuscular'},'TAR product','IM RPV');
+add('R09','Edurant. Rifabutina.','Edurant. Rifabutin.',[R,B],{[R]:'oral'},'TAR product','oral RPV');
+add('R10','Cabotegravir IM o oral. Rifabutina.','Cabotegravir IM or oral. Rifabutin.',[C,B],{[C]:null},'unknown','alternatives are not confirmed exposure');
+add('R11','Vocabria IM? Rifabutina.','Vocabria IM? Rifabutin.',[C,B],{[C]:null},'unknown','questioned route');
+add('R12','Apretude IM. Apretude oral. Rifabutina.','Apretude IM. Apretude oral. Rifabutin.',[C,B],{[C]:null},'mixed','ambiguous or mixed route; retain separate mentions');
+add('R13','Cabenuva oral. Rifabutina.','Cabenuva oral. Rifabutin.',[C,R,B],{[C]:null,[R]:null},'conflict','product-route conflict, no automatic suppression');
+add('R14','Odefsey. Rifabutina.','Odefsey. Rifabutin.',[R,'emtricitabine','tenofovir alafenamide',B],{[R]:'oral'},'TAR product','FDC distinct CI; existing TAF alert must not be hidden');
+add('R15','Juluca. Rifabutina.','Juluca. Rifabutin.',[R,'dolutegravir',B],{[R]:'oral'},'TAR product','FDC-specific management');
+add('R16','Eviplera. Rifabutina.','Eviplera. Rifabutin.',[R,'emtricitabine','tenofovir disoproxil fumarate',B],{[R]:'oral'},'TAR product','FDC-specific management');
+add('D01','Edurant. Dexametasona 4 mg oral dosis única.','Edurant. Dexamethasone 4 mg oral single dose.',[R,D],{[D]:'oral'},'single systemic','single-dose exception requires explicit evidence');
+add('D02','Rekambys. Dexametasona 4 mg oral una vez al día durante 3 días.','Rekambys. Dexamethasone 4 mg oral once daily for 3 days.',[R,D],{[D]:'oral'},'repeated systemic','multiple systemic doses');
+add('D03','Cabenuva. Dexametasona IV durante 3 días.','Cabenuva. Dexamethasone IV for 3 days.',[C,R,D],{[D]:'intravenous'},'repeated systemic','documented IV, repeated');
+add('D04','Rekambys. Dexametasona tópica.','Rekambys. Topical dexamethasone.',[R,D],{[D]:'topical'},'local','not the systemic CI as stated in label');
+add('D05','Dexametasona gotas oculares. Rekambys.','Dexamethasone eye drops. Rekambys.',[R,D],{[D]:'ophthalmic'},'local','ophthalmic formulation');
+add('D06','Cabenuva. Dexametasona.','Cabenuva. Dexamethasone.',[C,R,D],{[D]:null},'unknown','unknown route and duration, conditional review');
+add('D07','Edurant. Dexametasona oral.','Edurant. Dexamethasone oral.',[R,D],{[D]:'oral'},'unknown duration','oral alone not proof of repeated course');
+add('D08','Edurant. Dexametasona oral dosis única o varios días.','Edurant. Dexamethasone oral single dose or several days.',[R,D],{},'conflict','ambiguous duration cannot qualify for exception');
+add('D09','Apretude IM. Dexametasona oral durante 3 días.','Apretude IM. Dexamethasone oral for 3 days.',[C,D],{[C]:'intramuscular',[D]:'oral'},'CAB only','no RPV CI by extrapolation');
+add('D10','Cabenuva. No toma dexametasona.','Cabenuva. No dexamethasone.',[C,R],{},'negative','negation cannot activate current pair');
+add('D11','Edurant. Suspendió dexametasona; reinició dexametasona.','Edurant. Stopped dexamethasone; restarted dexamethasone.',[R,D],{},'restart unknown','preserve restart; no inferred duration');
+add('D12','Edurant. Dexametasona. Dexametasona.','Edurant. Dexamethasone. Dexamethasone.',[R,D],{},'duplicate','repeated mentions not repeated doses');
+add('D13','Edurant. Dexametasona. Metformina 500 mg una vez al día durante 3 días.','Edurant. Dexamethasone. Metformin 500 mg once daily for 3 days.',[R,D,'metformin'],{[D]:null},'neighbouring drug','dose/duration cannot migrate across medication boundary');
+add('H01','Suspendió Cabenuva. Toma rifampicina.','Stopped Cabenuva. Taking rifampicin.',[F],{},'residual unknown date','not current CAB/RPV; possible depot history requires review, not CI current');
+add('H02','Suspendió Cabenuva. Última inyección de Cabenuva el 15/11/2026. Toma rifampicina.','Stopped Cabenuva. Last injection of Cabenuva on 2026-11-15. Taking rifampicin.',[F],{},'residual documented last dose','historical administration is not restart');
+add('H03','Suspendió Rekambys. Última inyección de Rekambys el 15/11/2024. Toma rifabutina.','Stopped Rekambys. Last injection of Rekambys on 2024-11-15. Taking rifabutin.',[B],{},'residual two years','no automatic clearance threshold');
+add('H04','No toma Cabenuva; nunca lo recibió. Toma rifabutina.','No Cabenuva; never received it. Taking rifabutin.',[B],{},'never administered','do not infer residual from negation');
+add('H05','Se plantea iniciar Cabenuva. Toma rifabutina.','Plans to start Cabenuva. Taking rifabutin.',[B],{},'future','avoid current alert or residual');
+add('H06','Suspendió Edurant oral. Toma rifabutina.','Stopped oral Edurant. Taking rifabutin.',[B],{},'oral history','not evidence of depot administration');
+add('H07','Suspendió Cabenuva; reinició Cabenuva. Toma rifampicina.','Stopped Cabenuva; restarted Cabenuva. Taking rifampicin.',[C,R,F],{[C]:'intramuscular',[R]:'intramuscular'},'restart','active rule remains');
+add('H08','Suspendió Apretude. Última inyección de Apretude hace 2 meses. Toma rifabutina.','Stopped Apretude. Last injection of Apretude 2 months ago. Taking rifabutin.',[B],{},'residual relative date','historic administration is not restart; retain uncertainty');
+add('H09','Cabenuva. Suspendió rifabutina.','Cabenuva. Stopped rifabutin.',[C,R],{},'inducer stopped','not an active pair; possible persistent induction requires contextual review');
+add('H10','Cabenuva. No se suspendió rifabutina.','Cabenuva. Rifabutin was not discontinued.',[C,R,B],{},'negated stop','preserve current exposure');
+for(const c of cases)for(const lang of ['es','en']){
+ const note=c[lang],m=CE.buildCaseModel(note,kb,{lang});
+ const active=m.activeMedications.map(x=>x.normalized_name).sort();
+ const routeOK=Object.entries(c.route).every(([name,route])=>m.activeMedications.some(x=>x.normalized_name===name&&x.route===route));
+ const select=x=>({name:x.normalized_name,brand:x.brand??null,original:x.original_text,route:x.route??null,dose:x.dose??null,frequency:x.frequency??null,prn:x.prn??null,indication:x.explicit_indication?.reason_text??null,start_date:x.start_date??null,end_date:x.end_date??null,status:x.status,temporality:x.temporality,active_for_clinical_reasoning:x.active_for_clinical_reasoning??null,evidence:x.evidence_span??null});
+ console.log(JSON.stringify({id:c.id,lang,note,goal:c.goal,context_for_future_review:c.context,target_active:c.active.slice().sort(),target_route:c.route,active:active,active_target_met:JSON.stringify(active)===JSON.stringify(c.active.slice().sort()),route_target_met:routeOK,active_details:m.activeMedications.map(select),inactive_details:m.inactiveOrNegatedMedications.map(select),interactions:m.currentInteractions.map(x=>({id:x.id,severity:x.severity,priority:x.alert_priority??null})),missing_information:m.missingInformation?.map(x=>x.type)??[]}));
+}
