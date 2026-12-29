@@ -1,7 +1,7 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Drug name normalization dictionary for prescribing cascade detection. Maps spelling variants, Spanish INNs, common brand names, and abbreviations to a canonical English generic name.",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-29",
   "entries": [
     {
       "canonical": "amlodipine",
@@ -3189,6 +3189,20 @@
         "sintrom"
       ],
       "review_status": "pending_clinical_validation"
+    },
+    {
+      "canonical": "oxcarbazepine",
+      "drug_class": "Antiepileptic",
+      "variants": [
+        "oxcarbazepina"
+      ]
+    },
+    {
+      "canonical": "rifapentine",
+      "drug_class": "Antitubercular / Rifamycin",
+      "variants": [
+        "rifapentina"
+      ]
     }
   ],
   "pharmacological_properties_note": "pharmacological_properties describe clinically relevant effects independent of the therapeutic class label (e.g. 'sedative' for trazodone, classified as an antidepressant/SARI). They are used for safety alerts (concomitant sedatives), never to infer an indication or a diagnosis."
