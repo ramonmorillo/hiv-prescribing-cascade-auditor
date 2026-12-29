@@ -26,6 +26,7 @@ const suites = [
   './ddi-block4.test.js',
   './ddi-block5.test.js',
   './ddi-block6.test.js',
+  './ddi-phase9a.test.js',
   './multi-candidate-cascades.test.js',
   './final-adjustments.test.js',
   './static-i18n.test.js',
