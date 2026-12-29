@@ -18,7 +18,7 @@
     'potential_clinical_relevance', 'knowledge_validation_status',
     'automated_classification', 'professional_validation',
     'classification_reason', 'temporal_support', 'clinical_recommendation',
-    'input_provenance_json', 'clinical_problems_json', 'drug_interactions_json', 'limitations_json'
+    'input_provenance_json', 'clinical_problems_json', 'drug_interactions_json', 'limitations_json', 'medication_exposure_context_json'
   ];
 
   var SEVERITY_LABELS = {
@@ -281,7 +281,7 @@
         candidate.temporal_support, candidate.clinical_recommendation,
         JSON.stringify(candidate.input_provenance || {})
       ] : ['', '', '', '', '', '', '', '', '', '', '', '', '', ''];
-      rows.push(common.concat(specific, [JSON.stringify(report.clinical_problems || []), JSON.stringify(report.drug_interactions || []), JSON.stringify(report.limitations || [])]).map(csvCell).join(','));
+      rows.push(common.concat(specific, [JSON.stringify(report.clinical_problems || []), JSON.stringify(report.drug_interactions || []), JSON.stringify(report.limitations || []), JSON.stringify(report.medication_exposure_context || [])]).map(csvCell).join(','));
     });
     return rows.join('\r\n');
   }
@@ -305,6 +305,15 @@
     lines.push((en ? '- Pending professional review: ' : '- Pendientes de revisión profesional: ') + (summary.unreviewed || 0));
     lines.push((en ? '- Professionally discarded: ' : '- Descartados profesionalmente: ') + (summary.professionally_discarded || 0));
     lines.push((en ? '- Effective medications: ' : '- Medicación efectiva: ') + (list(report.drugs_detected).join(', ') || (en ? 'None' : 'Ninguna')));
+    if (list(report.medication_exposure_context).length) {
+      lines.push(en ? 'EXPOSURE CONTEXT (review only, not applied to interaction rules)' : 'CONTEXTO DE EXPOSICIÓN (solo revisión, no aplicado a reglas de interacción)');
+      list(report.medication_exposure_context).forEach(function (m) {
+        list(m.episodes).forEach(function (ep) {
+          var fields = ['product','route','indication','dose','frequency','duration','last_administration'];
+          lines.push('- ' + m.medication + (m.current === false ? (en ? ' [non-current mention]' : ' [mención no activa]') : '') + ': ' + fields.map(function (f) { var v=ep[f]; return f + '=' + (v && v.value != null ? v.value : '—') + (v && v.source === 'professional_review' ? (en ? ' [professional review]' : ' [revisión profesional]') : ''); }).join('; '));
+        });
+      });
+    }
     var interactionSummary = report.interaction_summary || { total: 0, contraindicated: 0 };
     lines.push((en ? '- Drug-drug interaction alerts: ' : '- Alertas de interacción: ') + interactionSummary.total +
       (en ? ' (contraindicated: ' : ' (contraindicadas: ') + interactionSummary.contraindicated + ')' + ((interactionSummary.maximum_priority_unconfirmed || 0) ? (en ? ' — maximum priority requiring verification: ' : ' — prioridad máxima que requiere verificación: ') + interactionSummary.maximum_priority_unconfirmed : ''));
