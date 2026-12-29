@@ -25,7 +25,7 @@ if(kb.ddiWatchlist.version==='1.7.0' && owners.size!==311) throw Error('Expected
 if(kb.ddiWatchlist.version==='1.8.0' && owners.size!==312) throw Error('Expected 312 non-excluded pairs, got '+owners.size);
 if(kb.ddiWatchlist.version==='1.9.0' && owners.size!==314) throw Error('Expected 314 non-excluded pairs, got '+owners.size);
 if(kb.ddiWatchlist.version==='1.10.0' && owners.size!==318) throw Error('Expected 318 non-excluded pairs, got '+owners.size);
-if(kb.ddiWatchlist.version==='1.11.0' && owners.size!==320) throw Error('Expected 320 non-excluded pairs, got '+owners.size);
+if(['1.11.0','1.12.0'].includes(kb.ddiWatchlist.version) && owners.size!==320) throw Error('Expected 320 non-excluded pairs, got '+owners.size);
 const scenarios=[
  ['S01','es','Toma dolutegravir. No se suspendió metformina.',{active:['metformin'],present:['DDI003']}],
  ['S02','es','Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.',{active:['metformin'],present:['DDI003']}],

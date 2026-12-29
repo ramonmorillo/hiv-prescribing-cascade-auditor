@@ -1,5 +1,9 @@
 # Knowledge Base Changelog
 
+## Unreleased — DDI fase 9A (v1.12.0, 2026-12-29)
+
+- Correcciones conservadoras aprobadas tras PR92/93 (15 reglas). 59 activas y 320 parejas sin altas ni bajas. Mecanismo, orientación y gravedad por par; hipérico, QT, azoles, riluzol, bedaquilina y fijadores de fosfato. Revisión farmacéutica individual y validación independiente pendientes; nuevas coberturas CAB/RPV y demás candidatas fuera de alcance. Véase docs/validation/ddi-phase9a-implementation-2026-12-29.md.
+
 ## Unreleased — DDI bloque 6 (v1.11.0, 2026-12-28)
 
 - Ocho reglas (DDI004/012/015/018/031/039/041/044) aprobadas tras PR89; 59 activas, 320 pares (+4, −2). Corrección de anticoagulación, hormonas, rifampicina, vía RPV y potenciación ATV. Cabenuva coenvase CAB/RPV IM reconocido; falta cobertura de determinados inductores con CAB/RPV, pendiente de aprobación específica, no apto para declarar validación clínica. Sin ajuste ni sustitución automáticos; revisión independiente pendiente. Véase docs/validation/ddi-block6-implementation-2026-12-28.md.

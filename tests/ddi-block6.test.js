@@ -7,7 +7,7 @@ function run(){
  reset();console.log('== ddi-block6.test.js ==');
  const kb=loadKB('prod'), rules=kb.ddiWatchlist.interactions.filter(r=>r.status!=='merged');
  assertEqual('DEV/PROD identical',loadKB('dev').ddiWatchlist,kb.ddiWatchlist);
- assertEqual('KB version',kb.ddiWatchlist.version,'1.11.0');assertEqual('active IDs',rules.length,59);
+ assertEqual('KB version',kb.ddiWatchlist.version,'1.12.0');assertEqual('active IDs',rules.length,59);
  const ruleIds=['DDI004','DDI012','DDI015','DDI018','DDI031','DDI039','DDI041','DDI044'];
  const exclude=(r,a,b)=>(r.excluded_pairs||[]).some(([x,y])=>x===a&&y===b);
  assertEqual('all unique pairs',rules.reduce((n,r)=>n+r.participants_a.flatMap(a=>r.participants_b.filter(b=>!exclude(r,a,b)&&a!==b)).length,0),320);
