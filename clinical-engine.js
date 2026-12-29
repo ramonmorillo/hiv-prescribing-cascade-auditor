@@ -2446,7 +2446,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     // Blocks 4–5: actual pair severity and clinical review priority are separate.
     // Sildenafil indication, midazolam route and booster regimen are not inferred from free text.
     // Phase 9A: no new eligible pairs; only approved pair-specific presentation.
-    var phase9a = ['DDI009', 'DDI024', 'DDI027', 'DDI030', 'DDI033', 'DDI036', 'DDI038', 'DDI042', 'DDI047', 'DDI048', 'DDI050', 'DDI055', 'DDI057', 'DDI058', 'DDI059'].indexOf(rule.id) !== -1;
+    var phase9a = ['DDI009', 'DDI024', 'DDI027', 'DDI030', 'DDI033', 'DDI036', 'DDI038', 'DDI042', 'DDI047', 'DDI048', 'DDI050', 'DDI055', 'DDI057', 'DDI058', 'DDI059', 'DDI062'].indexOf(rule.id) !== -1;
     if ((phase9a || ['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060', 'DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1) && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
       // Block 6: only evidence linked to current exposure can resolve context.
