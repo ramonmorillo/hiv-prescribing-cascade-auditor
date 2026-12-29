@@ -2445,7 +2445,9 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     }
     // Blocks 4–5: actual pair severity and clinical review priority are separate.
     // Sildenafil indication, midazolam route and booster regimen are not inferred from free text.
-    if (['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060', 'DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1 && rule.pair_guidance) {
+    // Phase 9A: no new eligible pairs; only approved pair-specific presentation.
+    var phase9a = ['DDI009', 'DDI024', 'DDI027', 'DDI030', 'DDI033', 'DDI036', 'DDI038', 'DDI042', 'DDI047', 'DDI048', 'DDI050', 'DDI055', 'DDI057', 'DDI058', 'DDI059'].indexOf(rule.id) !== -1;
+    if ((phase9a || ['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060', 'DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1) && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
       // Block 6: only evidence linked to current exposure can resolve context.
       // Independently mentioned boosters do not confirm a specific regimen.
@@ -2495,7 +2497,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
         result['management_' + lang] = rule['management_' + lang] + ' ' + result.active_pair_guidance.map(function (g) {
           return g.a + ' + ' + g.b.join(', ') + ': ' + g[lang];
         }).join(' ');
-        if (rule.id === 'DDI035') {
+        if (rule.id === 'DDI035' || phase9a) {
           ['mechanism', 'consequence'].forEach(function (field) {
             var key = field + '_' + lang;
             result[key] = result.active_pair_guidance.map(function (g) {
@@ -2504,7 +2506,13 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
           });
         }
         if (result.alert_priority === 'MAXIMUM' && result.severity !== 'CONTRAINDICATED') {
-          if (rule.id === 'DDI005') {
+          if (phase9a) {
+            var conditional9a = result.regulatory_statuses.indexOf('conditional_contraindication') !== -1;
+            result['severity_label_' + lang] = conditional9a
+              ? (lang === 'es' ? 'Contraindicación condicionada — verificar contexto' : 'Conditional contraindication — verify context')
+              : (lang === 'es' ? 'Interacción mayor — revisión prioritaria' : 'Major interaction — priority review');
+            result['applicability_note_' + lang] += lang === 'es' ? ' Prioridad máxima; verificar la ficha y el contexto, sin inferir contraindicación universal.' : ' Maximum priority; verify product information and context, without assuming universal contraindication.';
+          } else if (rule.id === 'DDI005') {
             result['severity_label_' + lang] = lang === 'es' ? 'Contraindicación condicionada a vía — verificar' : 'Contraindication depends on route — verify';
             result['applicability_note_' + lang] += lang === 'es' ? ' La vía de midazolam no se verifica: CI oral; la vía parenteral requiere vigilancia intensiva. No es una contraindicación confirmada para toda vía.' : ' Midazolam route is not verified: oral use is contraindicated; parenteral use requires intensive monitoring. Not a confirmed contraindication for every route.';
           } else if (rule.id === 'DDI002') {
