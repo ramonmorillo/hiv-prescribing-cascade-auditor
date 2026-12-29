@@ -44,6 +44,10 @@ function run(){
   extra=inspect(es?'Oral dexametasona 2 mg si precisa.':'Oral dexamethasone 2 mg as needed.');
   assertEqual(l+' route before name',contextRoute(by(extra,'dexamethasone')),'oral');
   assertEqual(l+' bounded dose and PRN',[by(extra,'dexamethasone').dose,by(extra,'dexamethasone').prn],['2 mg',true]);
+  extra=inspect(es?'Dexametasona no dosis única.':'Dexamethasone not a single dose.');
+  assertEqual(l+' negated course not asserted',by(extra,'dexamethasone').exposure_context[0].duration.value,'unknown');
+  extra=inspect(es?'Vocabria no para PrEP.':'Vocabria not for PrEP.');
+  assertEqual(l+' negated indication not asserted',by(extra,'cabotegravir').exposure_context[0].indication.value,'unknown');
   const rif=es?'Rifampicina.':'Rifampicin.';
   const last=es?'Última inyección de Cabenuva':'Last injection of Cabenuva';
   extra=inspect(last+' 2025-11. '+rif);
