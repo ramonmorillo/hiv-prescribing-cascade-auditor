@@ -7,7 +7,7 @@ function run(){
  reset();console.log('== ddi-block3.test.js ==');
  const kb=loadKB('prod');assertEqual('DEV/PROD identical',loadKB('dev').ddiWatchlist,kb.ddiWatchlist);
  const rules=kb.ddiWatchlist.interactions.filter(r=>r.status!=='merged');
- assertEqual('version',kb.ddiWatchlist.version,'1.14.0');assertEqual('active IDs',rules.length,62);
+ assertEqual('version',kb.ddiWatchlist.version,'1.15.0');assertEqual('active IDs',rules.length,65);
  const expected={DDI006:'MAJOR',DDI016:'CONTRAINDICATED',DDI023:'MAJOR',DDI025:'MAJOR',DDI026:'CONTRAINDICATED',DDI043:'MAJOR',DDI052:'MAJOR',DDI061:'MODERATE'};
  for(const [id,severity] of Object.entries(expected)){
   let r=rules.find(x=>x.id===id);assertEqual(id+' base severity',r.severity,severity);
