@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — DDI fase 9B.2b (v1.14.0, 2026-12-30)
+
+- Autorización expresa, DDI063/064 (62 reglas activas, 336 parejas): CAB/RPV–rifabutina y RPV–dexametasona por contexto. DDI053 conservada en KB y evidencias de Odefsey/rifabutina. Aviso de posible exposición residual separado; no reactivar medicación, no inferir aclaramiento ni ajustar tratamiento. Validación farmacéutica independiente pendiente.
+
 ## Unreleased — DDI fase 9B.2a (2026-12-29)
 
 - Conciliación técnica del historial de administración CAB/RPV/dexametasona y extracción por episodio de contexto separado de las reglas. KB 1.13.0 intacta (60 reglas, 333 parejas). Revisión profesional de episodios activos, evidencia histórica y exportación aditiva; sin inferencia de exposición residual ni nuevas reglas. Validación farmacéutica independiente pendiente. Véase docs/validation/ddi-phase9b2a-implementation-2026-12-29.md.
