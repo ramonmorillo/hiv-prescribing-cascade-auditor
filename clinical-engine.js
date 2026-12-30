@@ -551,7 +551,13 @@ function classifyMedicationMention(noteText, mention, previousPosition) {
   if (deniedWithdrawal || continuedDespiteProposal) {
     transition = 'confirmed_continuation';
   } else if (isContextTracer(mention.canonical) &&
-      /^(?:(?:proxima|ultima)\s+inyeccion(?:\s+de)?|(?:next|last)\s+injection(?:\s+of)?)$/.test(clauseBefore) &&
+      /^(?:no(?:\s+consta|\s+documented)?|not documented|unknown)\s+(?:(?:ultima|last)\s+)?(?:inyeccion|administracion|injection|administration)(?:\s+(?:de|of))?$/.test(clauseBefore)) {
+    assertion = 'hypothetical'; status = 'historical_administration_uncertain'; temporality = 'historical'; transition = status;
+  } else if (isContextTracer(mention.canonical) &&
+      /^(?:nunca\s+(?:se\s+)?iniciad[oa]|never\s+started)\b/.test(after)) {
+    assertion = 'negated'; status = 'never_started'; temporality = 'historical';
+  } else if (isContextTracer(mention.canonical) &&
+      /^(?:(?:proxima|ultima)\s+(?:inyeccion|administracion)(?:\s+de)?|(?:next|last)\s+(?:injection|administration)(?:\s+of)?)$/.test(clauseBefore) &&
       (/^(?:proxima|next)\b/.test(clauseBefore) || /\b(?:prevista|programada|planned|scheduled|will)\b/.test(after))) {
     assertion = 'hypothetical'; status = 'conditional_future'; temporality = 'future';
   } else if (isContextTracer(mention.canonical) &&
@@ -1919,7 +1925,7 @@ function extractDosePosology(noteText, matchIndex, matchLength, positions) {
     frequency: freqMatch ? freqMatch[1] : null, prn: prnMatch };
 }
 
-/* Additive evidence only: never consumed by evaluateCurrentInteractions.
+/* Episode evidence consumed only by phase 9B.2b new rules.
  * Offsets refer to normalized clinical text, not the uncorrected note. */
 function extractExposureContext(text, m, previous, next) {
   var index = m.actual_start_index, length = mentionLength(m);
@@ -1940,6 +1946,11 @@ function extractExposureContext(text, m, previous, next) {
   Object.keys(routeTerms).forEach(function (r) {
     if (new RegExp('^' + routeTerms[r] + '\\b').test(immediate) ||
         new RegExp('\\b' + routeTerms[r] + '$').test(before)) routes.push(r);
+  });
+  // Once an immediate route is detected, a second explicit distinct route
+  // in the same bounded segment is contradictory rather than a local exception.
+  if (routes.length) Object.keys(routeTerms).forEach(function(r) {
+    if (routes.indexOf(r) === -1 && new RegExp('\\b' + routeTerms[r] + '\\b').test(after)) routes.push(r);
   });
   var fixed = ['cabenuva','rekambys'].indexOf(product) !== -1 ? 'intramuscular' :
     ['edurant','juluca','odefsey','eviplera','complera'].indexOf(product) !== -1 ? 'oral' : null;
@@ -2396,6 +2407,126 @@ var DDI_SEVERITY_RANK = { CONTRAINDICATED: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
  * exact canonical participant on both sides; class matching is only available
  * to rules explicitly marked class_based. Results are ordered by severity so
  * every surface lists contraindications first. */
+/* Phase 9B.2b: only the two approved new interaction rules consume the
+ * episode-specific fields. Unknown context never proves a contraindication
+ * and never suppresses a candidate. The historical warning is separate. */
+function episodeValue(e, field) {
+  return e && e[field] && e[field].value || 'unknown';
+}
+function exposureEpisodes(meds, name) {
+  var rows = meds.filter(function (m) { return normalizeDrugText(m.normalized_name) === name; });
+  return rows.reduce(function (out, m) {
+    return out.concat(Array.isArray(m.exposure_context) && m.exposure_context.length ? m.exposure_context : [{}]);
+  }, []);
+}
+function dexContext(e) {
+  var route = episodeValue(e, 'route'), course = episodeValue(e, 'duration');
+  if (['topical','ophthalmic'].indexOf(route) !== -1) return 'local_exception';
+  if (['oral','intramuscular','intravenous'].indexOf(route) !== -1) {
+    if (course === 'single') return 'single_exception';
+    if (course === 'repeated') return 'contraindicated';
+  }
+  return 'uncertain';
+}
+function evaluatePhase9b2b(results, meds, exclusions) {
+  var rank = {CONTRAINDICATED:4, MAJOR:3, MODERATE:2, MINOR:1};
+  var priority = {MAXIMUM:4, MAJOR:3, MODERATE:2, MINOR:1};
+  var odefsey = false;
+  function val(e, f) { return episodeValue(e, f); }
+  var taf = meds.some(function (m) { return normalizeDrugText(m.normalized_name) === 'tenofovir alafenamide' && normalizeDrugText(m.brand) === 'odefsey'; });
+  var hasRpv = meds.some(function (m) { return normalizeDrugText(m.normalized_name) === 'rilpivirine'; });
+  function rifContext(a,e) {
+    var p=val(e,'product'), r=val(e,'route'), i=val(e,'indication');
+    if (a === 'rilpivirine') {
+      if (r === 'intramuscular' && ['unknown','rekambys','cabenuva'].indexOf(p)!==-1) return 'contraindicated';
+      if (p === 'odefsey' && r === 'oral' && taf) { odefsey=true; return 'contraindicated'; }
+      if (r === 'oral' && ['edurant','juluca','eviplera'].indexOf(p)!==-1) return 'rpv_oral';
+      return 'uncertain';
+    }
+    if (r === 'intramuscular' && p === 'cabenuva' && hasRpv) return 'contraindicated';
+    if (i === 'conflicting' || (p === 'vocabria' && i === 'PrEP') || (p === 'apretude' && i === 'TAR')) return 'uncertain';
+    if (r === 'intramuscular' && p === 'vocabria') return 'cab_tar';
+    if (r === 'intramuscular' && p === 'apretude') return 'cab_prep';
+    if (r === 'oral' && ['vocabria','apretude','unknown'].indexOf(p)!==-1) return 'cab_oral';
+    return 'uncertain';
+  }
+  var mapped = results.map(function (r) {
+    if (['DDI063','DDI064'].indexOf(r.id) === -1) return r;
+    var pairs=[];
+    r.active_participants_a.forEach(function(a) {
+      var eps=exposureEpisodes(meds,r.id==='DDI063'?a:'dexamethasone');
+      var decisions=eps.map(function(e){return r.id==='DDI063'?rifContext(a,e):dexContext(e);});
+      // Multiple explicitly single-dose records are not proof of a repeated
+      // course, nor sufficient proof that there was only one administration.
+      if (r.id==='DDI064' && decisions.filter(function(d){return d==='single_exception';}).length>1)
+        decisions=decisions.map(function(d){return d==='single_exception'?'uncertain':d;});
+      var relevant=decisions.filter(function(d){return d!=='local_exception'&&d!=='single_exception';});
+      if (!relevant.length) {
+        if (Array.isArray(exclusions)) exclusions.push({rule_id:r.id,reason:'documented_single_or_local_dexamethasone',participants:[a,'dexamethasone'],context_evidence:eps,sources:r.review_sources,review_status:'pending_independent_clinical_validation',
+          applicability_note_es:'Excepción documentada a la contraindicación de dexametasona sistémica repetida; no acredita ausencia de otras interacciones.',
+          applicability_note_en:'Documented exception to the repeated systemic dexamethasone contraindication; does not establish absence of other interactions.'});
+        return;
+      }
+      var variants=uniqueStrings(relevant).map(function(d){return r.context_variants[d]||r.context_variants.uncertain;});
+      var g=Object.assign({},variants.reduce(function(x,y){return rank[y.severity]>rank[x.severity]?y:x;}));
+      g.alert_priority=variants.reduce(function(x,y){return priority[y.alert_priority]>priority[x]?y.alert_priority:x;},g.alert_priority);
+      g.es=variants.map(function(v){return v.es;}).join(' '); g.en=variants.map(function(v){return v.en;}).join(' ');
+      g.sources=uniqueStrings(variants.reduce(function(x,y){return x.concat(y.sources);},[]));
+      g.a=a;g.b=r.active_participants_b;g.context_decisions=decisions;g.context_evidence=eps;
+      g.regulatory_statuses=uniqueStrings(variants.map(function(v){return v.regulatory_status;}));
+      pairs.push(g);
+    });
+    if(!pairs.length)return null;
+    r.active_pair_guidance=pairs;
+    r.severity=pairs.reduce(function(x,y){return rank[y.severity]>rank[x]?y.severity:x;},pairs[0].severity);
+    r.alert_priority=pairs.reduce(function(x,y){return priority[y.alert_priority]>priority[x]?y.alert_priority:x;},pairs[0].alert_priority);
+    r.regulatory_statuses=uniqueStrings(pairs.reduce(function(x,y){return x.concat(y.regulatory_statuses);},[]));
+    ['es','en'].forEach(function(l){
+      r['management_'+l]=pairs.map(function(g){return g.a+': '+g[l];}).join(' ')+' '+r['management_'+l];
+      if(r.alert_priority==='MAXIMUM'&&r.severity!=='CONTRAINDICATED')r['severity_label_'+l]=l==='es'?'Prioridad máxima — verificar contexto':'Maximum priority — verify context';
+    });
+    return r;
+  }).filter(Boolean);
+  // One Odefsey/rifabutin card: preserve DDI053 provenance and all its
+  // other active pairs rather than replacing the TAF rule globally.
+  if(odefsey) {
+    var target=mapped.find(function(r){return r.id==='DDI063';}), old=mapped.find(function(r){return r.id==='DDI053';});
+    if(target&&old&&old.active_participants_b.indexOf('rifabutin')!==-1) {
+      target.supporting_interactions=[{id:old.id,participants:['tenofovir alafenamide','rifabutin'],mechanism_es:old.mechanism_es,mechanism_en:old.mechanism_en,review_sources:old.review_sources}];
+      target.active_participants_a=uniqueStrings(target.active_participants_a.concat(['tenofovir alafenamide']));
+      target.active_participants=uniqueStrings(target.active_participants.concat(['tenofovir alafenamide']));
+      target.mechanism_es+=' Odefsey: inducción de P-gp y menor exposición a TAF (DDI053).';
+      target.mechanism_en+=' Odefsey: P-gp induction and reduced TAF exposure (DDI053).';
+      target.management_es+=' Evidencia DDI053 integrada en esta señal del régimen Odefsey.';
+      target.management_en+=' DDI053 evidence incorporated into this Odefsey regimen signal.';
+      old.active_participants_b=old.active_participants_b.filter(function(x){return x!=='rifabutin';});
+      old.active_participants=uniqueStrings(old.active_participants_a.concat(old.active_participants_b));
+      if(!old.active_participants_b.length)mapped=mapped.filter(function(x){return x!==old;});
+    }
+  }
+  return mapped;
+}
+function residualExposureWarnings(kb, mentions, meds) {
+  if (!((kb||{}).ddiWatchlist||{}).interactions || !kb.ddiWatchlist.interactions.some(function(x){return x.id==='DDI063';})) return [];
+  var names=meds.map(function(m){return normalizeDrugText(m.normalized_name);});
+  var records=[];
+  mentions.forEach(function(m){
+    var a=normalizeDrugText(m.normalized_name), e=m.exposure_context;
+    if(['cabotegravir','rilpivirine'].indexOf(a)===-1||!e||m.assertion!=='affirmed'||m.status!=='historical_administration')return;
+    var p=episodeValue(e,'product'), route=episodeValue(e,'route');
+    var injection=/\b(?:ultima inyeccion|last injection)\b/.test(normalizeDrugText(e.product.evidence||''));
+    if(route!=='intramuscular' && !(route==='unknown'&&injection&&['vocabria','apretude','cabenuva','rekambys'].indexOf(p)!==-1))return;
+    var relevant=names.filter(function(n){return ['rifampicin','rifapentine','rifabutin','carbamazepine','oxcarbazepine','phenytoin','phenobarbital','hypericum'].indexOf(n)!==-1;});
+    if(a==='rilpivirine'&&names.indexOf('dexamethasone')!==-1&&exposureEpisodes(meds,'dexamethasone').some(function(d){return ['contraindicated','uncertain'].indexOf(dexContext(d))!==-1;}))relevant.push('dexamethasone');
+    if(relevant.length)records.push({ingredient:a,context:e,current_relevant_medications:uniqueStrings(relevant)});
+  });
+  if(!records.length)return [];
+  return [{type:'possible_residual_exposure',finding_category:'pharmacotherapy_safety',historical_exposure:records,review_status:'pending_independent_clinical_validation',
+    sources:['https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html','https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html','https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html'],
+    message_es:'Posible exposición residual a antirretroviral inyectable documentado en el historial ('+uniqueStrings(records.map(function(r){return r.ingredient;})).join(', ')+') con medicación actual relevante ('+uniqueStrings(records.reduce(function(a,r){return a.concat(r.current_relevant_medications);},[])).join(', ')+'). Confirmar última administración, régimen y relevancia con el equipo asistencial. No es una interacción actual confirmada ni se estima concentración o fecha de aclaramiento.',
+    message_en:'Possible residual exposure to an injectable antiretroviral documented in history ('+uniqueStrings(records.map(function(r){return r.ingredient;})).join(', ')+') with relevant current medication ('+uniqueStrings(records.reduce(function(a,r){return a.concat(r.current_relevant_medications);},[])).join(', ')+'). Verify last administration, regimen and relevance with the care team. Not a confirmed current interaction; no concentration or clearance date is estimated.'}];
+}
+
 function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusions, ironEvidence, activeRouteEvidence) {
   var meds = activeMedications || [];
   var names = meds.map(function (m) { return normalizeDrugText(m.normalized_name); });
@@ -2406,7 +2537,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     return rule.id === 'DDI014' && excludedIron ? names.filter(function (n) { return n !== 'ferrous sulfate'; }) : names;
   }
 
-  return (((kb || {}).ddiWatchlist || {}).interactions || []).filter(function (rule) {
+  var matched = (((kb || {}).ddiWatchlist || {}).interactions || []).filter(function (rule) {
     /* Retired duplicates stay in the file for traceability, never fire. */
     if (rule.status === 'merged') return false;
     var scope = rule.match_scope || 'ingredient_specific';
@@ -2621,7 +2752,8 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
       });
     }
     return result;
-  }).sort(function (x, y) {
+  });
+  return evaluatePhase9b2b(matched, meds, applicabilityExclusions).sort(function (x, y) {
     var rank = function (r) { return r.alert_priority === 'MAXIMUM' ? 4 : (DDI_SEVERITY_RANK[r.severity] || 0); };
     return rank(y) - rank(x);
   });
@@ -4322,6 +4454,8 @@ function buildCaseModel(noteText, kb, options) {
   var currentInteractions = evaluateCurrentInteractions(kb, medications, interactionApplicabilityExclusions,
     ddi014IronEvidence(corrected, activeMentions, reviewedInput && Array.isArray(reviewedInput.medications)),
     reviewedInput && Array.isArray(reviewedInput.medications) ? null : activeMentions);
+  residualExposureWarnings(kb, inactiveOrNegatedMedications, medications).forEach(function(w){missingInformation.push(w);});
+  interactionApplicabilityExclusions.filter(function(e){return e.rule_id==='DDI064';}).forEach(function(e){missingInformation.push({type:'ddi064_documented_exception',message_es:e.applicability_note_es,message_en:e.applicability_note_en,context_evidence:e.context_evidence,sources:e.sources,review_status:e.review_status});});
   interactionApplicabilityExclusions.filter(function (e) {
     return e.rule_id === 'DDI014' && e.reason === 'no_oral_iron_exposure_supported_by_mentions';
   }).forEach(function (e) {
