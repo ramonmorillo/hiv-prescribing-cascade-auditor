@@ -1,0 +1,120 @@
+{
+  "version": "1.15.0",
+  "rules": 65,
+  "pairs": 348,
+  "total": 9048,
+  "passed": 9048,
+  "failed": 0,
+  "missing_expected_alert": 0,
+  "unexpected_alert": 0,
+  "state_mismatch": 0,
+  "duplicates": 0,
+  "scenario_totals": {
+    "active_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "stop-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "stop-a_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "negate-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "negate-a_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "negated-stop-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "negated-stop-a_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "restart-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "restart-a_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "duplicate_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "future-stop-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "later-stop-b_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "later-stop-a_es": {
+      "total": 348,
+      "failed": 0
+    },
+    "active_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "stop-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "stop-a_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "negate-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "negate-a_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "negated-stop-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "negated-stop-a_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "restart-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "restart-a_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "duplicate_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "future-stop-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "later-stop-b_en": {
+      "total": 348,
+      "failed": 0
+    },
+    "later-stop-a_en": {
+      "total": 348,
+      "failed": 0
+    }
+  },
+  "sha256_all_results": "915928480f345ec80fbc49abec493a1c681c19cf478fd7052f48c716287bb3b3",
+  "failures": []
+}
