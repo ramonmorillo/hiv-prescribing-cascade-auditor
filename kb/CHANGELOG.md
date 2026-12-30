@@ -1,5 +1,10 @@
 # Knowledge Base Changelog
 
+## Unreleased — DDI fase 9B.3 (v1.15.0, 2026-12-30)
+
+- Aprobación expresa del expediente PR100: 12 parejas nuevas, 65 reglas activas y 348 parejas. DDI065/066/067, extensión DDI030. Diccionario 1.6.0: nicardipino/Vasonase y Vigamox. Contexto de vía y régimen, sin cambios automáticos de tratamiento. EFV–diltiazem fuera del alcance. Validación farmacéutica independiente pendiente.
+
+
 ## Unreleased — DDI fase 9B.1 (v1.13.0, 2026-12-29)
 
 - Aprobación expresa tras PR95: DDI062 (12 parejas CAB/RPV con seis inductores) y una pareja BIC/dofetilida en DDI047 (FDA); 60 reglas activas, 333 parejas. Diccionario 1.5.0: rifapentina y oxcarbazepina ES/EN. Validación farmacéutica independiente pendiente; sin nuevas reglas para rifabutina, dexametasona ni otras propuestas.
