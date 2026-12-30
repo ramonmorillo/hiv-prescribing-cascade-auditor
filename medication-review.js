@@ -41,8 +41,8 @@
     return str.length + ':' + (a >>> 0).toString(16) + ':' + (b >>> 0).toString(16);
   }
   var CONTEXT_FIELDS = {
-    product: ['unknown','cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera'],
-    route: ['unknown','conflicting','oral','intramuscular','intravenous','topical','ophthalmic','other'],
+    product: ['unknown','cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera','vigamox','vasonase'],
+    route: ['unknown','conflicting','oral','intramuscular','intravenous','topical','ophthalmic','systemic','other'],
     indication: ['unknown','conflicting','TAR','PrEP'],
     duration: ['unknown','conflicting','single','repeated'],
     dose: null, frequency: null, last_administration: null
