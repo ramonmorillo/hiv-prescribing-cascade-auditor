@@ -53,6 +53,7 @@
       management: pick('management'),
       applicability_note: pick('applicability_note')
     };
+    if (rule.supporting_interactions) view.supporting_interactions = clone(rule.supporting_interactions);
     if (rule.alert_priority) view.alert_priority = rule.alert_priority;
     if (rule.regulatory_statuses) view.regulatory_statuses = list(rule.regulatory_statuses);
     if (rule.review_sources) view.review_sources = list(rule.review_sources);
@@ -63,6 +64,7 @@
     }
     if (Array.isArray(rule.active_pair_guidance)) view.active_pair_guidance = rule.active_pair_guidance.map(function (g) {
       var pair = { a: g.a, b: list(g.b), guidance: en ? g.en : g.es, sources: list(g.sources) };
+      if (g.context_evidence) { pair.context_evidence = clone(g.context_evidence); pair.context_decisions = list(g.context_decisions); pair.regulatory_statuses = list(g.regulatory_statuses); }
       if (g.alert_priority) pair.alert_priority = g.alert_priority;
       if (g.severity) pair.severity = g.severity;
       if (g.regulatory_status) pair.regulatory_status = g.regulatory_status;
@@ -155,7 +157,8 @@
     list(report.missingInformation).forEach(function (item) {
       out.push({
         code: item.type || 'missing_information', count: 1,
-        message_es: item.message_es || '', message_en: item.message_en || item.message_es || ''
+        message_es: item.message_es || '', message_en: item.message_en || item.message_es || '',
+        evidence: item.type === 'possible_residual_exposure' ? clone(item.historical_exposure) : item.type === 'ddi064_documented_exception' ? clone(item.context_evidence) : undefined, sources: item.sources ? list(item.sources) : undefined
       });
     });
     ['medication', 'problem'].forEach(function (domain) {
