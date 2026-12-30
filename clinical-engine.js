@@ -1321,7 +1321,7 @@ function resolveClassifiedMentions(corrected, resolver) {
       m.assertion = st.assertion; m.status = st.status; m.temporality = st.temporality;
       m.state_transition = st.state_transition;
       m.route = documentedRilpivirineRoute(corrected, m, positions[i + 1]);
-      if (isContextTracer(m.canonical)) m.exposure_context = extractExposureContext(corrected, m, previous, next);
+      if (isContextTracer(m.canonical) || ['moxifloxacin','haloperidol','ziprasidone','diltiazem','verapamil','nicardipine'].indexOf(m.canonical) !== -1) m.exposure_context = extractExposureContext(corrected, m, previous, next);
     });
   });
   /* Preserve every mention as evidence. Supersede earlier active mentions
@@ -1937,10 +1937,14 @@ function extractExposureContext(text, m, previous, next) {
     return { value: value, source: origin || 'clinical_note_normalized', evidence: evidence,
       start: seg.start, end: seg.end, confidence: value === 'unknown' || value === 'conflicting' || value == null ? 'unresolved' : 'documented' };
   }
-  var products = ['cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera'];
+  var products = ['cabenuva','vocabria','apretude','rekambys','edurant','juluca','odefsey','eviplera','complera','vigamox','vasonase'];
   var product = products.indexOf(name) !== -1 ? name : 'unknown';
   var routeTerms = { oral: '(?:oral|po|comprimidos?|tablets?)', intramuscular: '(?:intramuscular|im)',
     intravenous: '(?:intravenosa?|intravenous|iv)', topical: '(?:topic[oa]|topical)', ophthalmic: '(?:gotas oculares|eye drops|ophthalmic|oftalmic[oa])' };
+  if (['moxifloxacin','haloperidol','ziprasidone','diltiazem','verapamil','nicardipine'].indexOf(m.canonical) !== -1) {
+    routeTerms.ophthalmic = '(?:gotas oculares|eye drops|ophthalmic|oftalmic[oa]|colirios?)';
+    routeTerms.systemic = '(?:systemic|sistemic[oa])';
+  }
   var routes = [];
   var immediate = after.replace(/^\s*(?:\d+(?:[.,]\d+)?\s*mg\s+)?(?:via\s+)?/, '');
   Object.keys(routeTerms).forEach(function (r) {
@@ -1953,9 +1957,13 @@ function extractExposureContext(text, m, previous, next) {
     if (routes.indexOf(r) === -1 && new RegExp('\\b' + routeTerms[r] + '\\b').test(after)) routes.push(r);
   });
   var fixed = ['cabenuva','rekambys'].indexOf(product) !== -1 ? 'intramuscular' :
-    ['edurant','juluca','odefsey','eviplera','complera'].indexOf(product) !== -1 ? 'oral' : null;
+    ['edurant','juluca','odefsey','eviplera','complera'].indexOf(product) !== -1 ? 'oral' : product === 'vigamox' ? 'ophthalmic' : null;
   if (fixed && routes.indexOf(fixed) === -1) routes.push(fixed);
+  if (product === 'vigamox') Object.keys(routeTerms).forEach(function(r) {
+    if (routes.indexOf(r) === -1 && new RegExp('\\b' + routeTerms[r] + '\\b').test(after)) routes.push(r);
+  });
   var uncertainRoute = /\b(?:or|o|unknown|desconocid[oa]|possible|posible|uncertain|no|not)\b/.test(after) || /\b(?:no|not)\s+(?:oral|im|intramuscular|iv|intravenous|intravenosa?|topical|topic[oa])$/.test(before) || /\?/.test(seg.after);
+  if (['moxifloxacin','haloperidol','ziprasidone'].indexOf(m.canonical) !== -1 && /\b(?:no|not|never|nunca)\s+(?:via\s+)?(?:colirio|eye drops|ophthalmic|oftalmic[oa]|systemic|sistemic[oa]|oral|iv|im)\b/.test(before)) uncertainRoute = true;
   var route = uncertainRoute ? 'unknown' : routes.length > 1 ? 'conflicting' : routes[0] || 'unknown';
   var indication = /\b(?:para|for)\s+(?:prep|profilaxis preexposicion|pre.exposure prophylaxis)\b/.test(after) ? 'PrEP' :
     /\b(?:para|for)\s+(?:vih|hiv|tar|art)\b/.test(after) ? 'TAR' : 'unknown';
@@ -2666,7 +2674,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     // Blocks 4–5: actual pair severity and clinical review priority are separate.
     // Sildenafil indication, midazolam route and booster regimen are not inferred from free text.
     // Phase 9A: no new eligible pairs; only approved pair-specific presentation.
-    var phase9a = ['DDI009', 'DDI024', 'DDI027', 'DDI030', 'DDI033', 'DDI036', 'DDI038', 'DDI042', 'DDI047', 'DDI048', 'DDI050', 'DDI055', 'DDI057', 'DDI058', 'DDI059', 'DDI062'].indexOf(rule.id) !== -1;
+    var phase9a = ['DDI009', 'DDI024', 'DDI027', 'DDI030', 'DDI033', 'DDI036', 'DDI038', 'DDI042', 'DDI047', 'DDI048', 'DDI050', 'DDI055', 'DDI057', 'DDI058', 'DDI059', 'DDI062', 'DDI065', 'DDI066', 'DDI067'].indexOf(rule.id) !== -1;
     if ((phase9a || ['DDI002', 'DDI005', 'DDI008', 'DDI013', 'DDI021', 'DDI032', 'DDI035', 'DDI037', 'DDI060', 'DDI004', 'DDI012', 'DDI015', 'DDI018', 'DDI031', 'DDI039', 'DDI041', 'DDI044'].indexOf(rule.id) !== -1) && rule.pair_guidance) {
       result.active_pair_guidance = ddi014Guidance(rule, participantsA, participantsB);
       // Block 6: only evidence linked to current exposure can resolve context.
@@ -2702,6 +2710,49 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
         result.active_participants_a = uniqueStrings(result.active_pair_guidance.map(function (g) { return g.a; }));
         result.active_participants_b = uniqueStrings(result.active_pair_guidance.reduce(function (a, g) { return a.concat(g.b); }, []));
         result.active_participants = uniqueStrings(result.active_participants_a.concat(result.active_participants_b));
+      }
+      if (rule.id === 'DDI065') {
+        result.active_pair_guidance = result.active_pair_guidance.map(function(g) {
+          var b = g.b[0], eps = exposureEpisodes(meds,b);
+          var decisions = eps.map(function(e) {
+            var route = episodeValue(e,'route');
+            if (episodeValue(e,'product') === 'vigamox' && route !== 'ophthalmic') return 'uncertain';
+            if (['oral','intramuscular','intravenous','systemic'].indexOf(route) !== -1) return 'contraindicated';
+            return b === 'moxifloxacin' && route === 'ophthalmic' ? 'ocular_exception' : 'uncertain';
+          });
+          if (decisions.every(function(d){return d === 'ocular_exception';})) {
+            if (Array.isArray(applicabilityExclusions)) applicabilityExclusions.push({
+              rule_id:rule.id,reason:'documented_ophthalmic_moxifloxacin_only',participants:[g.a,b],
+              context_evidence:eps,sources:g.sources,review_status:rule.review_status,
+              applicability_note_es:'Excepción específica DDI065 por exposición exclusivamente oftálmica documentada; no garantiza ausencia de otras interacciones.',
+              applicability_note_en:'DDI065-specific exception for documented ophthalmic-only exposure; does not establish absence of other interactions.'});
+            return null;
+          }
+          var resolved = Object.assign({},g,{context_decisions:decisions,context_evidence:eps});
+          if (decisions.indexOf('contraindicated') !== -1) {
+            resolved.severity='CONTRAINDICATED';resolved.regulatory_status='contraindicated';
+            resolved.es='Contraindicación según fichas para exposición sistémica documentada; revisión farmacéutica prioritaria.';
+            resolved.en='Label contraindication for documented systemic exposure; priority pharmacist review.';
+          }
+          return resolved;
+        }).filter(Boolean);
+        if (!result.active_pair_guidance.length) return null;
+        result.active_participants_b = uniqueStrings(result.active_pair_guidance.flatMap(function(g){return g.b;}));
+        result.active_participants = uniqueStrings(result.active_participants_a.concat(result.active_participants_b));
+      }
+      if (rule.id === 'DDI030') {
+        result.active_pair_guidance = result.active_pair_guidance.map(function(g) {
+          var b=g.b[0];
+          if (['diltiazem','verapamil','nicardipine'].indexOf(b) === -1) return g;
+          var resolved=Object.assign({},g,{context_evidence:exposureEpisodes(meds,b)});
+          if (g.a === 'ritonavir' && b !== 'diltiazem') {
+            var linked=linkedRegimen('darunavir','ritonavir');
+            resolved.context_decisions=[linked?'documented_drv_r':'regimen_unverified'];
+            resolved.es += linked?' Vínculo actual DRV/r documentado.':' Régimen DRV/r no confirmado.';
+            resolved.en += linked?' Current DRV/r linkage documented.':' DRV/r regimen not confirmed.';
+          }
+          return resolved;
+        });
       }
       var pairRanks = { MAXIMUM: 4, MAJOR: 3, MODERATE: 2, MINOR: 1 };
       if (result.active_pair_guidance.length) {
@@ -2753,7 +2804,7 @@ function evaluateCurrentInteractions(kb, activeMedications, applicabilityExclusi
     }
     return result;
   });
-  return evaluatePhase9b2b(matched, meds, applicabilityExclusions).sort(function (x, y) {
+  return evaluatePhase9b2b(matched.filter(Boolean), meds, applicabilityExclusions).sort(function (x, y) {
     var rank = function (r) { return r.alert_priority === 'MAXIMUM' ? 4 : (DDI_SEVERITY_RANK[r.severity] || 0); };
     return rank(y) - rank(x);
   });
@@ -4455,7 +4506,7 @@ function buildCaseModel(noteText, kb, options) {
     ddi014IronEvidence(corrected, activeMentions, reviewedInput && Array.isArray(reviewedInput.medications)),
     reviewedInput && Array.isArray(reviewedInput.medications) ? null : activeMentions);
   residualExposureWarnings(kb, inactiveOrNegatedMedications, medications).forEach(function(w){missingInformation.push(w);});
-  interactionApplicabilityExclusions.filter(function(e){return e.rule_id==='DDI064';}).forEach(function(e){missingInformation.push({type:'ddi064_documented_exception',message_es:e.applicability_note_es,message_en:e.applicability_note_en,context_evidence:e.context_evidence,sources:e.sources,review_status:e.review_status});});
+  interactionApplicabilityExclusions.filter(function(e){return ['DDI064','DDI065'].indexOf(e.rule_id)!==-1;}).forEach(function(e){missingInformation.push({type:e.rule_id.toLowerCase()+'_documented_exception',message_es:e.applicability_note_es,message_en:e.applicability_note_en,context_evidence:e.context_evidence,sources:e.sources,review_status:e.review_status});});
   interactionApplicabilityExclusions.filter(function (e) {
     return e.rule_id === 'DDI014' && e.reason === 'no_oral_iron_exposure_supported_by_mentions';
   }).forEach(function (e) {
