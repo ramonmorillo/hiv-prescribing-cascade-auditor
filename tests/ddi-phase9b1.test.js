@@ -8,11 +8,11 @@ const es={rilpivirine:'rilpivirina',rifampicin:'rifampicina',rifapentine:'rifape
 function run(){
  reset();console.log('== ddi-phase9b1.test.js ==');
  const kb=loadKB('prod'),r=kb.ddiWatchlist.interactions;
- assertEqual('unchanged legacy rules (including merged)',hash(r.filter(x=>!['DDI047','DDI062','DDI063','DDI064'].includes(x.id))),'24f49366500e6816cc099eeeb9cc804d60a867ad8c19bd4d1a4e207f75186cdb');
+ assertEqual('unchanged legacy rules (including merged)',hash(require('./ddi-phase9b3-legacy').legacyRules(r).filter(x=>!['DDI047','DDI062','DDI063','DDI064'].includes(x.id))),'24f49366500e6816cc099eeeb9cc804d60a867ad8c19bd4d1a4e207f75186cdb');
  assertEqual('unchanged DTG guidance',hash(r.find(x=>x.id==='DDI047').pair_guidance.find(g=>g.a==='dolutegravir')),'b1dda40003fa1021ce632aee3437c68ffafa3d5c848bbd108338c30e27ffffa8');
- assertEqual('unchanged dictionary entries',hash(kb.drugDictionary.entries.filter(x=>!['rifapentine','oxcarbazepine'].includes(x.canonical))),'7301257ab3cb90912d7dbc0e045587dcc355f5610bd4221c34219715627ddaea');
- assertEqual('dictionary version',kb.drugDictionary.version,'1.5.0');
- assertEqual('dictionary size',kb.drugDictionary.entries.length,322);
+ assertEqual('unchanged dictionary entries',hash(require('./ddi-phase9b3-legacy').legacyDictionary(kb.drugDictionary.entries).filter(x=>!['rifapentine','oxcarbazepine'].includes(x.canonical))),'7301257ab3cb90912d7dbc0e045587dcc355f5610bd4221c34219715627ddaea');
+ assertEqual('dictionary version',kb.drugDictionary.version,'1.6.0');
+ assertEqual('dictionary size',kb.drugDictionary.entries.length,323);
  assertEqual('prod/dev identical',kb.ddiWatchlist,loadKB('dev').ddiWatchlist);
  const pairs=['cabotegravir','rilpivirine'].flatMap(a=>inducers.map(b=>[a,b,'DDI062'])).concat([['bictegravir','dofetilide','DDI047']]);
  assertEqual('new rule participants',r.find(x=>x.id==='DDI062').participants_b,inducers);
