@@ -15,7 +15,7 @@ function test(id,lang,note,{present=[],absent=[],active=[],inactive=[],exactIds=
  results.push({id,lang,note,expect:{present,absent,active,inactive,exactIds},actual:{ids,active:a,inactive:m.inactiveOrNegatedMedications.map(x=>[x.normalized_name,x.status])},ok});
 }
 const ignored=(r,a,b)=>(r.excluded_pairs||[]).some(([p,q])=>[N(p),N(q)].sort().join('|')===[N(a),N(b)].sort().join('|'));
-if(rules.length!==60) throw Error(`Expected 60 active rules, got ${rules.length}`);
+if(rules.length!==62) throw Error(`Expected 62 active rules, got ${rules.length}`);
 const owners=new Map();
 for(const r of rules)for(const a of r.participants_a)for(const b of r.participants_b){if(N(a)===N(b)||ignored(r,a,b))continue; const key=[N(a),N(b)].sort().join('|'); if(owners.has(key)&&owners.get(key)!==r.id)throw Error(`Duplicate pair ${key}`);owners.set(key,r.id);
  for(const lang of ['es','en']){const f=lang==='es'?spanish:x=>x;const p=lang==='es'?'Tratamiento actual: ':'Current medication: ';test(`${r.id}:${a}:${b}:${lang}`,lang,`${p}${f(a)}. ${f(b)}.`,{present:[r.id],active:[a,b],exactIds:[r.id]});}
@@ -26,7 +26,7 @@ if(kb.ddiWatchlist.version==='1.8.0' && owners.size!==312) throw Error('Expected
 if(kb.ddiWatchlist.version==='1.9.0' && owners.size!==314) throw Error('Expected 314 non-excluded pairs, got '+owners.size);
 if(kb.ddiWatchlist.version==='1.10.0' && owners.size!==318) throw Error('Expected 318 non-excluded pairs, got '+owners.size);
 if(['1.11.0','1.12.0'].includes(kb.ddiWatchlist.version) && owners.size!==320) throw Error('Expected 320 non-excluded pairs, got '+owners.size);
-if(kb.ddiWatchlist.version!=='1.13.0' || owners.size!==333) throw Error('Expected KB 1.13.0 with 333 pairs');
+if(kb.ddiWatchlist.version!=='1.14.0' || owners.size!==336) throw Error('Expected KB 1.14.0 with 336 pairs');
 const scenarios=[
  ['S01','es','Toma dolutegravir. No se suspendió metformina.',{active:['metformin'],present:['DDI003']}],
  ['S02','es','Toma dolutegravir. Se plantea suspender metformina, que sigue tomando.',{active:['metformin'],present:['DDI003']}],

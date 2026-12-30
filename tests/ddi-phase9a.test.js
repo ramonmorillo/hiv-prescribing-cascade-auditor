@@ -21,9 +21,9 @@ function run(){
  reset();console.log('== ddi-phase9a.test.js ==');
  const kb=loadKB('prod');const rules=kb.ddiWatchlist.interactions.filter(r=>r.status!=='merged');
  assertEqual('DEV/PROD identical',loadKB('dev').ddiWatchlist,kb.ddiWatchlist);
- assertEqual('version',kb.ddiWatchlist.version,'1.13.0');assertEqual('active rules',rules.length,60);
+ assertEqual('version',kb.ddiWatchlist.version,'1.14.0');assertEqual('active rules',rules.length,62);
  const allPairs=rules.flatMap(r=>r.participants_a.flatMap(a=>r.participants_b.filter(b=>a!==b&&!(r.excluded_pairs||[]).some(([x,y])=>x===a&&y===b)).map(b=>[a,b].sort().join('|'))));
- assertEqual('pair count',allPairs.length,333);assertEqual('unique pairs',new Set(allPairs).size,333);
+ assertEqual('pair count',allPairs.length,336);assertEqual('unique pairs',new Set(allPairs).size,336);
  for(const id of IDS){
   const r=rules.find(x=>x.id===id);
   assert(id+' source and status',r.review_sources.length>0&&r.review_status==='pending_independent_clinical_validation'&&/\/9[235]$/.test(r.review_proposal));
@@ -48,6 +48,8 @@ function run(){
     if(on==='False'||scenario==='restart')expectedInactive.push(b);
    }
    if(on==='True'&&scope==='product-context'&&['rifampicin','rifapentine','carbamazepine','oxcarbazepine','phenytoin','phenobarbital'].includes(b))expectedIds.push('DDI062');
+   if(on==='True'&&scope==='product-context'&&b==='rifabutin')expectedIds.push('DDI063');
+   if(on==='True'&&scope==='product-context'&&b==='dexamethasone'&&['Cabenuva','Rekambys','Edurant'].includes(a))expectedIds.push('DDI064');
    if(on==='True'&&scope==='proposed'&&a==='bictegravir'&&b==='dofetilide')expectedIds.push('DDI047');
    assertEqual(label+' exact active',active.slice().sort(),expectedActive.sort());
    assertEqual(label+' exact inactive/historical',inactive.slice().sort(),expectedInactive.sort());

@@ -10,13 +10,15 @@ function contextRoute(m) {
 }
 function run(){
  reset();console.log('== ddi-phase9b2a.test.js ==');
- const kb=loadKB('prod'); assertEqual('unchanged rules',kb.ddiWatchlist.interactions.filter(x=>x.status!=='merged').length,60);
- assertEqual('unchanged version',kb.ddiWatchlist.version,'1.13.0'); assertEqual('78 audit rows',baseline.length,78);
+ const kb=loadKB('prod'); assertEqual('unchanged rules',kb.ddiWatchlist.interactions.filter(x=>x.status!=='merged').length,62);
+ assertEqual('unchanged version',kb.ddiWatchlist.version,'1.14.0'); assertEqual('78 audit rows',baseline.length,78);
  const by=(m,n)=>m.activeMedications.find(x=>x.normalized_name===n);
  for(const x of baseline){
   const m=CE.buildCaseModel(x.note,kb,{lang:x.lang}),label=x.id+' '+x.lang;
   assertEqual(label+' exact active',m.activeMedications.map(a=>a.normalized_name).sort(),x.target_active);
-  assertEqual(label+' exact interaction delta',m.currentInteractions.map(a=>[a.id,a.severity]).sort(),x.interactions.filter(a=>!(x.id==='H02'&&a.id==='DDI062')).map(a=>[a.id,a.severity]).sort());
+  const approved={R01:['DDI063','MODERATE'],R02:['DDI063','MAJOR'],R03:['DDI063','MODERATE'],R04:['DDI063','MAJOR'],R05:['DDI063','MAJOR'],R06:['DDI063','MAJOR'],R07:['DDI063','CONTRAINDICATED'],R08:['DDI063','CONTRAINDICATED'],R09:['DDI063','MAJOR'],R10:['DDI063','MAJOR'],R11:['DDI063','MAJOR'],R12:['DDI063','MAJOR'],R13:['DDI063','MAJOR'],R14:['DDI063','CONTRAINDICATED'],R15:['DDI063','MAJOR'],R16:['DDI063','MAJOR'],D02:['DDI064','CONTRAINDICATED'],D03:['DDI064','CONTRAINDICATED'],D06:['DDI064','MAJOR'],D07:['DDI064','MAJOR'],D08:['DDI064','MAJOR'],D11:['DDI064','MAJOR'],D12:['DDI064','MAJOR'],D13:['DDI064','MAJOR'],H10:['DDI063','CONTRAINDICATED']};
+  const expect=x.interactions.filter(a=>!(x.id==='H02'&&a.id==='DDI062')&&!(x.id==='R14'&&a.id==='DDI053')).map(a=>[a.id,a.severity]);if(approved[x.id])expect.push(approved[x.id]);
+  assertEqual(label+' exact interaction delta',m.currentInteractions.map(a=>[a.id,a.severity]).sort(),expect.sort());
   assertEqual(label+' no duplicates',new Set(m.activeMedications.map(a=>a.normalized_name)).size,m.activeMedications.length);
   for(const [name,route] of Object.entries(x.target_route))assertEqual(label+' context route '+name,contextRoute(by(m,name)),route);
   if(['H02','H03','H08'].includes(x.id)){

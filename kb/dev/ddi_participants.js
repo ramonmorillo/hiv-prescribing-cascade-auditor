@@ -137,7 +137,9 @@ var PARTICIPANTS = {
   DDI058: { a: BOOSTERS, b: ['bedaquiline'] },
   DDI059: { a: ['dolutegravir', 'bictegravir'], b: ['sevelamer', 'calcium acetate', 'lanthanum'] },
   DDI060: { a: BOOSTERS, b: ['digoxin'] },
-  DDI062: { a: ['cabotegravir', 'rilpivirine'], b: ['rifampicin', 'rifapentine', 'carbamazepine', 'oxcarbazepine', 'phenytoin', 'phenobarbital'] }
+  DDI062: { a: ['cabotegravir', 'rilpivirine'], b: ['rifampicin', 'rifapentine', 'carbamazepine', 'oxcarbazepine', 'phenytoin', 'phenobarbital'] },
+  DDI063: { a: ['cabotegravir','rilpivirine'], b: ['rifabutin'] },
+  DDI064: { a: ['rilpivirine'], b: ['dexamethasone'] }
 };
 
 /* Rules whose text names a class: the enumerated members need clinical validation. */
@@ -5056,6 +5058,187 @@ TEXT_OVERRIDES.DDI047.pair_guidance.push(BIC_DOFETILIDE);
 TEXT_OVERRIDES.DDI047.review_sources = TEXT_OVERRIDES.DDI047.review_sources.concat(BIC_DOFETILIDE.sources);
 TEXT_OVERRIDES.DDI047.review_proposal = 'https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/95';
 
+var PHASE9B2B_RULES = [
+  {
+    "id": "DDI063",
+    "drug_a": "Cabotegravir / Rilpivirine",
+    "drug_a_class": "INSTI / NNRTI",
+    "drug_b": "Rifabutin",
+    "drug_b_class": "Metabolic inducer",
+    "severity": "MAJOR",
+    "mechanism_es": "Inducción de UGT/CYP3A según el principio activo.",
+    "mechanism_en": "UGT/CYP3A induction depending on the active ingredient.",
+    "consequence_es": "Posible pérdida de eficacia antirretroviral o preventiva.",
+    "consequence_en": "Potential loss of antiviral treatment or prevention efficacy.",
+    "management_es": "Revisión farmacéutica individual imprescindible; no modificar automáticamente tratamientos.",
+    "management_en": "Individual pharmacist review required; no automatic treatment changes.",
+    "cascade_relevance_es": "Señal de seguridad, no demuestra fracaso ni cascada.",
+    "cascade_relevance_en": "Safety signal, does not establish failure or cascade.",
+    "participants_a": [
+      "cabotegravir",
+      "rilpivirine"
+    ],
+    "participants_b": [
+      "rifabutin"
+    ],
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/97",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+      "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+    ],
+    "context_variants": {
+      "uncertain": {
+        "severity": "MAJOR",
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "conditional_contraindication",
+        "es": "Contexto insuficiente o contradictorio: confirmar producto, vía, indicación y exposición actual.",
+        "en": "Insufficient or conflicting context: verify product, route, indication and current exposure.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+          "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+        ]
+      },
+      "contraindicated": {
+        "severity": "CONTRAINDICATED",
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "contraindicated",
+        "es": "Contraindicación según la ficha del producto documentado; verificar el régimen con el equipo asistencial.",
+        "en": "Contraindicated per the documented product label; verify the regimen with the care team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+        ]
+      },
+      "cab_tar": {
+        "severity": "MAJOR",
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "not_recommended",
+        "es": "Vocabria IM: evitar coadministración; revisar con equipo tratante.",
+        "en": "Vocabria IM: avoid coadministration; review with the care team.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html"
+        ]
+      },
+      "cab_prep": {
+        "severity": "MAJOR",
+        "alert_priority": "MAJOR",
+        "regulatory_status": "regimen_review",
+        "es": "Apretude IM: la ficha contempla una pauta específica según la secuencia de administración; confirmar sin ajuste automático.",
+        "en": "Apretude IM: product information specifies a regimen depending on administration sequence; verify without automatic adjustment.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html"
+        ]
+      },
+      "cab_oral": {
+        "severity": "MODERATE",
+        "alert_priority": "MODERATE",
+        "regulatory_status": "no_adjustment_for_cab_oral",
+        "es": "La ficha no requiere ajuste para CAB oral aislado; verificar transición a IM y RPV asociada.",
+        "en": "Label requires no adjustment for oral CAB alone; verify transition to IM and accompanying RPV.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html"
+        ]
+      },
+      "rpv_oral": {
+        "severity": "MAJOR",
+        "alert_priority": "MAJOR",
+        "regulatory_status": "regimen_review",
+        "es": "La ficha del producto oral contempla revisión específica de RPV; no extrapolar a Odefsey ni modificar dosis automáticamente.",
+        "en": "The oral product label specifies RPV regimen review; do not extrapolate to Odefsey or adjust doses automatically.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+          "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html"
+        ]
+      }
+    }
+  },
+  {
+    "id": "DDI064",
+    "drug_a": "Rilpivirine",
+    "drug_a_class": "NNRTI",
+    "drug_b": "Dexamethasone",
+    "drug_b_class": "CYP3A inducer",
+    "severity": "MAJOR",
+    "mechanism_es": "La dexametasona sistémica repetida puede reducir la exposición a RPV por inducción de CYP3A.",
+    "mechanism_en": "Repeated systemic dexamethasone may reduce RPV exposure through CYP3A induction.",
+    "consequence_es": "Posible pérdida de eficacia antirretroviral o preventiva.",
+    "consequence_en": "Potential loss of antiviral treatment or prevention efficacy.",
+    "management_es": "Revisión farmacéutica individual imprescindible; no modificar automáticamente tratamientos.",
+    "management_en": "Individual pharmacist review required; no automatic treatment changes.",
+    "cascade_relevance_es": "Señal de seguridad, no demuestra fracaso ni cascada.",
+    "cascade_relevance_en": "Safety signal, does not establish failure or cascade.",
+    "participants_a": [
+      "rilpivirine"
+    ],
+    "participants_b": [
+      "dexamethasone"
+    ],
+    "review_status": "pending_independent_clinical_validation",
+    "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/97",
+    "review_sources": [
+      "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+      "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+      "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html",
+      "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+      "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+    ],
+    "context_variants": {
+      "uncertain": {
+        "severity": "MAJOR",
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "conditional_contraindication",
+        "es": "Vía o curso de dexametasona insuficientes o contradictorios; verificar si es sistémico y repetido.",
+        "en": "Dexamethasone route or course insufficient or conflicting; verify systemic and repeated exposure.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+          "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+        ]
+      },
+      "contraindicated": {
+        "severity": "CONTRAINDICATED",
+        "alert_priority": "MAXIMUM",
+        "regulatory_status": "contraindicated",
+        "es": "Dexametasona sistémica repetida con RPV: contraindicación en las fichas citadas.",
+        "en": "Repeated systemic dexamethasone with RPV: contraindicated in cited labels.",
+        "sources": [
+          "https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html",
+          "https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128",
+          "https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html",
+          "https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html",
+          "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf"
+        ]
+      }
+    }
+  }
+];
+PHASE9B2B_RULES.forEach(function(r){NEW_RULES.push(r);TEXT_OVERRIDES[r.id]=r;});
+
 module.exports = { PARTICIPANTS: PARTICIPANTS, CLASS_EXPANSIONS: CLASS_EXPANSIONS, RETIRED: RETIRED, NEW_RULES: NEW_RULES };
 
 if (require.main === module) {
@@ -5087,8 +5270,8 @@ if (require.main === module) {
       return !kb.interactions.some(function (r) { return r.id === id; });
     });
     if (missing.length) throw new Error('Participants for unknown rules: ' + missing.join(', '));
-    kb.version = '1.13.0';
-    kb.last_updated = '2026-12-29';
+    kb.version = '1.14.0';
+    kb.last_updated = '2026-12-30';
     fs.writeFileSync(file, JSON.stringify(kb, null, 2) + '\n');
     console.log('updated ' + path.relative(process.cwd(), file) + ' (' + kb.interactions.length + ' rules)');
   });

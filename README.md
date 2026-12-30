@@ -2,7 +2,7 @@
 
 **Auditor de Cascadas de Prescripción en VIH**
 
-Versión de software: **1.0.0** · Base de conocimiento PROD: cascadas 2.1.0 · VIH 1.3.0 · interacciones 1.13.0
+Versión de software: **1.0.0** · Base de conocimiento PROD: cascadas 2.1.0 · VIH 1.3.0 · interacciones 1.14.0
 Autores: **Ramón Morillo Verdugo y Cecilia Solís Martín** · Licencia: consulte `LICENSE` si existe, o contacte con los autores.
 
 ---
@@ -212,7 +212,7 @@ Resumen de los ficheros principales (recuento verificado contra `kb/prod/` el 20
 |---------|-----------|----------|---------|
 | `kb_core_cascades.json` | Cascadas de prescripción genéricas, aplicables a cualquier paciente polimedicado | 90 (78) | 2.1.0 |
 | `kb_vih_modifiers.json` | Cascadas específicas de la farmacología antirretroviral | 33 (33) | 1.3.0 |
-| `ddi_watchlist.json` | Interacciones fármaco-fármaco en PVVIH, con participantes explícitos por regla; ningún par de medicamentos activa dos reglas | 62 (60) | 1.13.0 |
+| `ddi_watchlist.json` | Interacciones fármaco-fármaco en PVVIH, con participantes explícitos por regla; ningún par de medicamentos activa dos reglas | 64 (62) | 1.14.0 |
 | `kb_symptoms.json` | Diccionario de síntomas/efectos adversos para detección por puente sintomático | 10 (10) | 1.2.0 |
 | `drug_dictionary.json` | Principios activos, DCI en español, marcas y abreviaturas | 322 | 1.5.0 |
 | `drug_combinations.json` | Combinaciones a dosis fija, coenvases y pautas coadministradas (DRV/r, ATV/r) | 23 | 1.5.0 |
@@ -249,7 +249,7 @@ La herramienta no ha completado una evaluación regulatoria formal ni dispone de
 | Parámetro | Valor |
 |-----------|-------|
 | Versión de software | 1.0.0 |
-| Versión KB PROD | 2.1.0 (core) / 1.3.0 (VIH) / 1.13.0 (DDI) / 1.2.0 (síntomas) |
+| Versión KB PROD | 2.1.0 (core) / 1.3.0 (VIH) / 1.14.0 (DDI) / 1.2.0 (síntomas) |
 | Lenguaje | JavaScript ES2020 (vanilla) |
 | Frameworks | Ninguno |
 | Almacenamiento | `localStorage` (clave: `hiv_cascade_state`) |

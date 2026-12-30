@@ -1,0 +1,32 @@
+# Fase 9B.2b — adjudicación clínica contextual (30/12/2026)
+
+Base main `3315aab8de74c9b92ae55651d32a6a9dea8ad81a` (PR98 integrado y CI verde). Rama `fix/ddi-phase9b2b-2026-12-30`. Autorización explícita de Ramón en conversación el 30/12/2026 a la matriz 9B.2b. **No equivale a validación farmacéutica independiente.** Fuentes y justificación: [expediente 9B.2](ddi-phase9b2-approval-2026-12-29.md) (AEMPS/CIMA y FDA, reconsulta 30/12/2026). KB 1.14.0, 62 activas/2 fusionadas; 336 parejas únicas (+3), diccionario 1.5.0 intacto. Los 62 objetos anteriores de la KB (activas y retiradas) permanecen iguales: SHA-256 de JSON.stringify de ese array `e34538e285fba0ab7bed4eda047a8f393682258dbe7d40802a493db8e3d37cb0`. PROD/DEV idénticos y generador reproducible byte a byte.
+
+## Matriz de reglas aprobadas y evidencia
+
+| Regla, contexto | Gravedad / prioridad | Estatus o excepción | Fuente oficial (secciones 4.3/4.5; FDA 4/7) |
+|---|---|---|---|
+| DDI063 CAB/RPV–rifabutina: Cabenuva IM o RPV IM | CI / máxima | Contraindicado; producto o vía documentados | [Rekambys](https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html), [Cabenuva FDA](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/212888Orig1s017lbl.pdf) |
+| Odefsey oral y TAF del producto | CI / máxima | Agrupar evidencia DDI053 de TAF/rifabutina dentro de DDI063, sin modificar DDI053 en KB ni retirar otros pares de DDI053 | [Odefsey](https://cima.aemps.es/cima/dochtml/ft/1161112001/FT_1161112001.html) |
+| Vocabria IM | Mayor / máxima | Evitar coadministración, no CI formal CAB aislado | [Vocabria IM](https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html) |
+| Apretude IM | Mayor / mayor | Revisión de pauta específica; no prescribe | [Apretude IM](https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html) |
+| CAB oral | Moderada / moderada | Ficha no requiere ajuste de CAB oral aislado; verificar futura IM y RPV | [Vocabria oral](https://cima.aemps.es/cima/dochtml/ft/1201481001/FT_1201481001.html), [Apretude oral](https://cima.aemps.es/cima/dochtml/ft/1231760001/FT_1231760001.html) |
+| RPV oral Edurant/Juluca/Eviplera | Mayor / mayor | Revisión de pauta específica, sin automatismo | [Edurant](https://cima.aemps.es/cima/dochtml/ft/11736001/FT_11736001.html), [Juluca](https://cima.aemps.es/cima/dochtml/ft/1181282001/ft_118128), [Eviplera](https://cima.aemps.es/cima/dochtml/ft/11737001/FT_11737001.html) |
+| Producto/vía/indicación contradictorios o insuficientes para adjudicación | Mayor / máxima | Condicional; no afirmar contraindicación universal ni seguridad | Fichas anteriores |
+| DDI064 RPV–dexametasona sistémica repetida | CI / máxima | Contraindicación por RPV, no por CAB aislado | Fichas RPV anteriores |
+| Dexametasona de vía local inequívoca o sistémica en dosis única explícita | Excepción trazada | No se muestra como CI sistémica repetida; no garantiza ausencia de otras interacciones | Fichas RPV anteriores |
+| Dexametasona de vía/curso insuficiente o contradictorio | Mayor / máxima | Requerir conciliación; no asumir repetición por duplicación de menciones | Fichas RPV anteriores |
+
+El motor utiliza episodios activos con campos de contexto procedentes de la extracción o de la revisión confirmada. La variante de mayor gravedad/prioridad prevalece y se conservan decisiones y evidencia por episodio. La marca con indicación contradictoria no confirma contexto. Si hay varias menciones de dosis única, no afirmar curso repetido, pero tampoco excepción única demostrada. No se resuelven por extrapolación otras marcas no explicitadas. Las excepciones DDI064 aparecen como limitación de alcance y se exporta evidencia. Export JSON/CSV conservan estructura aditiva y datos de soporte (incl. DDI053); el texto clínico y pasos 4/6 muestran el resultado y aviso sin automatizar instrucciones terapéuticas. La vía de reglas antiguas no se sustituye por la nueva.
+
+## Posible exposición residual, no interacción actual
+
+Aviso distinto del recuento de DDI, únicamente ante administración histórica afirmada de CAB/RPV IM documentada por vía/producto y contexto de inyección, con inductor actual pertinente (incluyendo dexametasona únicamente para RPV si no hay excepción inequívoca). No deducir administración de una mera retirada, ni de historia oral, negación, duda o futuro; no calcular umbrales de desaparición, concentraciones ni fechas de aclaramiento. Fuente: [Vocabria IM 4.4](https://cima.aemps.es/cima/dochtml/ft/1201481003/FT_1201481003.html), [Apretude IM 4.4](https://cima.aemps.es/cima/dochtml/ft/1231760002/FT_1231760002.html), [Rekambys 4.4](https://cima.aemps.es/cima/dochtml/ft/1201482002/FT_1201482002.html). El reconocimiento retrospectivo es acotado, no exhaustivo. Se corrigen expresiones específicas de administración no documentada/negada, nunca iniciado y administración planificada para los trazadores, sin cancelar otra pauta actual inequívoca. No se añade alerta universal de inducción residual ni se modifica el tratamiento.
+
+## Pruebas y revisión
+
+- Invariantes: seis casos bilingües añadidos a la auditoría estricta (tres nuevas parejas), 698/698; todas las reglas anteriores sin modificación clínica. La antigua matriz 78 notas conserva objetivos de estado/vía y se actualizan **solo** los deltas de DDI063/064 y agrupación DDI053 de R14. Las matrices históricas no se reescriben.
+- Pruebas nuevas: contextos de producto/vía/curso, conflicto, duplicidades, negaciones, evento futuro/retrospectivo, fechas parciales/ausentes y fuera de plazos orientativos, agrupación Odefsey, otros pares TAF conservados, ausencia de DDI actuales en historial y render/JSON/CSV/texto ES/EN.
+- Suite final integral: 40 suites, 47.123 aserciones, 0 fallos (ALL TEST SUITES PASSED).
+- Validación farmacéutica independiente **pendiente**: revisor, fecha, fuente/sección/jurisdicción, adjudicación de cada contexto y de todos los deltas antes de liberar clínicamente. La autorización del responsable no equivale a la revisión independiente. Comprobar interfaz real ES/EN, incluidas correcciones de contexto, antes de liberar; pruebas sintéticas no establecen sensibilidad/especificidad clínica. No hay reconocimiento exhaustivo de toda redacción clínica, ni editor de administración histórica. No fusionar/deploy automático.
+- Rollback: revertir commit de integración en rama revisada; repetir suite y auditoría estricta sobre revisión restaurada. Sin reset ni force push.

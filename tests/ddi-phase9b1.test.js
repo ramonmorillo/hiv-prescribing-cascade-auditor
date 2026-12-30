@@ -8,7 +8,7 @@ const es={rilpivirine:'rilpivirina',rifampicin:'rifampicina',rifapentine:'rifape
 function run(){
  reset();console.log('== ddi-phase9b1.test.js ==');
  const kb=loadKB('prod'),r=kb.ddiWatchlist.interactions;
- assertEqual('unchanged legacy rules (including merged)',hash(r.filter(x=>!['DDI047','DDI062'].includes(x.id))),'24f49366500e6816cc099eeeb9cc804d60a867ad8c19bd4d1a4e207f75186cdb');
+ assertEqual('unchanged legacy rules (including merged)',hash(r.filter(x=>!['DDI047','DDI062','DDI063','DDI064'].includes(x.id))),'24f49366500e6816cc099eeeb9cc804d60a867ad8c19bd4d1a4e207f75186cdb');
  assertEqual('unchanged DTG guidance',hash(r.find(x=>x.id==='DDI047').pair_guidance.find(g=>g.a==='dolutegravir')),'b1dda40003fa1021ce632aee3437c68ffafa3d5c848bbd108338c30e27ffffa8');
  assertEqual('unchanged dictionary entries',hash(kb.drugDictionary.entries.filter(x=>!['rifapentine','oxcarbazepine'].includes(x.canonical))),'7301257ab3cb90912d7dbc0e045587dcc355f5610bd4221c34219715627ddaea');
  assertEqual('dictionary version',kb.drugDictionary.version,'1.5.0');
@@ -79,7 +79,7 @@ function run(){
   check('Biktarvy. Bictegravir. Dofetilide.',l,['bictegravir','emtricitabine','tenofovir alafenamide','dofetilide'],[],['DDI047'],['bictegravir|dofetilide']);
   for(const product of ['Vocabria','Apretude','Edurant','Rekambys','Cabenuva']){
    const a=product==='Cabenuva'?['cabotegravir','rilpivirine']:['Vocabria','Apretude'].includes(product)?['cabotegravir']:['rilpivirine'];
-   for(const b of ['rifabutin','dexamethasone'])check(product+'. '+b+'.',l,a.concat(b),[],[],[]);
+   for(const b of ['rifabutin','dexamethasone'])check(product+'. '+b+'.',l,a.concat(b),[],b==='rifabutin'?['DDI063']:a.includes('rilpivirine')?['DDI064']:[],[]);
    for(const b of inducers)check(product+'. '+(l==='es'?(es[b]||b):b)+'.',l,a.concat(b),[],['DDI062'],a.map(x=>x+'|'+b));
   }
   for(const a of ['efavirenz','dolutegravir','bictegravir','ritonavir','cobicistat'])for(const b of ['rifapentine','oxcarbazepine'])check(a+'. '+b+'.',l,[a,b],[],[],[]);
