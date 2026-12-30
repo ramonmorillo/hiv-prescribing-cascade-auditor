@@ -158,7 +158,7 @@
       out.push({
         code: item.type || 'missing_information', count: 1,
         message_es: item.message_es || '', message_en: item.message_en || item.message_es || '',
-        evidence: item.type === 'possible_residual_exposure' ? clone(item.historical_exposure) : item.type === 'ddi064_documented_exception' ? clone(item.context_evidence) : undefined, sources: item.sources ? list(item.sources) : undefined
+        evidence: item.type === 'possible_residual_exposure' ? clone(item.historical_exposure) : ['ddi064_documented_exception','ddi065_documented_exception'].includes(item.type) ? clone(item.context_evidence) : undefined, sources: item.sources ? list(item.sources) : undefined
       });
     });
     ['medication', 'problem'].forEach(function (domain) {

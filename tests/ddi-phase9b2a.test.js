@@ -10,8 +10,8 @@ function contextRoute(m) {
 }
 function run(){
  reset();console.log('== ddi-phase9b2a.test.js ==');
- const kb=loadKB('prod'); assertEqual('unchanged rules',kb.ddiWatchlist.interactions.filter(x=>x.status!=='merged').length,62);
- assertEqual('unchanged version',kb.ddiWatchlist.version,'1.14.0'); assertEqual('78 audit rows',baseline.length,78);
+ const kb=loadKB('prod'); assertEqual('unchanged rules',kb.ddiWatchlist.interactions.filter(x=>x.status!=='merged').length,65);
+ assertEqual('unchanged version',kb.ddiWatchlist.version,'1.15.0'); assertEqual('78 audit rows',baseline.length,78);
  const by=(m,n)=>m.activeMedications.find(x=>x.normalized_name===n);
  for(const x of baseline){
   const m=CE.buildCaseModel(x.note,kb,{lang:x.lang}),label=x.id+' '+x.lang;

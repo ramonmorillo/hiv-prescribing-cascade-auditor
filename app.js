@@ -1703,8 +1703,8 @@ function renderMedicationReview(medications) {
     ? { title:'Exposure context (review only)', product:'Product', route:'Route', indication:'Indication', duration:'Course', dose:'Dose', frequency:'Frequency', last_administration:'Last administration', unknown:'Unknown' }
     : { title:'Contexto de exposición (solo revisión)', product:'Producto', route:'Vía', indication:'Indicación', duration:'Duración', dose:'Dosis', frequency:'Frecuencia', last_administration:'Última administración', unknown:'Desconocido' };
   var ctxOptions = currentLanguage === 'en'
-    ? {unknown:'Unknown',conflicting:'Conflicting',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenous',topical:'Topical',ophthalmic:'Ophthalmic',other:'Other',single:'Single dose',repeated:'Repeated'}
-    : {unknown:'Desconocido',conflicting:'Contradictorio',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenosa',topical:'Tópica',ophthalmic:'Oftálmica',other:'Otra',single:'Dosis única',repeated:'Repetida'};
+    ? {unknown:'Unknown',conflicting:'Conflicting',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenous',topical:'Topical',ophthalmic:'Ophthalmic',systemic:'Systemic',other:'Other',single:'Single dose',repeated:'Repeated'}
+    : {unknown:'Desconocido',conflicting:'Contradictorio',oral:'Oral',intramuscular:'Intramuscular',intravenous:'Intravenosa',topical:'Tópica',ophthalmic:'Oftálmica',systemic:'Sistémica',other:'Otra',single:'Dosis única',repeated:'Repetida'};
   function renderContext(item) {
     if (item.source !== 'extracted' || item.normalized_name !== item.original_name || item.drug_class !== item.original_class) return '';
     var med = (medications || []).find(function (x) { return x.normalized_name === item.original_name && x.drug_class === item.original_class; });

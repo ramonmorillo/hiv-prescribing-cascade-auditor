@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Drug name normalization dictionary for prescribing cascade detection. Maps spelling variants, Spanish INNs, common brand names, and abbreviations to a canonical English generic name.",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "entries": [
     {
       "canonical": "amlodipine",
@@ -2737,7 +2737,8 @@
       "canonical": "moxifloxacin",
       "drug_class": "Antibiotic / Fluoroquinolone",
       "variants": [
-        "moxifloxacino"
+        "moxifloxacino",
+        "vigamox"
       ],
       "review_status": "pending_clinical_validation"
     },
@@ -3203,6 +3204,15 @@
       "variants": [
         "rifapentina"
       ]
+    },
+    {
+      "canonical": "nicardipine",
+      "drug_class": "Calcium Channel Blocker",
+      "variants": [
+        "nicardipino",
+        "vasonase"
+      ],
+      "review_status": "pending_clinical_validation"
     }
   ],
   "pharmacological_properties_note": "pharmacological_properties describe clinically relevant effects independent of the therapeutic class label (e.g. 'sedative' for trazodone, classified as an antidepressant/SARI). They are used for safety alerts (concomitant sedatives), never to infer an indication or a diagnosis."

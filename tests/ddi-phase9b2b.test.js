@@ -6,7 +6,7 @@ const {createHash}=require('crypto');
 function run(){
  reset();console.log('== ddi-phase9b2b.test.js ==');
  const kb=loadKB('prod'),r=kb.ddiWatchlist.interactions;
- assertEqual('all pre-existing KB rules unchanged',createHash('sha256').update(JSON.stringify(r.filter(x=>!['DDI063','DDI064'].includes(x.id)))).digest('hex'),'e34538e285fba0ab7bed4eda047a8f393682258dbe7d40802a493db8e3d37cb0');
+ assertEqual('all pre-existing KB rules unchanged',createHash('sha256').update(JSON.stringify(require('./ddi-phase9b3-legacy').legacyRules(r).filter(x=>!['DDI063','DDI064'].includes(x.id)))).digest('hex'),'e34538e285fba0ab7bed4eda047a8f393682258dbe7d40802a493db8e3d37cb0');
  assertEqual('prod/dev identical',kb.ddiWatchlist,loadKB('dev').ddiWatchlist);
  for(const id of ['DDI063','DDI064'])assert(id+' independent validation pending',r.find(x=>x.id===id).review_status==='pending_independent_clinical_validation');
  for(const l of ['es','en']){

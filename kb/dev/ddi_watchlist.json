@@ -1,5 +1,5 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "Drug-drug interaction watchlist relevant to prescribing cascades in PLHIV",
   "last_updated": "2026-12-30",
   "severity_levels": {
@@ -3139,7 +3139,7 @@
       "id": "DDI030",
       "drug_a": "Ritonavir / Cobicistat",
       "drug_a_class": "CYP3A4 inhibitor",
-      "drug_b": "Amlodipine / Felodipine / Nifedipine (dihydropyridine CCBs)",
+      "drug_b": "Amlodipine / Felodipine / Nifedipine / Diltiazem / Verapamil / Nicardipine",
       "drug_b_class": "Calcium channel blocker (CYP3A4 substrate)",
       "severity": "MODERATE",
       "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
@@ -3157,14 +3157,20 @@
       "participants_b": [
         "amlodipine",
         "felodipine",
-        "nifedipine"
+        "nifedipine",
+        "diltiazem",
+        "verapamil",
+        "nicardipine"
       ],
       "review_status": "pending_independent_clinical_validation",
       "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/92",
       "review_sources": [
         "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html",
         "https://cima.aemps.es/cima/dochtml/ft/06380002/FT_06380002.html",
-        "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+        "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+        "https://www.ema.europa.eu/en/documents/product-information/prezista-epar-product-information_en.pdf",
+        "https://cima.aemps.es/cima/dochtml/ft/56305/FT_56305.html",
+        "https://cima.aemps.es/cima/dochtml/ft/60975/FT_60975.html"
       ],
       "pair_guidance": [
         {
@@ -3208,8 +3214,121 @@
           "mechanism_en": "CYP3A inhibition may increase calcium-channel blocker exposure.",
           "consequence_es": "Hipotensión, edema o mareos.",
           "consequence_en": "Hypotension, edema or dizziness."
+        },
+        {
+          "a": "ritonavir",
+          "b": [
+            "diltiazem"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial, frecuencia cardíaca, conducción y tolerancia.",
+          "en": "Verify route and regimen; review blood pressure, heart rate, conduction and tolerability.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/96016005/FT_96016005.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión, bradicardia o alteración de conducción.",
+          "consequence_en": "Hypotension, bradycardia or conduction disturbance."
+        },
+        {
+          "a": "ritonavir",
+          "b": [
+            "verapamil"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial, frecuencia cardíaca, conducción y tolerancia. Evidencia de ficha específica DRV/r; si régimen no documentado, revisar posible interacción sin extrapolar evidencia directa.",
+          "en": "Verify route and regimen; review blood pressure, heart rate, conduction and tolerability. Label evidence specific to DRV/r; if regimen undocumented, review potential interaction without extrapolating direct evidence.",
+          "sources": [
+            "https://www.ema.europa.eu/en/documents/product-information/prezista-epar-product-information_en.pdf"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión, bradicardia o alteración de conducción.",
+          "consequence_en": "Hypotension, bradycardia or conduction disturbance."
+        },
+        {
+          "a": "ritonavir",
+          "b": [
+            "nicardipine"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial y tolerancia. Evidencia de ficha específica DRV/r; si régimen no documentado, revisar posible interacción sin extrapolar evidencia directa.",
+          "en": "Verify route and regimen; review blood pressure and tolerability. Label evidence specific to DRV/r; if regimen undocumented, review potential interaction without extrapolating direct evidence.",
+          "sources": [
+            "https://www.ema.europa.eu/en/documents/product-information/prezista-epar-product-information_en.pdf",
+            "https://cima.aemps.es/cima/dochtml/ft/56305/FT_56305.html",
+            "https://cima.aemps.es/cima/dochtml/ft/60975/FT_60975.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión y efectos hemodinámicos.",
+          "consequence_en": "Hypotension and hemodynamic effects."
+        },
+        {
+          "a": "cobicistat",
+          "b": [
+            "diltiazem"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial, frecuencia cardíaca, conducción y tolerancia.",
+          "en": "Verify route and regimen; review blood pressure, heart rate, conduction and tolerability.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión, bradicardia o alteración de conducción.",
+          "consequence_en": "Hypotension, bradycardia or conduction disturbance."
+        },
+        {
+          "a": "cobicistat",
+          "b": [
+            "verapamil"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial, frecuencia cardíaca, conducción y tolerancia.",
+          "en": "Verify route and regimen; review blood pressure, heart rate, conduction and tolerability.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión, bradicardia o alteración de conducción.",
+          "consequence_en": "Hypotension, bradycardia or conduction disturbance."
+        },
+        {
+          "a": "cobicistat",
+          "b": [
+            "nicardipine"
+          ],
+          "es": "Confirmar vía y pauta; revisar tensión arterial y tolerancia.",
+          "en": "Verify route and regimen; review blood pressure and tolerability.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113872001/FT_113872001.html",
+            "https://cima.aemps.es/cima/dochtml/ft/56305/FT_56305.html",
+            "https://cima.aemps.es/cima/dochtml/ft/60975/FT_60975.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inhibición CYP3A: posible aumento de exposición; sin estudio directo de la pareja.",
+          "mechanism_en": "CYP3A inhibition may increase exposure; no direct pair study.",
+          "consequence_es": "Hipotensión y efectos hemodinámicos.",
+          "consequence_en": "Hypotension and hemodynamic effects."
         }
-      ]
+      ],
+      "review_extension_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/100"
     },
     {
       "id": "DDI031",
@@ -6101,6 +6220,212 @@
           ]
         }
       }
+    },
+    {
+      "id": "DDI065",
+      "drug_a": "efavirenz",
+      "drug_a_class": "NNRTI",
+      "drug_b": "moxifloxacin / haloperidol / ziprasidone",
+      "drug_b_class": "QT-prolonging agents",
+      "severity": "MAJOR",
+      "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+      "mechanism_en": "Pair-specific mechanism; see active guidance.",
+      "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+      "consequence_en": "Potential risk depends on pair and context.",
+      "management_es": "Revisión farmacéutica individual imprescindible; no modificar automáticamente tratamientos.",
+      "management_en": "Individual pharmacist review required; no automatic treatment changes.",
+      "cascade_relevance_es": "Señal de seguridad, no demuestra causalidad ni cascada.",
+      "cascade_relevance_en": "Safety signal, does not establish causality or a cascade.",
+      "participants_a": [
+        "efavirenz"
+      ],
+      "participants_b": [
+        "moxifloxacin",
+        "haloperidol",
+        "ziprasidone"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/100",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+        "https://cima.aemps.es/cima/dochtml/ft/78062/FichaTecnica_78062.html",
+        "https://cima.aemps.es/cima/dochtml/ft/71576",
+        "https://cima.aemps.es/cima/dochtml/ft/58343/FichaTecnica_58343.html",
+        "https://cima.aemps.es/cima/dochtml/ft/80958/FT_80958.html"
+      ],
+      "pair_guidance": [
+        {
+          "a": "efavirenz",
+          "b": [
+            "moxifloxacin"
+          ],
+          "es": "Verificar vía y exposición; contraindicación para uso sistémico documentado. No inferir contraindicación universal.",
+          "en": "Verify route and exposure; contraindicated for documented systemic use. Do not infer universal contraindication.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+            "https://cima.aemps.es/cima/dochtml/ft/78062/FichaTecnica_78062.html",
+            "https://cima.aemps.es/cima/dochtml/ft/71576"
+          ],
+          "severity": "MAJOR",
+          "regulatory_status": "conditional_contraindication",
+          "alert_priority": "MAXIMUM",
+          "mechanism_es": "Riesgo aditivo de prolongación QT por advertencias de clase de las fichas; no ensayo directo de la pareja.",
+          "mechanism_en": "Additive QT prolongation risk based on labeling class warnings; no direct pair trial.",
+          "consequence_es": "Posible arritmia ventricular.",
+          "consequence_en": "Potential ventricular arrhythmia."
+        },
+        {
+          "a": "efavirenz",
+          "b": [
+            "haloperidol"
+          ],
+          "es": "Verificar vía y exposición; contraindicación para uso sistémico documentado. No inferir contraindicación universal.",
+          "en": "Verify route and exposure; contraindicated for documented systemic use. Do not infer universal contraindication.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+            "https://cima.aemps.es/cima/dochtml/ft/58343/FichaTecnica_58343.html"
+          ],
+          "severity": "MAJOR",
+          "regulatory_status": "conditional_contraindication",
+          "alert_priority": "MAXIMUM",
+          "mechanism_es": "Riesgo aditivo de prolongación QT por advertencias de clase de las fichas; no ensayo directo de la pareja.",
+          "mechanism_en": "Additive QT prolongation risk based on labeling class warnings; no direct pair trial.",
+          "consequence_es": "Posible arritmia ventricular.",
+          "consequence_en": "Potential ventricular arrhythmia."
+        },
+        {
+          "a": "efavirenz",
+          "b": [
+            "ziprasidone"
+          ],
+          "es": "Verificar vía y exposición; contraindicación para uso sistémico documentado. No inferir contraindicación universal.",
+          "en": "Verify route and exposure; contraindicated for documented systemic use. Do not infer universal contraindication.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html",
+            "https://cima.aemps.es/cima/dochtml/ft/80958/FT_80958.html"
+          ],
+          "severity": "MAJOR",
+          "regulatory_status": "conditional_contraindication",
+          "alert_priority": "MAXIMUM",
+          "mechanism_es": "Riesgo aditivo de prolongación QT por advertencias de clase de las fichas; no ensayo directo de la pareja.",
+          "mechanism_en": "Additive QT prolongation risk based on labeling class warnings; no direct pair trial.",
+          "consequence_es": "Posible arritmia ventricular.",
+          "consequence_en": "Potential ventricular arrhythmia."
+        }
+      ]
+    },
+    {
+      "id": "DDI066",
+      "drug_a": "efavirenz / etravirine",
+      "drug_a_class": "NNRTI",
+      "drug_b": "bedaquiline",
+      "drug_b_class": "Antimycobacterial",
+      "severity": "MAJOR",
+      "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+      "mechanism_en": "Pair-specific mechanism; see active guidance.",
+      "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+      "consequence_en": "Potential risk depends on pair and context.",
+      "management_es": "Revisión farmacéutica individual imprescindible; no modificar automáticamente tratamientos.",
+      "management_en": "Individual pharmacist review required; no automatic treatment changes.",
+      "cascade_relevance_es": "Señal de seguridad, no demuestra causalidad ni cascada.",
+      "cascade_relevance_en": "Safety signal, does not establish causality or a cascade.",
+      "participants_a": [
+        "efavirenz",
+        "etravirine"
+      ],
+      "participants_b": [
+        "bedaquiline"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/100",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/113901001/FT_113901001.html"
+      ],
+      "pair_guidance": [
+        {
+          "a": "efavirenz",
+          "b": [
+            "bedaquiline"
+          ],
+          "es": "Evitar asociación según ficha Sirturo; revisar con equipo VIH/TB. No cuantificar ni cancelar efectos opuestos.",
+          "en": "Avoid coadministration per Sirturo labeling; review with HIV/TB team. Do not quantify or cancel opposing effects.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113901001/FT_113901001.html"
+          ],
+          "severity": "MAJOR",
+          "regulatory_status": "not_recommended",
+          "alert_priority": "MAJOR",
+          "mechanism_es": "Inducción CYP3A4: posible descenso de exposición a bedaquilina.",
+          "mechanism_en": "CYP3A4 induction may decrease bedaquiline exposure.",
+          "consequence_es": "Posible menor eficacia; no demuestra fracaso.",
+          "consequence_en": "Potential reduced efficacy; does not establish treatment failure."
+        },
+        {
+          "a": "etravirine",
+          "b": [
+            "bedaquiline"
+          ],
+          "es": "Evitar asociación según ficha Sirturo; revisar con equipo VIH/TB. No cuantificar ni cancelar efectos opuestos.",
+          "en": "Avoid coadministration per Sirturo labeling; review with HIV/TB team. Do not quantify or cancel opposing effects.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/113901001/FT_113901001.html"
+          ],
+          "severity": "MAJOR",
+          "regulatory_status": "not_recommended",
+          "alert_priority": "MAJOR",
+          "mechanism_es": "Inducción CYP3A4: posible descenso de exposición a bedaquilina.",
+          "mechanism_en": "CYP3A4 induction may decrease bedaquiline exposure.",
+          "consequence_es": "Posible menor eficacia; no demuestra fracaso.",
+          "consequence_en": "Potential reduced efficacy; does not establish treatment failure."
+        }
+      ]
+    },
+    {
+      "id": "DDI067",
+      "drug_a": "efavirenz",
+      "drug_a_class": "NNRTI",
+      "drug_b": "bupropion",
+      "drug_b_class": "Antidepressant",
+      "severity": "MODERATE",
+      "mechanism_es": "Mecanismo específico por pareja; consultar orientación activa.",
+      "mechanism_en": "Pair-specific mechanism; see active guidance.",
+      "consequence_es": "Riesgo potencial dependiente de la pareja y el contexto.",
+      "consequence_en": "Potential risk depends on pair and context.",
+      "management_es": "Revisión farmacéutica individual imprescindible; no modificar automáticamente tratamientos.",
+      "management_en": "Individual pharmacist review required; no automatic treatment changes.",
+      "cascade_relevance_es": "Señal de seguridad, no demuestra causalidad ni cascada.",
+      "cascade_relevance_en": "Safety signal, does not establish causality or a cascade.",
+      "participants_a": [
+        "efavirenz"
+      ],
+      "participants_b": [
+        "bupropion"
+      ],
+      "review_status": "pending_independent_clinical_validation",
+      "review_proposal": "https://github.com/ramonmorillo/hiv-prescribing-cascade-auditor/pull/100",
+      "review_sources": [
+        "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html"
+      ],
+      "pair_guidance": [
+        {
+          "a": "efavirenz",
+          "b": [
+            "bupropion"
+          ],
+          "es": "Revisar respuesta y tolerancia; no ajustar automáticamente.",
+          "en": "Review response and tolerability; no automatic dose adjustment.",
+          "sources": [
+            "https://cima.aemps.es/cima/dochtml/ft/79191/FichaTecnica_79191.html"
+          ],
+          "severity": "MODERATE",
+          "regulatory_status": "monitor",
+          "alert_priority": "MODERATE",
+          "mechanism_es": "Inducción CYP2B6: AUC de bupropión disminuyó 55%; AUC de hidroxibupropión sin cambio en el estudio.",
+          "mechanism_en": "CYP2B6 induction: bupropion AUC decreased 55%; hydroxybupropion AUC unchanged in the study.",
+          "consequence_es": "Efecto clínico incierto; no presupone menor eficacia.",
+          "consequence_en": "Clinical effect uncertain; does not establish reduced efficacy."
+        }
+      ]
     }
   ]
 }
