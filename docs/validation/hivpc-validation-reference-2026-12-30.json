@@ -1,0 +1,151 @@
+{
+  "status": "REFERENCE_BASELINE_NOT_RELEASED_OR_CLINICALLY_VALIDATED",
+  "created": "2026-12-30",
+  "repository": "ramonmorillo/hiv-prescribing-cascade-auditor",
+  "reference_commit": "e084d3afce20f5f8ae81c8cebebd80381fcba21b",
+  "pr": 102,
+  "ci": {
+    "pr_run_id": 52750252244,
+    "main_run_id": 52750538552,
+    "conclusion": "success"
+  },
+  "software_version": "1.0.0",
+  "report_schema": 3,
+  "kb_versions": {
+    "kb/prod/ade_treatment_map.json": "1.0.0",
+    "kb/prod/clinical_problems.json": "1.0.0",
+    "kb/prod/ddi_watchlist.json": "1.15.0",
+    "kb/prod/kb_clinical_modifiers.json": "1.0.0",
+    "kb/prod/kb_core_cascades.json": "2.1.0",
+    "kb/prod/kb_symptoms.json": "1.2.0",
+    "kb/prod/kb_vih_modifiers.json": "1.3.0",
+    "kb/drug_dictionary.json": "1.6.0",
+    "kb/drug_combinations.json": "1.5.0",
+    "kb/anticholinergic_burden_scale.json": "1.0.0",
+    "kb/clinical_terminology.json": "1.0.0"
+  },
+  "inventory": {
+    "core_cascade_records": 90,
+    "hiv_related_records": 33,
+    "active_ddi_rules": 65,
+    "ddi_pairs": 348
+  },
+  "verified_core_files": [
+    {
+      "path": "app.html",
+      "git_blob": "e7fdc64088d3b0300ccffdc074476ea79845e405",
+      "sha256": "72869b3c01639c7ae717b6e7200392f71b9ef2edbf1e87591593d16980179b09"
+    },
+    {
+      "path": "app.js",
+      "git_blob": "45904985b0d9cd24fd3396ade535723f49c0b0ad",
+      "sha256": "5222d6b030ac33e5504674757a43a88c3140c8422c98aae1b8f4e3ca3375a02a"
+    },
+    {
+      "path": "clinical-engine.js",
+      "git_blob": "6a846416a1577e210c20632931bed99b86326eac",
+      "sha256": "c2fea1b28776202f023917d3aacaddea9551a367d87119dda497ea04dc064969"
+    },
+    {
+      "path": "kb-catalog.js",
+      "git_blob": "1710d910302e680edbc78f461e5005e58b975d58",
+      "sha256": "d7988d768e4d1522648fb0ec30c2272c54c1f7bf0369c506d3c833c9ef2adf64"
+    },
+    {
+      "path": "medication-review.js",
+      "git_blob": "11aa3eb94bcef2146c5e562f2704b95d2dcbad58",
+      "sha256": "159d553673f3c07fbd09eefa4613c2cf25289cb6c2b4ba554adac95ac5f128e6"
+    },
+    {
+      "path": "problem-review.js",
+      "git_blob": "477a6478736b490350c973d87133a06acd8e10e1",
+      "sha256": "6d0062658f848c51e4ec0bd00bed304aa96322e10a7955722576e6689ee0edd0"
+    },
+    {
+      "path": "reviewed-input-adapter.js",
+      "git_blob": "3a2c73f2a24977bd8821666c9d2d0d84fcb06a6d",
+      "sha256": "a10f7cc42a70c58a07cb104a6b5ef5d8ea2d6f96abca17fe2f318fe5dc112bd3"
+    },
+    {
+      "path": "report-contract.js",
+      "git_blob": "4f8f5ebdab32f6ac045530ec4f5a7a5240c062d6",
+      "sha256": "af590c866a2448e3594c6b4c3399fb11112cb8a793d87525289241bd772fdf48"
+    },
+    {
+      "path": "ui-static-i18n.js",
+      "git_blob": "e1ff07ef71203f732de06bb0b41fce4039485363",
+      "sha256": "80aeeead477076155cba53711d523f2ba7a32169123c6addd7e4130a89ba80a6"
+    },
+    {
+      "path": "site.config.js",
+      "git_blob": "606e23243d8f2df12d588894e11b1f33f2e42828",
+      "sha256": "93a6f80ba93d407b2ab8cf4bd0f8a1dbf69673fda96c58d2265d9d0511ab652d"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "8a5b2a7465d6e84e9d6c5dd8ce3dde238f03ebba",
+      "sha256": "9a1697930f3aec913113773a83759d1b35c8df8e0e78f5104f01b3f4c2927224"
+    },
+    {
+      "path": "kb/drug_dictionary.json",
+      "git_blob": "260279bc44413b08ca49e63f41bd1b84990d8779",
+      "sha256": "8884794e43ccddb625df58d36e9ba0e162d9a0f78a3f300f886de6a3a364d234"
+    },
+    {
+      "path": "kb/drug_combinations.json",
+      "git_blob": "81dc2026cc18dde877c4060b2634203bad467c21",
+      "sha256": "31d0d8df2658f36a15cde3d21a5b10ae72c2b3ff8522f6e8ed3b306f2dc18ecd"
+    },
+    {
+      "path": "kb/anticholinergic_burden_scale.json",
+      "git_blob": "c0902f0e8b3a9433e4d35035a8244efb1f926689",
+      "sha256": "749a694ea41fc339c7b7b0900b3554075717d7c10966217c8f9f24e7dd7f8272"
+    },
+    {
+      "path": "kb/clinical_terminology.json",
+      "git_blob": "b21afc3b644df64e4eb0a3943483e6f24fbc36ea",
+      "sha256": "627809777c2f346c5b279b54bc3f6b6a168cc1a643700537d2c297f43277bd19"
+    },
+    {
+      "path": "kb/prod/ade_treatment_map.json",
+      "git_blob": "2accc06fc2d18b5bb8eae168eccdeb0d77f58faa",
+      "sha256": "6dcfaad1fd4380d98232b78decf0de353a2a11c9cf86d751eb87978618d976c9"
+    },
+    {
+      "path": "kb/prod/clinical_problems.json",
+      "git_blob": "c4f40ed615c74c5341e8b427f060b226e7420357",
+      "sha256": "539f8caf6b21d6ca7776fb23aad960e5cea24ec66d483a7047970585d59b0400"
+    },
+    {
+      "path": "kb/prod/ddi_watchlist.json",
+      "git_blob": "c60097b6dbff59f4af233d255c3e55820ccf00c1",
+      "sha256": "81e522e4e41b941ddf75c016b0affef38d07b23d258ef824c44545ffc4da496b"
+    },
+    {
+      "path": "kb/prod/kb_clinical_modifiers.json",
+      "git_blob": "39df972cd1373c13a8aa67166bf6b9f00ed62b5c",
+      "sha256": "d611e41c563e9f8c0fc4a487b1ac5bd545640307078113bc55d58a24ef224ca1"
+    },
+    {
+      "path": "kb/prod/kb_core_cascades.json",
+      "git_blob": "2514068a7ffa825b1cbbab1523da8df634557049",
+      "sha256": "5c99adfaec063e810def813179470ed81882241383175c6006dad84354a032d5"
+    },
+    {
+      "path": "kb/prod/kb_symptoms.json",
+      "git_blob": "174ba6889261302e847df352ce97cd26c21eb9a0",
+      "sha256": "4087155cfaf4f94b306c4424ebab0a780818474f6a78fe8312ee6174975bd1bc"
+    },
+    {
+      "path": "kb/prod/kb_vih_modifiers.json",
+      "git_blob": "1eee7b0339d424c69140773d0fe920623a3afb14",
+      "sha256": "6c2129d48a5e0b6bab085a5846174947f1111f299ce6589a561f8686c0c0ce47"
+    }
+  ],
+  "limitations": [
+    "22 verified core files; not exhaustive distribution manifest. Exact full tree identified by reference_commit.",
+    "No tag, release, approval or deployment created.",
+    "Independent clinical adjudication, governance and final full-artifact freeze still pending.",
+    "Any approved clinical or parsing correction requires a new candidate and regression evidence."
+  ]
+}
